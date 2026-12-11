@@ -5,7 +5,7 @@
   --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); /* power3.out */
   --ease-io: cubic-bezier(0.645, 0, 0.355, 1); /* power3.inOut */
   position: relative;
-  height: calc(1800px * var(--k));
+  height: calc(1509px * var(--k));
   background: var(--c-paper);
   overflow: clip;
   color: var(--c-text);
@@ -93,7 +93,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(739px * var(--k));
+  top: 0;
   bottom: 0;
   background: #ffffff;
   border-top-left-radius: calc(80px * var(--k));
@@ -103,7 +103,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(1380px * var(--k));
+  top: calc(663px * var(--k)); /* 1402 in the frame */
   height: 1px;
   background: #e5e7eb;
 }
@@ -113,7 +113,7 @@
   top: 0;
   left: var(--stage-x);
   width: 1440px;
-  height: 1800px;
+  height: 1509px;
   transform: scale(var(--k));
   transform-origin: 0 0;
 }
@@ -121,7 +121,11 @@
 .cf__stage p,
 .cf__stage h2,
 .cf__stage h3,
-.cf__stage ul {
+.cf__stage ul,
+.cf-foot__stage p,
+.cf-foot__stage h2,
+.cf-foot__stage h3,
+.cf-foot__stage ul {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -633,78 +637,27 @@
 .cf-link:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 4px; border-radius: 2px; }
 
 /* ---------- Bottom bar ---------- */
-/* Curtain reveal (Sans's reference): the last 420px of the footer is an empty
-   slot. Its content is position:fixed to the viewport bottom and clipped by the
-   slot's clip-path, so while the page scrolls the footer above slides up and
-   uncovers the wordmark band bottom-first, with the bottom bar always in place. */
-.cf-reveal {
+.cf-bottom { position: absolute; inset: 0; pointer-events: none; }
+.cf-bottom > * { pointer-events: auto; }
+.cf-copy { position: absolute; left: 120px; top: 1453px; font-size: 16px; line-height: 17.6px; color: var(--c-text); white-space: nowrap; }
+.cf-logo {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(1380px * var(--k));
-  bottom: 0;
-  clip-path: inset(0);
-}
-.cf-reveal__fixed {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: calc(420px * var(--k));
-  background: #ffffff;
-}
-.cf-reveal__stage {
-  position: absolute;
-  top: 0;
-  left: var(--stage-x);
-  width: 1440px;
-  height: 420px;
-  transform: scale(var(--k));
-  transform-origin: 0 0;
-}
-.cf-reveal__stage p,
-.cf-reveal__stage ul { margin: 0; padding: 0; list-style: none; }
-.cf__divider--2 { top: calc(336px * var(--k)); }
-
-/* Giant wordmark between the two rules (footer pattern from Sans's reference):
-   "Finestra" set edge to edge with the ring mark as a raised accent. */
-.cf-word {
-  position: absolute;
-  left: 100px;
-  top: 34px;
+  left: 618px;
+  top: 1434px;
   display: flex;
-  align-items: flex-start;
-  gap: 22px;
+  align-items: center;
+  gap: 12px;
   color: #08080c;
   text-decoration: none;
+  font: 500 32.6px/48.9px var(--font-sans);
 }
-.cf-word__mask {
-  display: block;
-  overflow: hidden;
-  padding: 0.06em 0.04em 0.1em;
-  margin: -0.06em -0.04em -0.1em;
-}
-.cf-word__text {
-  display: block;
-  font: 500 290px/0.92 var(--font-sans);
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-}
-.cf-word__char { will-change: transform; }
-.cf-word__mark {
-  flex: none;
-  width: 196px;
-  height: auto;
-  margin-top: 34px;
-  overflow: visible;
-}
-.cf-word__mark path { stroke: #FC5A40; stroke-width: 0.45; stroke-linejoin: round; }
-.cf-word:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 8px; border-radius: 12px; }
-
-.cf-copy { position: absolute; left: 120px; top: 372px; font-size: 16px; line-height: 17.6px; color: #6b7280; white-space: nowrap; }
-.cf-legal { position: absolute; right: 120px; top: 372px; display: flex; gap: 32px; }
-.cf-legal li { position: static; }
-.cf-legal .cf-link { font-size: 16px; line-height: 17.6px; color: #6b7280; }
+.cf-logo svg path { stroke: #FC5A40; stroke-width: 0.45; stroke-linejoin: round; }
+.cf-logo svg { display: block; transition: transform 0.6s var(--ease-out); }
+.cf-logo:hover svg { transform: rotate(-90deg); }
+.cf-logo:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 4px; border-radius: 8px; }
+.cf-legal { position: absolute; left: 979px; top: 1453px; width: 341px; height: 18px; }
+.cf-legal li { position: absolute; top: 0; }
+.cf-legal .cf-link { font-size: 16px; line-height: 17.6px; }
 
 @media (prefers-reduced-motion: reduce) {
   .cf-btn,
@@ -715,7 +668,42 @@
   .cf-link,
   .cf-link__label::after,
   .cf-link__arrow svg,
-  .cf-word__mark {
+  .cf-logo svg {
     transition: none;
   }
+}
+
+/* ============ Footer curtain reveal ============ */
+.cf {
+  --foot-top: 739px;
+  --foot-h: 770px; /* 1509 - 739 */
+}
+.cf-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--foot-top) * var(--k));
+  bottom: 0;
+  clip-path: inset(0);
+}
+.cf-foot__layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(var(--foot-h) * var(--k));
+}
+.cf--pin .cf-foot__layer {
+  position: fixed;
+  top: auto;
+  bottom: 0;
+}
+.cf-foot__stage {
+  position: absolute;
+  left: var(--stage-x);
+  top: calc(var(--foot-top) * var(--k) * -1);
+  width: 1440px;
+  height: 1509px;
+  transform: scale(var(--k));
+  transform-origin: 0 0;
 }

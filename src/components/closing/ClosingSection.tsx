@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
-import { canHover, gsap, prefersReducedMotion, SplitText } from '../../lib/gsap'
+import { canHover, gsap, prefersReducedMotion, ScrollTrigger, SplitText } from '../../lib/gsap'
 import { createCueRunner } from '../../lib/reveal'
 import './ClosingSection.css'
 
@@ -231,69 +231,58 @@ export function ClosingSection() {
           .to(q('.cf-legend li'), { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.06 }, 0.9),
       )
 
-      // Footer — each block is triggered by its own element (the wrappers are
-      // full-stage overlays, so they cannot be used as triggers).
-      const talk = q('.cf-talk__line')
-      gsap.set(talk, { yPercent: 110 })
-      gsap.set(q('.cf-email__input, .cf-email__go'), { autoAlpha: 0, y: 24 })
-      gsap.set(q('.cf-email__rule'), { scaleX: 0, transformOrigin: '0 50%' })
-      cue(q('.cf-talk__mask--1')[0], 0, () =>
-        gsap
-          .timeline()
-          .to(talk, { yPercent: 0, duration: 1.1, ease: 'power4.out', stagger: 0.12 })
-          .to(q('.cf-email__input'), { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 0.2)
-          .fromTo(q('.cf-email__go'), { autoAlpha: 0, x: -24, y: 24, rotation: -45 }, { autoAlpha: 1, x: 0, y: 0, rotation: 0, duration: 0.9, ease: 'back.out(1.6)' }, 0.35)
-          .to(q('.cf-email__rule'), { scaleX: 1, duration: 1.2, ease: 'power3.inOut' }, 0.3),
-      )
-
-      // Titles rise from a mask, then their links cascade in.
-      const groups: Element[][] = [
-        [q('.cf-social .cf-block__title')[0], ...q('.cf-social .cf-link')],
-        [q('.cf-address .cf-block__title')[0], q('.cf-address__text')[0], q('.cf-address__note')[0]],
-        ...q('.cf-col').map((c) => [c.querySelector('.cf-col__title')!, ...c.querySelectorAll('li')]),
-      ]
-      groups.flat().forEach((e) => gsap.set(e, { autoAlpha: 0, y: 22 }))
-      cue(q('.cf-social .cf-block__title')[0], 0, () => {
-        const tl = gsap.timeline()
-        groups.forEach((g, gi) => {
-          if (gi === 1) return
-          tl.to(g, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.05 }, [0, 0, 0.08, 0.16, 0.24][gi])
-        })
-        return tl
-      })
-      cue(q('.cf-address .cf-block__title')[0], 0, () =>
-        gsap.timeline().to(groups[1], { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08 }),
-      )
-
-      // Wordmark band: the curtain reveal is the entrance, so the letters and
-      // bottom bar stay put; only the rules draw and the ring mark spins in.
-      const dividers = q('.cf__divider')
-      gsap.set(dividers, { scaleX: 0, transformOrigin: '0 50%' })
-      const wordSplit = SplitText.create(q('.cf-word__text')[0], { type: 'chars', charsClass: 'cf-word__char' })
-      splits.push(wordSplit)
-      const wordChars = wordSplit.chars as HTMLElement[]
-      const mark = q('.cf-word__mark')[0]
-      gsap.set(mark, { rotation: -180, scale: 0.4, autoAlpha: 0 })
-      cue(q('.cf-reveal')[0], 0, () =>
-        gsap
-          .timeline()
-          .to(dividers, { scaleX: 1, duration: 1.2, ease: 'power3.inOut', stagger: 0.15 })
-          .to(mark, { rotation: 0, scale: 1, autoAlpha: 1, duration: 1.2, ease: 'back.out(1.4)' }, 0.3),
-      )
-      // Hover: a quick wave through the letters, the ring turns a quarter.
-      const word = q('.cf-word')[0]
-      if (canHover()) {
-        const wave = () =>
-          gsap.to(wordChars, { yPercent: -8, duration: 0.25, ease: 'power2.out', stagger: 0.03, yoyo: true, repeat: 1, overwrite: 'auto' })
-        const turn = () => gsap.to(mark, { rotation: '-=90', duration: 0.8, ease: 'power3.out' })
-        word.addEventListener('pointerenter', wave)
-        word.addEventListener('pointerenter', turn)
-        cleanup.push(() => (word.removeEventListener('pointerenter', wave), word.removeEventListener('pointerenter', turn)))
-      }
+      // Footer: no per-block entrances. The whole footer is revealed from
+      // beneath the CTA (curtain reveal, see the pin effect below), so its
+      // content is already in place when it is uncovered.
 
       return () => (splits.forEach((s) => s.revert()), cleanup.forEach((f) => f()))
     }, el)
     return () => ctx.revert()
+  }, [])
+
+  /* ---------- Footer curtain reveal ---------- */
+  // When the footer fits the viewport it is pinned (position: fixed) inside
+  // its clipped slot, so the CTA slides up and uncovers it bottom-first.
+  // Taller than the viewport (phones, short laptop windows) it cannot be
+  // pinned without hiding its top, so it trails the scroll instead (parallax).
+  useLayoutEffect(() => {
+    const el = root.current!
+    const slot = el.querySelector('.cf-foot') as HTMLElement
+    const layer = el.querySelector('.cf-foot__layer') as HTMLElement
+    const reduce = prefersReducedMotion()
+    let tween: gsap.core.Tween | null = null
+    let last = ''
+    const setup = () => {
+      const vh = window.innerHeight
+      const fits = slot.offsetHeight <= vh
+      const mode = reduce ? 'static' : fits ? 'pin' : `px${Math.round(vh / 50)}`
+      if (mode === last) return
+      last = mode
+      tween?.scrollTrigger?.kill()
+      tween?.kill()
+      tween = null
+      gsap.set(layer, { clearProps: 'transform' })
+      el.classList.toggle('cf--pin', mode === 'pin')
+      if (mode.startsWith('px')) {
+        tween = gsap.fromTo(
+          layer,
+          { y: -vh * 0.4 },
+          { y: 0, ease: 'none', scrollTrigger: { trigger: slot, start: 'top bottom', end: 'bottom bottom', scrub: true } },
+        )
+      }
+      ScrollTrigger.refresh()
+    }
+    setup()
+    const ro = new ResizeObserver(setup)
+    ro.observe(slot)
+    window.addEventListener('resize', setup)
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', setup)
+      tween?.scrollTrigger?.kill()
+      tween?.kill()
+      el.classList.remove('cf--pin')
+    }
   }, [])
 
   /* ---------- Living aurora (CTA band) ---------- */
@@ -428,7 +417,6 @@ export function ClosingSection() {
         <div className="cf-aurora__blob cf-aurora__blob--white" />
       </div>
 
-      <div className="cf__panel" aria-hidden="true" />
 
       <div className="cf__stage">
         {/* ================= Section 06 — CTA ================= */}
@@ -533,121 +521,123 @@ export function ClosingSection() {
           </div>
         </div>
 
-        {/* ================= Section 07 — Footer ================= */}
-        <h2 className="cf-talk">
-          <span className="cf-talk__mask cf-talk__mask--1">
-            <span className="cf-talk__line">Let’s Talk</span>
-          </span>
-          <span className="cf-talk__mask cf-talk__mask--2">
-            <span className="cf-talk__line">Together</span>
-          </span>
-        </h2>
-
-        <form className={`cf-email${status.kind === 'error' ? ' has-error' : ''}`} ref={form} noValidate onSubmit={onSubmit} aria-describedby="cf-email-status">
-          <label htmlFor="cf-email-input" className="sr-only">
-            Email address
-          </label>
-          <input
-            id="cf-email-input"
-            className="cf-email__input"
-            type="email"
-            name="email"
-            autoComplete="email"
-            inputMode="email"
-            placeholder="Enter Your Email"
-            aria-invalid={status.kind === 'error'}
-            onInput={() => status.kind !== 'idle' && setStatus({ kind: 'idle' })}
-          />
-          <button type="submit" className="cf-email__go" aria-label="Submit email">
-            <span className="cf-email__disc" aria-hidden="true" />
-            <span className="cf-email__icons" aria-hidden="true">
-              <BigArrow className="cf-email__icon" />
-              <BigArrow className="cf-email__icon cf-email__icon--twin" />
-            </span>
-          </button>
-          <span className="cf-email__rule" aria-hidden="true" />
-          <p id="cf-email-status" className={`cf-email__status cf-email__status--${status.kind}`} role="status" aria-live="polite">
-            {status.kind !== 'idle' ? status.text : ''}
-          </p>
-        </form>
-
-        <nav className="cf-links" aria-label="Footer">
-          <div className="cf-block cf-social">
-            <h3 className="cf-block__title">Follow Sans Brothers</h3>
-            {STUDIO_SOCIAL.map(([name, url, ci, ri]) => (
-              <a key={name} href={url} target="_blank" rel="noreferrer" className="cf-link cf-link--arrow" style={{ left: [0, 125, 237][ci], top: 60 + ri * 33 }}>
-                <span className="cf-link__label">{name}</span>
-                <span className="cf-link__arrow">
-                  <DiagArrow />
-                  <DiagArrow className="cf-link__arrow-twin" />
-                </span>
-              </a>
-            ))}
-          </div>
-          <div className="cf-block cf-address">
-            <h3 className="cf-block__title">Business enquiry</h3>
-            <p className="cf-address__text">
-              <a className="cf-link" href="mailto:hello@sansbrothers.com">
-                <span className="cf-link__label">hello@sansbrothers.com</span>
-              </a>
-            </p>
-            <p className="cf-address__note">
-              A concept project by{' '}
-              <a className="cf-link" href={STUDIO_URL} target="_blank" rel="noreferrer">
-                <span className="cf-link__label">Sans Brothers</span>
-              </a>
-              . Finestra is not for sale and all app data is simulated.
-            </p>
-          </div>
-          {COLUMNS.map((c) => (
-            <div key={c.title} className="cf-block cf-col" style={{ left: c.x }}>
-              <h3 className="cf-col__title">{c.title}</h3>
-              <ul>
-                {c.links.map((l) => (
-                  <li key={l}>
-                    <a href="#" className="cf-link cf-link--muted" onClick={(e) => e.preventDefault()}>
-                      <span className="cf-link__label">{l}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
-
       </div>
 
-      {/* Reveal band: the wordmark + bottom bar are pinned to the viewport
-          bottom and clipped by this slot, so the footer content scrolls up
-          and uncovers them (curtain reveal, as in Sans's reference). */}
-      <div className="cf-reveal">
-        <div className="cf-reveal__fixed">
-          <div className="cf__divider cf__divider--2" aria-hidden="true" />
-          <div className="cf-reveal__stage">
+      {/* Section 07 — Footer. The slot clips the layer; while the layer fits
+          the viewport it is pinned to the viewport bottom (.cf--pin), so the
+          CTA scrolls away and uncovers the footer from the bottom up. */}
+      <div className="cf-foot">
+        <div className="cf-foot__layer">
+          <div className="cf__panel" aria-hidden="true" />
+          <div className="cf__divider" aria-hidden="true" />
+          <div className="cf-foot__stage">
+            {/* ================= Section 07 — Footer ================= */}
+            <h2 className="cf-talk">
+              <span className="cf-talk__mask cf-talk__mask--1">
+                <span className="cf-talk__line">Let’s Talk</span>
+              </span>
+              <span className="cf-talk__mask cf-talk__mask--2">
+                <span className="cf-talk__line">Together</span>
+              </span>
+            </h2>
+
+            <form className={`cf-email${status.kind === 'error' ? ' has-error' : ''}`} ref={form} noValidate onSubmit={onSubmit} aria-describedby="cf-email-status">
+              <label htmlFor="cf-email-input" className="sr-only">
+                Email address
+              </label>
+              <input
+                id="cf-email-input"
+                className="cf-email__input"
+                type="email"
+                name="email"
+                autoComplete="email"
+                inputMode="email"
+                placeholder="Enter Your Email"
+                aria-invalid={status.kind === 'error'}
+                onInput={() => status.kind !== 'idle' && setStatus({ kind: 'idle' })}
+              />
+              <button type="submit" className="cf-email__go" aria-label="Submit email">
+                <span className="cf-email__disc" aria-hidden="true" />
+                <span className="cf-email__icons" aria-hidden="true">
+                  <BigArrow className="cf-email__icon" />
+                  <BigArrow className="cf-email__icon cf-email__icon--twin" />
+                </span>
+              </button>
+              <span className="cf-email__rule" aria-hidden="true" />
+              <p id="cf-email-status" className={`cf-email__status cf-email__status--${status.kind}`} role="status" aria-live="polite">
+                {status.kind !== 'idle' ? status.text : ''}
+              </p>
+            </form>
+
+            <nav className="cf-links" aria-label="Footer">
+              <div className="cf-block cf-social">
+                <h3 className="cf-block__title">Follow Sans Brothers</h3>
+                {STUDIO_SOCIAL.map(([name, url, ci, ri]) => (
+                  <a key={name} href={url} target="_blank" rel="noreferrer" className="cf-link cf-link--arrow" style={{ left: [0, 125, 237][ci], top: 60 + ri * 33 }}>
+                    <span className="cf-link__label">{name}</span>
+                    <span className="cf-link__arrow">
+                      <DiagArrow />
+                      <DiagArrow className="cf-link__arrow-twin" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+              <div className="cf-block cf-address">
+                <h3 className="cf-block__title">Business enquiry</h3>
+                <p className="cf-address__text">
+                  <a className="cf-link" href="mailto:hello@sansbrothers.com">
+                    <span className="cf-link__label">hello@sansbrothers.com</span>
+                  </a>
+                </p>
+                <p className="cf-address__note">
+                  A concept project by{' '}
+                  <a className="cf-link" href={STUDIO_URL} target="_blank" rel="noreferrer">
+                    <span className="cf-link__label">Sans Brothers</span>
+                  </a>
+                  . Finestra is not for sale and all app data is simulated.
+                </p>
+              </div>
+              {COLUMNS.map((c) => (
+                <div key={c.title} className="cf-block cf-col" style={{ left: c.x }}>
+                  <h3 className="cf-col__title">{c.title}</h3>
+                  <ul>
+                    {c.links.map((l) => (
+                      <li key={l}>
+                        <a href="#" className="cf-link cf-link--muted" onClick={(e) => e.preventDefault()}>
+                          <span className="cf-link__label">{l}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </nav>
+
+            <div className="cf-bottom">
               <p className="cf-copy">©Finestra x Sans Brothers</p>
-              <a href="#" className="cf-word" aria-label="Finestra, back to top" onClick={(e) => (e.preventDefault(), window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }))}>
-                <span className="cf-word__mask"><span className="cf-word__text" aria-hidden="true">Finestra</span></span>
-                <svg className="cf-word__mark" viewBox="0 0 70 56" fill="none" aria-hidden="true">
+              <a href="#" className="cf-logo" aria-label="Finestra home" onClick={(e) => (e.preventDefault(), window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }))}>
+                <svg viewBox="0 0 70 56" width="70" height="56" fill="none" aria-hidden="true">
                   <circle cx="34.833" cy="27.867" r="21.7" fill="white" />
                   <path d="M69.666 27.8668C69.666 20.4761 66.73 13.388 61.504 8.16199C56.2779 2.93596 49.1899 9.69178e-07 41.7992 0C34.4085 -9.69175e-07 27.3205 2.93596 22.0945 8.16199C16.8684 13.388 13.9324 20.4761 13.9324 27.8668H22.6409C25.5266 27.8668 27.7771 25.4485 28.8341 22.7633C29.5281 21.0003 30.5811 19.3801 31.9467 18.0143C34.5598 15.4014 38.1039 13.9334 41.7992 13.9334C45.4946 13.9334 49.0386 15.4014 51.6517 18.0143C54.2647 20.6274 55.7325 24.1715 55.7325 27.8668H69.666Z" fill="#FC5A40" />
                   <path d="M53.6116 38.5308C55.0121 35.1498 55.733 31.5261 55.733 27.8667H69.6648C69.6648 43.2571 57.1884 55.7333 41.798 55.7333C39.3878 55.7333 37.0489 55.4274 34.8185 54.8522C36.0805 54.5271 37.3209 54.113 38.5302 53.6122C41.9112 52.2117 44.9832 50.1591 47.5709 47.5714C50.1586 44.9837 52.2113 41.9117 53.6116 38.5308Z" fill="#FC5A40" />
                   <path d="M0 27.8667C-5.23526e-07 31.5263 0.720795 35.15 2.12123 38.5309C3.52167 41.9119 5.57431 44.9839 8.16199 47.5716C10.7496 50.1591 13.8217 52.2119 17.2026 53.6123C20.5835 55.0128 24.2072 55.7335 27.8668 55.7335C31.5262 55.7335 35.1499 55.0128 38.5309 53.6123C41.9119 52.2119 44.9839 50.1591 47.5715 47.5716C50.1592 44.9839 52.2118 41.9119 53.6123 38.5309C55.0127 35.15 55.7336 31.5263 55.7336 27.8667H47.0251C44.1394 27.8667 41.8889 30.285 40.8319 32.9701C40.8019 33.0466 40.771 33.1227 40.7395 33.1989C40.0393 34.8893 39.013 36.4254 37.7191 37.7192C36.4253 39.0129 34.8892 40.0394 33.1988 40.7396C31.5084 41.4398 29.6966 41.8002 27.8668 41.8002C26.037 41.8002 24.2252 41.4398 22.5348 40.7396C20.8442 40.0394 19.3083 39.0129 18.0143 37.7192C16.7205 36.4254 15.6942 34.8893 14.994 33.1989C14.2938 31.5083 13.9334 29.6965 13.9334 27.8667H0Z" fill="#FC5A40" />
                   <path d="M0.00402832 27.8668C0.00402832 12.4763 12.4804 0 27.8707 0C30.2803 0 32.6185 0.305828 34.8487 0.88081C30.0633 2.11357 25.6489 4.60836 22.0951 8.16201C16.8691 13.388 13.9332 20.4761 13.9332 27.8668H0.00402832Z" fill="#FC5A40" />
                 </svg>
+                <span>Finestra</span>
               </a>
               <ul className="cf-legal">
-                {LEGAL.map(([l]) => (
-                  <li key={l}>
+                {LEGAL.map(([l, x]) => (
+                  <li key={l} style={{ left: x - 979 }}>
                     <a href="#" className="cf-link" onClick={(e) => e.preventDefault()}>
                       <span className="cf-link__label">{l}</span>
                     </a>
                   </li>
                 ))}
               </ul>
+            </div>
           </div>
         </div>
       </div>
-      <div className="cf__divider" aria-hidden="true" />
     </section>
   )
 }
