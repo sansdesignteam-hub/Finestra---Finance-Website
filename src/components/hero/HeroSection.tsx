@@ -13,7 +13,6 @@ import { SocialProof } from './SocialProof'
 import './HeroSection.css'
 
 /** Figma baseline: the hero is laid out on a 1440px stage. */
-const STAGE_W = 1440
 
 /**
  * Master entrance timeline (seconds):
@@ -40,20 +39,6 @@ export function HeroSection() {
   const proof = useRef<IntroHandle>(null)
   const cards = useRef<IntroHandle>(null)
 
-  // Scale the 1440 stage down on narrower desktops; never upscale.
-  useLayoutEffect(() => {
-    const html = document.documentElement
-    const apply = () => {
-      const w = html.clientWidth
-      const k = Math.min(1, w / STAGE_W)
-      html.style.setProperty('--k', String(k))
-      html.style.setProperty('--stage-x', `${(w - STAGE_W * k) / 2}px`)
-    }
-    apply()
-    const ro = new ResizeObserver(apply)
-    ro.observe(html)
-    return () => ro.disconnect()
-  }, [])
 
   // One centralised timeline drives every entrance.
   useLayoutEffect(() => {

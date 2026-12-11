@@ -1,0 +1,211 @@
+/*
+ * Phone layout (< 768px). Every section keeps its absolute "stage", but on
+ * phones the stage is a 390px artboard (see src/lib/stage.ts) and the rules
+ * below re-place its children for that width. Desktop rules are untouched.
+ */
+@media (max-width: 767px) {
+  /* ================= HERO ================= */
+  .hero { height: calc(1010px * var(--k)); }
+  .hero__stage { width: 390px; height: 1010px; }
+  .hero-bg__dots,
+  .hero-bg__spot { --pitch: calc(30px * var(--k)); --r: calc(1.8px * var(--k)); height: calc(760px * var(--k)); }
+  .hero-bg__glows { width: 390px; }
+
+  /* Nav: logo + sign in on top, section capsule as its own row */
+  .nav { height: 128px; }
+  .nav__logo { left: 20px; top: 20px; height: 32px; gap: 7px; }
+  .nav__logo-mark { width: 40px; height: 32px; }
+  .nav__wordmark { font-size: 20px; }
+  .nav__right { left: auto; right: 20px; top: 20px; height: 34px; gap: 0; }
+  .nav__theme,
+  .nav__account { display: none; }
+  .nav__signin { width: 92px; height: 34px; font-size: 14px; }
+  .nav__capsule { top: 72px; height: 42px; padding: 3px; }
+  .nav__list { gap: 0; height: 34px; }
+  .nav__item { height: 34px; padding: 0 9px; font-size: 13px; }
+  .nav__pill { height: 34px; }
+  .nav__icon { display: none; }
+
+  /* Headline, centred */
+  .headline__word { left: 50%; translate: -50% 0; }
+  .headline__word--smart,
+  .headline__word--work { font-size: 70px; letter-spacing: -4px; }
+  .headline__word--smart { top: 178px; translate: calc(-50% - 22px) 0; }
+  .headline__word--copy { left: 296px; translate: none; top: 188px; font-size: 40px; }
+  .headline__word--money { top: 250px; font-size: 84px; letter-spacing: -5px; }
+  .headline__word--work { top: 330px; }
+
+  /* Multiplayer cursors / tags, smaller and tucked around the headline */
+  .fl { scale: 0.78; transform-origin: 0 0; }
+  .fl--website { left: 34px; top: 160px; }
+  .fl--finance { left: 18px; top: 404px; }
+  .fl--business { left: 300px; top: 132px; }
+  .fl--growth { left: 250px; top: 412px; }
+
+  /* Sign-up + social proof */
+  .signup { left: 20px; top: 470px; width: 350px; height: 52px; padding: 4px 4px 4px 20px; }
+  .signup__input { height: 44px; font-size: 15px; }
+  .signup__btn { width: 120px; height: 44px; }
+  .proof { left: 50%; translate: -50% 0; top: 548px; gap: 12px; }
+
+  /* Cards: balance centred, neighbours peek in from both edges */
+  .fcard { top: 640px; }
+  .fcard--deco-left { left: -230px; top: 641px; }
+  .fcard--balance { left: 75px; }
+  .fcard--exchange { left: 334px; }
+  .fcard--stat,
+  .fcard--deco-right { display: none; }
+
+  /* Warm glow under the cards */
+  .amb { top: calc(745px * var(--k)); height: calc(320px * var(--k)); }
+  .amb__shade { top: calc(26px * var(--k)); height: calc(60px * var(--k)); }
+  .amb__blob { height: calc(240px * var(--k)); }
+  .amb__blob--ember { top: calc(60px * var(--k)); border-radius: calc(120px * var(--k)); filter: blur(calc(30px * var(--k))); }
+  .amb__blob--ember-left { top: calc(66px * var(--k)); border-radius: calc(60px * var(--k)); filter: blur(calc(14px * var(--k))); }
+  .amb__blob--amber { top: calc(70px * var(--k)); border-radius: calc(120px * var(--k)); filter: blur(calc(26px * var(--k))); }
+  .amb__blob--white { top: calc(96px * var(--k)); height: calc(260px * var(--k)); border-radius: calc(120px * var(--k)) 0 0 calc(120px * var(--k)); filter: blur(calc(30px * var(--k))); }
+  .amb__flare { top: calc(50px * var(--k)); height: calc(130px * var(--k)); filter: blur(calc(24px * var(--k))); }
+
+  /* ================= MANAGE YOUR FINANCES ================= */
+  .ms { height: calc(1110px * var(--k)); border-top-left-radius: calc(90px * var(--k)); }
+  .ms__stage { width: 390px; height: 1110px; }
+  .ms-headline__line { left: 24px; font-size: 42px; line-height: 42px; }
+  .ms-headline__line--1 { top: 64px; }
+  .ms-headline__line--2 { top: 108px; }
+  .ms-headline__line--3 { top: 152px; }
+  .ms-desc { left: 24px; top: 224px; width: 330px; font-size: 15px; line-height: 23px; }
+  .ms-portrait { left: 62px; top: 340px; scale: 0.78; transform-origin: 0 0; }
+  .ms-card-px { left: 20px; top: 528px; scale: 0.7; transform-origin: 0 0; }
+  .ms-caption { left: 24px; top: 700px; width: 342px; font-size: 15px; line-height: 23px; }
+  .ms-analytics { left: 20px; top: 790px; scale: 0.866; transform-origin: 0 0; }
+
+  /* ================= WHY CHOOSE US ================= */
+  .wy { height: calc(900px * var(--k)); }
+  .wy__stage { width: 390px; height: 900px; }
+  .wy-headline__line { left: 24px; font-size: 42px; line-height: 42px; }
+  .wy-headline__line--1 { top: 56px; }
+  .wy-headline__line--2 { top: 100px; }
+  .wy-headline__line--3 { top: 144px; }
+  .wy-desc { left: 24px; top: 210px; width: 330px; font-size: 15px; line-height: 23px; }
+  .wy-sep { display: none; }
+  .wy-stat,
+  .wy-stat--customers,
+  .wy-stat--impact,
+  .wy-stat--experience { left: 24px; width: 342px; }
+  .wy-stat--customers { top: 318px; }
+  .wy-stat--impact { top: 538px; }
+  .wy-stat--experience { top: 758px; }
+  .wy-stat__value { top: 50px; }
+  .wy-stat__num { font-size: 104px; }
+  .wy-stat--customers .wy-stat__unit { font-size: 38px; }
+  .wy-stat--impact .wy-stat__unit,
+  .wy-stat--experience .wy-stat__unit { font-size: 30px; }
+  .wy-stat__text { top: 140px; font-size: 16px; line-height: 24px; }
+
+  /* ================= CHOOSE THE RIGHT SERVICES ================= */
+  .sv { height: calc(990px * var(--k)); }
+  .sv__stage { width: 390px; height: 990px; }
+  .sv-headline__line { left: 24px; font-size: 42px; line-height: 42px; }
+  .sv-headline__line--1 { top: 56px; }
+  .sv-headline__line--2 { top: 100px; }
+  .sv-headline__line--3 { top: 144px; }
+  .sv-desc { left: 24px; top: 210px; width: 342px; font-size: 15px; line-height: 23px; }
+  .sv-card { left: 20px; top: 360px; scale: 0.668; transform-origin: 0 0; }
+  .sv-grid { left: 20px; top: 694px; width: 350px; grid-template-columns: repeat(3, 116.67px); grid-auto-rows: 124px; row-gap: 8px; }
+  .sv-hl { width: 116.67px; height: 124px; }
+  .sv-tile { gap: 10px; padding: 24px 4px; }
+  .sv-tile__pattern { width: 100%; height: 100%; }
+  .sv-tile__icon-wrap { width: 40px; height: 40px; }
+  .sv-tile__icon { width: 40px; height: 40px; }
+  .sv-tile__label { width: 100%; font-size: 14px; line-height: 20px; }
+
+  /* ================= TESTIMONIAL ================= */
+  .tm { height: calc(1250px * var(--k)); }
+  .tm__stage { width: 390px; height: 1250px; }
+  .tm-headline__line { left: 24px; font-size: 42px; line-height: 42px; }
+  .tm-headline__line--1 { top: 56px; }
+  .tm-headline__line--2 { top: 100px; }
+  .tm-headline__line--3 { top: 144px; }
+  .tm-desc { left: 24px; top: 210px; width: 342px; font-size: 15px; line-height: 23px; }
+
+  /* Active card centred; neighbours wait just off-canvas (swipe / arrows) */
+  .tc[data-role='active'] { left: 29.5px; top: 330px; }
+  .tc[data-role='prev'] { left: -360px; top: 400px; }
+  .tc[data-role='next'] { left: 410px; top: 374px; }
+  .tc[data-role='hidden'] { left: 720px; }
+
+  /* Quote panel under the card */
+  .tp { left: 20px; top: 792px; width: 350px; height: 338px; }
+  .tp__mark { left: 28px; top: 30px; width: 70px; height: 51px; }
+  .tp__quote { left: 28px; top: 104px; width: 294px; font-size: 18px; line-height: 29px; }
+  .tp__foot { left: 28px; top: 290px; width: 294px; font-size: 15px; line-height: 24px; }
+  .tp__foot > span:nth-child(2) { left: 120px; }
+
+  .tm-arrow--prev { left: 131px; top: 1160px; }
+  .tm-arrow--next { left: 203px; top: 1160px; }
+
+  /* ================= CTA + FOOTER ================= */
+  .cf { height: calc(1790px * var(--k)); }
+  .cf__bg { border-radius: calc(36px * var(--k)) calc(36px * var(--k)) 0 0; }
+  .cf__stage { width: 390px; height: 1790px; }
+  .cf__panel { top: calc(760px * var(--k)); border-top-left-radius: calc(48px * var(--k)); }
+  .cf__divider { top: calc(1612px * var(--k)); }
+
+  .cf-aurora { top: calc(430px * var(--k)); height: calc(1400px * var(--k)); }
+  .cf-aurora__blob { height: calc(400px * var(--k)); }
+  .cf-aurora__blob--ember { top: calc(230px * var(--k)); border-radius: calc(200px * var(--k)); filter: blur(calc(40px * var(--k))); }
+  .cf-aurora__blob--ember-left { top: calc(236px * var(--k)); border-radius: calc(70px * var(--k)); filter: blur(calc(14px * var(--k))); }
+  .cf-aurora__blob--amber { top: calc(246px * var(--k)); border-radius: calc(200px * var(--k)); filter: blur(calc(28px * var(--k))); }
+  .cf-aurora__blob--white { top: calc(276px * var(--k)); border-radius: calc(200px * var(--k)) 0 0 calc(200px * var(--k)); filter: blur(calc(28px * var(--k))); }
+
+  /* CTA */
+  .cf-head__mask { left: 24px; font-size: 44px; line-height: 46px; }
+  .cf-head__mask--1 { top: 64px; }
+  .cf-head__mask--2 { top: 112px; }
+  .cf-desc { left: 24px; top: 180px; width: 342px; font-size: 16px; line-height: 24px; }
+  .cf-price { left: 24px; top: 296px; }
+  .cf-price__rule { left: 162px; top: 315px; }
+  .cf-btn-wrap { left: 192px; top: 305px; }
+
+  /* Dashboard cards, same arrangement at 62% */
+  .cf-card { scale: 0.62; transform-origin: 0 0; }
+  .cf-goal { left: 18px; top: 404px; }
+  .cf-chart { left: 18px; top: 505px; }
+  .cf-income { left: 200px; top: 432px; }
+
+  /* Footer */
+  .cf-talk__mask { left: 24px; font-size: 54px; line-height: 64px; }
+  .cf-talk__mask--1 { top: 812px; }
+  .cf-talk__mask--2 { top: 876px; }
+  .cf-email { left: 24px; top: 980px; width: 342px; height: 64px; }
+  .cf-email__input { width: 290px; height: 40px; font-size: 24px; }
+  .cf-email__go { left: 302px; top: 0; }
+  .cf-email__rule { top: 64px; width: 342px; }
+  .cf-email__status { top: 74px; }
+
+  .cf-col { top: 1100px; }
+  .cf-col:nth-child(3) { left: 24px !important; }
+  .cf-col:nth-child(4) { left: 128px !important; }
+  .cf-col:nth-child(5) { left: 266px !important; }
+  .cf-col__title { font-size: 16px; line-height: 24px; }
+  .cf-col ul { margin-top: 18px !important; gap: 14px; }
+  .cf-col .cf-link { font-size: 14px; }
+  .cf-social { left: 24px; top: 1300px; width: 342px; }
+  .cf-block__title { font-size: 20px; line-height: 30px; }
+  .cf-social .cf-link { font-size: 16px; line-height: 24px; }
+  .cf-address { left: 24px; top: 1448px; width: 342px; }
+  .cf-address__text { margin-top: 16px !important; font-size: 16px; line-height: 24px; }
+  .cf-address__text .cf-link { font-size: 16px; line-height: 24px; }
+  .cf-address__note { width: 342px; }
+
+  .cf-logo { left: 50%; translate: -50% 0; top: 1638px; font-size: 28px; }
+  .cf-logo svg { width: 58px; height: 46px; }
+  .cf-copy { left: 50%; translate: -50% 0; top: 1714px; font-size: 14px; }
+  .cf-legal { left: 50%; translate: -50% 0; top: 1748px; width: 341px; }
+  .cf-legal .cf-link { font-size: 14px; }
+
+  /* ================= PRELOADER ================= */
+  .pl__foot { left: 20px; right: 20px; bottom: 28px; gap: 16px; }
+  .pl__num { font-size: 64px; }
+  .pl__meta { flex: none; font-size: 13px; text-align: right; }
+}

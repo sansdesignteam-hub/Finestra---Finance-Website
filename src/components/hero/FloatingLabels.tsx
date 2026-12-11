@@ -144,7 +144,10 @@ export const FloatingLabels = forwardRef<IntroHandle>(function FloatingLabels(_,
           ],
         },
       ]
-      roam.forEach(({ sel, cursor, delay, points }) => {
+      // Phones: the 390 artboard is much narrower, so roam in a tighter box.
+      const m = document.documentElement.dataset.bp === 'm' ? 0.35 : 1
+      roam.forEach(({ sel, cursor, delay, points: raw }) => {
+        const points = raw.map((p) => ({ x: p.x * m, y: p.y * m }))
         const tl = gsap.timeline({ repeat: -1, delay, repeatDelay: 1.2 })
         let prev = { x: 0, y: 0 }
         points.forEach((pt) => {
