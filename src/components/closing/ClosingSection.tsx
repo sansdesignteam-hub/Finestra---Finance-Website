@@ -195,12 +195,23 @@ export function ClosingSection() {
       let live: gsap.core.Timeline | null = null
       const startLive = () => {
         q('.cf-cards')[0].classList.add('is-live')
-        // Gentle float: the stacked left pair moves together (so they never
-        // touch), the income card drifts on its own slower, offset cycle.
+        // Floating cards: each card bobs on its own phase with a slight tilt,
+        // and its shadow grows/softens as it rises so it reads as hovering.
+        // The stacked left pair keeps a small phase lag so their 10px gap
+        // never closes (max relative drift ≈ 6px).
         const [goalCard, chartCard, incomeCard] = cards
+        const float = (el: HTMLElement, amp: number, rot: number, dur: number, delay: number) => [
+          gsap.fromTo(el, { y: 0, rotation: -rot }, { y: -amp, rotation: rot, duration: dur, ease: 'sine.inOut', repeat: -1, yoyo: true, delay }),
+          gsap.fromTo(
+            el,
+            { boxShadow: '0 10px 18px rgba(0,0,0,0.22)' },
+            { boxShadow: '0 34px 46px rgba(0,0,0,0.12)', duration: dur, ease: 'sine.inOut', repeat: -1, yoyo: true, delay },
+          ),
+        ]
         const floats = [
-          gsap.to([goalCard, chartCard], { y: -10, duration: 3.2, ease: 'sine.inOut', repeat: -1, yoyo: true }),
-          gsap.to(incomeCard, { y: -12, duration: 3.8, ease: 'sine.inOut', repeat: -1, yoyo: true, delay: 1.2 }),
+          ...float(goalCard, 14, 0.4, 3.4, 0),
+          ...float(chartCard, 14, 0.3, 3.4, 0.5),
+          ...float(incomeCard, 18, 1.4, 4, 1),
         ]
         // Hover lift uses yPercent so it stacks on top of the float's y.
         cards.forEach((c) => {

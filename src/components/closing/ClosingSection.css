@@ -384,10 +384,7 @@
 .cf-chip, .cf-bar { will-change: transform; }
 
 /* Hover: GSAP lifts the card (yPercent, on top of the float); CSS adds depth. */
-.cf-cards.is-live .cf-card { transition: box-shadow 0.5s var(--ease-out); }
-@media (hover: hover) and (pointer: fine) {
-  .cf-cards.is-live .cf-card:hover { box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28); }
-}
+.cf-cards.is-live .cf-card { will-change: transform; }
 .cf-chip--1 { left: 29px; top: 164px; }
 .cf-chip--2 { left: 88px; top: 128px; }
 .cf-chip--3 { left: 212px; top: 151px; }
