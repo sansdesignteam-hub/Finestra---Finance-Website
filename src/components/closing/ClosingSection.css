@@ -440,8 +440,8 @@
   left: 120px;
   display: block;
   overflow: hidden;
-  padding: 0.08em 0.06em 0.04em;
-  margin: -0.08em -0.06em -0.04em;
+  padding: 0.22em 0.06em 0.04em;
+  margin: -0.22em -0.06em -0.04em;
   font-size: 80px;
   line-height: 96px;
   letter-spacing: -0.02em;
@@ -450,6 +450,8 @@
   color: var(--c-text);
 }
 .cf-talk__line { display: block; }
+.cf-talk { cursor: default; }
+.cf-talk__char { will-change: transform; }
 .cf-talk__mask--1 { top: 787px; font-family: var(--font-sans); font-weight: 400; }
 .cf-talk__mask--2 { top: 883px; font-family: var(--font-serif); font-weight: 400; }
 
@@ -652,8 +654,7 @@
   font: 500 32.6px/48.9px var(--font-sans);
 }
 .cf-logo svg path { stroke: #FC5A40; stroke-width: 0.45; stroke-linejoin: round; }
-.cf-logo svg { display: block; transition: transform 0.6s var(--ease-out); }
-.cf-logo:hover svg { transform: rotate(-90deg); }
+.cf-logo svg { display: block; }
 .cf-logo:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 4px; border-radius: 8px; }
 .cf-legal { position: absolute; left: 979px; top: 1453px; width: 341px; height: 18px; }
 .cf-legal li { position: absolute; top: 0; }

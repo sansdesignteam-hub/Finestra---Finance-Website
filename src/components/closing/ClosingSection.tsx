@@ -285,6 +285,85 @@ export function ClosingSection() {
     }
   }, [])
 
+  /* ---------- Footer motion (no new content, existing elements only) ---------- */
+  useLayoutEffect(() => {
+    if (prefersReducedMotion()) return
+    const el = root.current!
+    const slot = el.querySelector('.cf-foot') as HTMLElement
+    const q = gsap.utils.selector(el)
+    const cleanup: (() => void)[] = []
+    const ctx = gsap.context(() => {
+      const m = document.documentElement.dataset.bp === 'm' ? 0.5 : 1
+      // 1. Depth while the curtain lifts: blocks nearer the top of the footer
+      //    are uncovered last, so they start further away and settle exactly
+      //    when the footer is fully on screen.
+      const settle = (targets: Element[] | Element, from: gsap.TweenVars) =>
+        gsap.fromTo(targets, from, {
+          x: 0, y: 0, autoAlpha: 1, ease: 'none',
+          scrollTrigger: { trigger: slot, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 },
+        })
+      settle(q('.cf-talk__mask--1'), { x: -70 * m, y: 90 * m })
+      settle(q('.cf-talk__mask--2'), { x: 90 * m, y: 90 * m })
+      settle(q('.cf-email'), { y: 80 * m, autoAlpha: 0.2 })
+      settle(q('.cf-col'), { y: 60 * m, autoAlpha: 0.3, stagger: 0.04 })
+      settle(q('.cf-social'), { y: 60 * m, autoAlpha: 0.3 })
+      settle(q('.cf-address'), { y: 40 * m, autoAlpha: 0.3 })
+      settle(q('.cf-copy, .cf-logo, .cf-legal'), { y: 24 * m, autoAlpha: 0.4 })
+
+      // 2. Once the footer is (almost) fully uncovered: the email rule draws
+      //    across and the arrow pops in.
+      const rule = q('.cf-email__rule')[0]
+      gsap.set(rule, { scaleX: 0, transformOrigin: '0 50%' })
+      ScrollTrigger.create({
+        trigger: slot,
+        start: 'clamp(bottom-=140 bottom)',
+        once: true,
+        onEnter: () => {
+          gsap.to(rule, { scaleX: 1, duration: 1.2, ease: 'power3.inOut' })
+          gsap.fromTo(q('.cf-email__go'), { rotation: -90, scale: 0.6 }, { rotation: 0, scale: 1, duration: 0.9, ease: 'back.out(1.8)', delay: 0.3 })
+        },
+      })
+
+      // 3. "Let's Talk Together": a letter wave on hover.
+      const split = SplitText.create(q('.cf-talk__line'), { type: 'chars', charsClass: 'cf-talk__char' })
+      cleanup.push(() => split.revert())
+      if (canHover()) {
+        const talk = q('.cf-talk')[0] as HTMLElement
+        const wave = () =>
+          gsap.timeline({ overwrite: 'auto' })
+            .to(split.chars, { yPercent: -18, color: '#FC5A40', duration: 0.28, ease: 'power2.out', stagger: 0.025 })
+            .to(split.chars, { yPercent: 0, color: '', duration: 0.5, ease: 'power3.out', stagger: 0.025 }, 0.22)
+        talk.addEventListener('pointerenter', wave)
+        cleanup.push(() => talk.removeEventListener('pointerenter', wave))
+      }
+
+      // 4. Logo ring spins with scroll speed and settles upright; hover gives
+      //    it one full turn.
+      const ring = q('.cf-logo svg')[0]
+      const spin = gsap.quickTo(ring, 'rotation', { duration: 0.8, ease: 'power3.out' })
+      let angle = 0
+      // When scrolling stops, the ring finishes its turn and rests upright.
+      const rest = gsap.delayedCall(0.18, () => ((angle = Math.round(angle / 360) * 360), spin(angle))).pause()
+      ScrollTrigger.create({
+        trigger: slot,
+        start: 'top bottom',
+        end: 'bottom bottom',
+        onUpdate: (self) => {
+          angle += gsap.utils.clamp(-40, 40, self.getVelocity() / 60)
+          spin(angle)
+          rest.restart(true)
+        },
+      })
+      if (canHover()) {
+        const logo = q('.cf-logo')[0] as HTMLElement
+        const turn = () => ((angle = Math.round(angle / 360) * 360 + 360), spin(angle))
+        logo.addEventListener('pointerenter', turn)
+        cleanup.push(() => logo.removeEventListener('pointerenter', turn))
+      }
+    }, el)
+    return () => (cleanup.forEach((f) => f()), ctx.revert())
+  }, [])
+
   /* ---------- Living aurora (CTA band) ---------- */
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return
