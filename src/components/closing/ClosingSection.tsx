@@ -265,25 +265,20 @@ export function ClosingSection() {
         gsap.timeline().to(groups[1], { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08 }),
       )
 
-      // Big wordmark: both rules draw across, letters rise out of their mask,
-      // the ring mark spins in, then the bottom bar settles.
+      // Wordmark band: the curtain reveal is the entrance, so the letters and
+      // bottom bar stay put; only the rules draw and the ring mark spins in.
       const dividers = q('.cf__divider')
       gsap.set(dividers, { scaleX: 0, transformOrigin: '0 50%' })
       const wordSplit = SplitText.create(q('.cf-word__text')[0], { type: 'chars', charsClass: 'cf-word__char' })
       splits.push(wordSplit)
       const wordChars = wordSplit.chars as HTMLElement[]
       const mark = q('.cf-word__mark')[0]
-      gsap.set(wordChars, { yPercent: 110 })
       gsap.set(mark, { rotation: -180, scale: 0.4, autoAlpha: 0 })
-      const bottom = q('.cf-copy, .cf-legal li')
-      gsap.set(bottom, { autoAlpha: 0, y: 14 })
-      cue(q('.cf-word')[0], 0, () =>
+      cue(q('.cf-reveal')[0], 0, () =>
         gsap
           .timeline()
           .to(dividers, { scaleX: 1, duration: 1.2, ease: 'power3.inOut', stagger: 0.15 })
-          .to(wordChars, { yPercent: 0, duration: 1, ease: 'power4.out', stagger: 0.045 }, 0.2)
-          .to(mark, { rotation: 0, scale: 1, autoAlpha: 1, duration: 1.2, ease: 'back.out(1.4)' }, 0.55)
-          .to(bottom, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.05 }, 0.8),
+          .to(mark, { rotation: 0, scale: 1, autoAlpha: 1, duration: 1.2, ease: 'back.out(1.4)' }, 0.3),
       )
       // Hover: a quick wave through the letters, the ring turns a quarter.
       const word = q('.cf-word')[0]
@@ -434,8 +429,6 @@ export function ClosingSection() {
       </div>
 
       <div className="cf__panel" aria-hidden="true" />
-      <div className="cf__divider" aria-hidden="true" />
-      <div className="cf__divider cf__divider--2" aria-hidden="true" />
 
       <div className="cf__stage">
         {/* ================= Section 06 — CTA ================= */}
@@ -622,29 +615,39 @@ export function ClosingSection() {
           ))}
         </nav>
 
-        <div className="cf-bottom">
-          <p className="cf-copy">©Finestra x Sans Brothers</p>
-          <a href="#" className="cf-word" aria-label="Finestra, back to top" onClick={(e) => (e.preventDefault(), window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }))}>
-            <span className="cf-word__mask"><span className="cf-word__text" aria-hidden="true">Finestra</span></span>
-            <svg className="cf-word__mark" viewBox="0 0 70 56" fill="none" aria-hidden="true">
-              <circle cx="34.833" cy="27.867" r="21.7" fill="white" />
-              <path d="M69.666 27.8668C69.666 20.4761 66.73 13.388 61.504 8.16199C56.2779 2.93596 49.1899 9.69178e-07 41.7992 0C34.4085 -9.69175e-07 27.3205 2.93596 22.0945 8.16199C16.8684 13.388 13.9324 20.4761 13.9324 27.8668H22.6409C25.5266 27.8668 27.7771 25.4485 28.8341 22.7633C29.5281 21.0003 30.5811 19.3801 31.9467 18.0143C34.5598 15.4014 38.1039 13.9334 41.7992 13.9334C45.4946 13.9334 49.0386 15.4014 51.6517 18.0143C54.2647 20.6274 55.7325 24.1715 55.7325 27.8668H69.666Z" fill="#FC5A40" />
-              <path d="M53.6116 38.5308C55.0121 35.1498 55.733 31.5261 55.733 27.8667H69.6648C69.6648 43.2571 57.1884 55.7333 41.798 55.7333C39.3878 55.7333 37.0489 55.4274 34.8185 54.8522C36.0805 54.5271 37.3209 54.113 38.5302 53.6122C41.9112 52.2117 44.9832 50.1591 47.5709 47.5714C50.1586 44.9837 52.2113 41.9117 53.6116 38.5308Z" fill="#FC5A40" />
-              <path d="M0 27.8667C-5.23526e-07 31.5263 0.720795 35.15 2.12123 38.5309C3.52167 41.9119 5.57431 44.9839 8.16199 47.5716C10.7496 50.1591 13.8217 52.2119 17.2026 53.6123C20.5835 55.0128 24.2072 55.7335 27.8668 55.7335C31.5262 55.7335 35.1499 55.0128 38.5309 53.6123C41.9119 52.2119 44.9839 50.1591 47.5715 47.5716C50.1592 44.9839 52.2118 41.9119 53.6123 38.5309C55.0127 35.15 55.7336 31.5263 55.7336 27.8667H47.0251C44.1394 27.8667 41.8889 30.285 40.8319 32.9701C40.8019 33.0466 40.771 33.1227 40.7395 33.1989C40.0393 34.8893 39.013 36.4254 37.7191 37.7192C36.4253 39.0129 34.8892 40.0394 33.1988 40.7396C31.5084 41.4398 29.6966 41.8002 27.8668 41.8002C26.037 41.8002 24.2252 41.4398 22.5348 40.7396C20.8442 40.0394 19.3083 39.0129 18.0143 37.7192C16.7205 36.4254 15.6942 34.8893 14.994 33.1989C14.2938 31.5083 13.9334 29.6965 13.9334 27.8667H0Z" fill="#FC5A40" />
-              <path d="M0.00402832 27.8668C0.00402832 12.4763 12.4804 0 27.8707 0C30.2803 0 32.6185 0.305828 34.8487 0.88081C30.0633 2.11357 25.6489 4.60836 22.0951 8.16201C16.8691 13.388 13.9332 20.4761 13.9332 27.8668H0.00402832Z" fill="#FC5A40" />
-            </svg>
-          </a>
-          <ul className="cf-legal">
-            {LEGAL.map(([l]) => (
-              <li key={l}>
-                <a href="#" className="cf-link" onClick={(e) => e.preventDefault()}>
-                  <span className="cf-link__label">{l}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+      </div>
+
+      {/* Reveal band: the wordmark + bottom bar are pinned to the viewport
+          bottom and clipped by this slot, so the footer content scrolls up
+          and uncovers them (curtain reveal, as in Sans's reference). */}
+      <div className="cf-reveal">
+        <div className="cf-reveal__fixed">
+          <div className="cf__divider cf__divider--2" aria-hidden="true" />
+          <div className="cf-reveal__stage">
+              <p className="cf-copy">©Finestra x Sans Brothers</p>
+              <a href="#" className="cf-word" aria-label="Finestra, back to top" onClick={(e) => (e.preventDefault(), window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }))}>
+                <span className="cf-word__mask"><span className="cf-word__text" aria-hidden="true">Finestra</span></span>
+                <svg className="cf-word__mark" viewBox="0 0 70 56" fill="none" aria-hidden="true">
+                  <circle cx="34.833" cy="27.867" r="21.7" fill="white" />
+                  <path d="M69.666 27.8668C69.666 20.4761 66.73 13.388 61.504 8.16199C56.2779 2.93596 49.1899 9.69178e-07 41.7992 0C34.4085 -9.69175e-07 27.3205 2.93596 22.0945 8.16199C16.8684 13.388 13.9324 20.4761 13.9324 27.8668H22.6409C25.5266 27.8668 27.7771 25.4485 28.8341 22.7633C29.5281 21.0003 30.5811 19.3801 31.9467 18.0143C34.5598 15.4014 38.1039 13.9334 41.7992 13.9334C45.4946 13.9334 49.0386 15.4014 51.6517 18.0143C54.2647 20.6274 55.7325 24.1715 55.7325 27.8668H69.666Z" fill="#FC5A40" />
+                  <path d="M53.6116 38.5308C55.0121 35.1498 55.733 31.5261 55.733 27.8667H69.6648C69.6648 43.2571 57.1884 55.7333 41.798 55.7333C39.3878 55.7333 37.0489 55.4274 34.8185 54.8522C36.0805 54.5271 37.3209 54.113 38.5302 53.6122C41.9112 52.2117 44.9832 50.1591 47.5709 47.5714C50.1586 44.9837 52.2113 41.9117 53.6116 38.5308Z" fill="#FC5A40" />
+                  <path d="M0 27.8667C-5.23526e-07 31.5263 0.720795 35.15 2.12123 38.5309C3.52167 41.9119 5.57431 44.9839 8.16199 47.5716C10.7496 50.1591 13.8217 52.2119 17.2026 53.6123C20.5835 55.0128 24.2072 55.7335 27.8668 55.7335C31.5262 55.7335 35.1499 55.0128 38.5309 53.6123C41.9119 52.2119 44.9839 50.1591 47.5715 47.5716C50.1592 44.9839 52.2118 41.9119 53.6123 38.5309C55.0127 35.15 55.7336 31.5263 55.7336 27.8667H47.0251C44.1394 27.8667 41.8889 30.285 40.8319 32.9701C40.8019 33.0466 40.771 33.1227 40.7395 33.1989C40.0393 34.8893 39.013 36.4254 37.7191 37.7192C36.4253 39.0129 34.8892 40.0394 33.1988 40.7396C31.5084 41.4398 29.6966 41.8002 27.8668 41.8002C26.037 41.8002 24.2252 41.4398 22.5348 40.7396C20.8442 40.0394 19.3083 39.0129 18.0143 37.7192C16.7205 36.4254 15.6942 34.8893 14.994 33.1989C14.2938 31.5083 13.9334 29.6965 13.9334 27.8667H0Z" fill="#FC5A40" />
+                  <path d="M0.00402832 27.8668C0.00402832 12.4763 12.4804 0 27.8707 0C30.2803 0 32.6185 0.305828 34.8487 0.88081C30.0633 2.11357 25.6489 4.60836 22.0951 8.16201C16.8691 13.388 13.9332 20.4761 13.9332 27.8668H0.00402832Z" fill="#FC5A40" />
+                </svg>
+              </a>
+              <ul className="cf-legal">
+                {LEGAL.map(([l]) => (
+                  <li key={l}>
+                    <a href="#" className="cf-link" onClick={(e) => e.preventDefault()}>
+                      <span className="cf-link__label">{l}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+          </div>
         </div>
       </div>
+      <div className="cf__divider" aria-hidden="true" />
     </section>
   )
 }

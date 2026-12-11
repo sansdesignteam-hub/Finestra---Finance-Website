@@ -246,12 +246,15 @@
   .cf-address__text .cf-link { font-size: 14px; line-height: 21px; }
   .cf-address__note { width: 342px; font-size: 12px; line-height: 18px; }
 
-  .cf__divider--2 { top: calc(1488px * var(--k)); }
-  .cf-word { left: 18px; top: 1392px; gap: 8px; }
+  .cf-reveal { top: calc(1370px * var(--k)); }
+  .cf-reveal__fixed { height: calc(220px * var(--k)); }
+  .cf-reveal__stage { width: 390px; height: 220px; }
+  .cf__divider--2 { top: calc(118px * var(--k)); }
+  .cf-word { left: 18px; top: 22px; gap: 8px; }
   .cf-word__text { font-size: 84px; }
   .cf-word__mark { width: 60px; margin-top: 10px; }
-  .cf-copy { left: 24px; top: 1510px; font-size: 13px; }
-  .cf-legal { left: 24px; right: auto; top: 1540px; gap: 18px; }
+  .cf-copy { left: 24px; top: 140px; font-size: 13px; }
+  .cf-legal { left: 24px; right: auto; top: 170px; gap: 18px; }
   .cf-legal .cf-link { font-size: 13px; }
 
   /* ================= PRELOADER ================= */

@@ -633,16 +633,45 @@
 .cf-link:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 4px; border-radius: 2px; }
 
 /* ---------- Bottom bar ---------- */
-.cf-bottom { position: absolute; inset: 0; pointer-events: none; }
-.cf-bottom > * { pointer-events: auto; }
-.cf__divider--2 { top: calc(1716px * var(--k)); }
+/* Curtain reveal (Sans's reference): the last 420px of the footer is an empty
+   slot. Its content is position:fixed to the viewport bottom and clipped by the
+   slot's clip-path, so while the page scrolls the footer above slides up and
+   uncovers the wordmark band bottom-first, with the bottom bar always in place. */
+.cf-reveal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(1380px * var(--k));
+  bottom: 0;
+  clip-path: inset(0);
+}
+.cf-reveal__fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(420px * var(--k));
+  background: #ffffff;
+}
+.cf-reveal__stage {
+  position: absolute;
+  top: 0;
+  left: var(--stage-x);
+  width: 1440px;
+  height: 420px;
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+}
+.cf-reveal__stage p,
+.cf-reveal__stage ul { margin: 0; padding: 0; list-style: none; }
+.cf__divider--2 { top: calc(336px * var(--k)); }
 
 /* Giant wordmark between the two rules (footer pattern from Sans's reference):
    "Finestra" set edge to edge with the ring mark as a raised accent. */
 .cf-word {
   position: absolute;
   left: 100px;
-  top: 1414px;
+  top: 34px;
   display: flex;
   align-items: flex-start;
   gap: 22px;
@@ -672,8 +701,8 @@
 .cf-word__mark path { stroke: #FC5A40; stroke-width: 0.45; stroke-linejoin: round; }
 .cf-word:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 8px; border-radius: 12px; }
 
-.cf-copy { position: absolute; left: 120px; top: 1752px; font-size: 16px; line-height: 17.6px; color: #6b7280; white-space: nowrap; }
-.cf-legal { position: absolute; right: 120px; top: 1752px; display: flex; gap: 32px; }
+.cf-copy { position: absolute; left: 120px; top: 372px; font-size: 16px; line-height: 17.6px; color: #6b7280; white-space: nowrap; }
+.cf-legal { position: absolute; right: 120px; top: 372px; display: flex; gap: 32px; }
 .cf-legal li { position: static; }
 .cf-legal .cf-link { font-size: 16px; line-height: 17.6px; color: #6b7280; }
 
