@@ -18,6 +18,8 @@ export const HeroHeadline = forwardRef<IntroHandle>(function HeroHeadline(_, ref
     if (!word || !s) return
     const w = word.offsetWidth
     const h = word.offsetHeight
+    // Phone layout centres SMART and hangs © off its right edge (src/mobile.css).
+    root.current?.style.setProperty('--smart-w', `${w}px`)
     ;(s.chars as HTMLElement[]).forEach((c) => {
       c.style.backgroundSize = `${w}px ${h}px`
       c.style.backgroundPosition = `${-c.offsetLeft}px ${-c.offsetTop}px`
