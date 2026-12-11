@@ -119,25 +119,28 @@ export function ManageSection() {
       chart.current!.prepare()
       once(chartEl, CUE.chart, () => chart.current!.intro())
 
-      /* Layered parallax over the whole section scroll: each layer has its own
-         depth, so the composition opens up as you scroll (feedback: "bisa dibuat
-         parallax"). Phones get half the travel. */
+      /* Layered parallax while the section scrolls IN: every layer starts offset
+         by its own depth and lands on the Figma layout exactly when the whole
+         section is on screen (bottom of section = bottom of viewport), so
+         nothing is still moving once the content is fully visible.
+         Phones get half the travel. */
       const amp = document.documentElement.dataset.bp === 'm' ? 0.5 : 1
-      const depth = (target: gsap.TweenTarget, from: gsap.TweenVars, to: gsap.TweenVars) =>
+      const settle = (target: gsap.TweenTarget, from: gsap.TweenVars) =>
         gsap.fromTo(target, from, {
-          ...to,
+          x: 0,
+          y: 0,
           ease: 'none',
-          scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1 },
+          scrollTrigger: { trigger: section, start: 'top bottom', end: 'clamp(bottom bottom)', scrub: 0.8 },
         })
-      // background → foreground
-      depth(q('.ms-headline__line--1'), { x: -40 * amp }, { x: 30 * amp })
-      depth(q('.ms-headline__line--2'), { x: 60 * amp }, { x: -50 * amp })
-      depth(q('.ms-headline__line--3'), { x: -30 * amp }, { x: 40 * amp })
-      depth(desc, { y: 40 * amp }, { y: -40 * amp })
-      depth(q('.ms-figure'), { y: 60 * amp }, { y: -60 * amp }) // portrait + caption (slow)
-      depth(q('.ms-portrait__px'), { y: 60 }, { y: -60 }) // photo drifts inside its frame
-      depth(chartEl, { y: 110 * amp }, { y: -110 * amp }) // mid layer
-      depth(q('.ms-card-px'), { y: 160 * amp }, { y: -170 * amp }) // closest layer, fastest
+      // background → foreground (bigger offset = closer layer)
+      settle(q('.ms-headline__line--1'), { x: -60 * amp })
+      settle(q('.ms-headline__line--2'), { x: 80 * amp })
+      settle(q('.ms-headline__line--3'), { x: -45 * amp })
+      settle(desc, { y: 60 * amp })
+      settle(q('.ms-figure'), { y: 90 * amp }) // portrait + caption (slow)
+      settle(q('.ms-portrait__px'), { y: 60 }) // photo drifts inside its frame
+      settle(chartEl, { y: 170 * amp }) // mid layer
+      settle(q('.ms-card-px'), { y: 260 * amp }) // closest layer, fastest
 
       /* 07 · Caption. */
       const caption = q('.ms-caption')[0]
