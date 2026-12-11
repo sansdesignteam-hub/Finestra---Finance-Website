@@ -191,7 +191,7 @@
   .tm-arrow--next { left: 203px; top: 940px; }
 
   /* ================= CTA + FOOTER ================= */
-  .cf { height: calc(1530px * var(--k)); --foot-top: 640px; --foot-h: 890px; }
+  .cf { height: calc(1530px * var(--k)); --foot-top: 640px; --foot-h: 890px; --foot-r: 44px; }
   .cf__bg { border-radius: calc(32px * var(--k)) calc(32px * var(--k)) 0 0; }
   .cf__stage { width: 390px; height: 1530px; }
   .cf-foot__stage { width: 390px; height: 1530px; }

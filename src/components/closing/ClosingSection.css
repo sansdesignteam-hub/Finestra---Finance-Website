@@ -703,6 +703,7 @@
 .cf {
   --foot-top: 739px;
   --foot-h: 770px; /* 1509 - 739 */
+  --foot-r: 80px;
 }
 .cf-foot {
   position: absolute;
@@ -710,7 +711,8 @@
   right: 0;
   top: calc(var(--foot-top) * var(--k));
   bottom: 0;
-  clip-path: inset(0);
+  /* the rounded top-left corner rides on the moving reveal edge */
+  clip-path: inset(0 round calc(var(--foot-r) * var(--k)) 0 0 0);
 }
 .cf-foot__layer {
   position: absolute;
