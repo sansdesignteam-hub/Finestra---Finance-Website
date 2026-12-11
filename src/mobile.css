@@ -55,9 +55,9 @@
   /* Multiplayer cursors / tags at 72% (zoom also shrinks their roaming paths) */
   .fl__float { zoom: 0.72; }
   .fl--website { left: 40px; top: 96px; }
-  .fl--finance { left: 282px; top: 296px; }
+  .fl--finance { left: 22px; top: 286px; }
   .fl--business { left: 286px; top: 78px; }
-  .fl--growth { left: 34px; top: 262px; }
+  .fl--growth { left: 262px; top: 262px; }
 
   /* Sign-up + social proof */
   .signup { left: 30px; top: 336px; width: 330px; height: 46px; padding: 4px 4px 4px 18px; }

@@ -130,6 +130,15 @@ export const FloatingLabels = forwardRef<IntroHandle>(function FloatingLabels(_,
             { x: -60, y: 90 },
             { x: 0, y: 0 },
           ],
+          // Phone artboard: stay in the gap left of WORK, above the sign-up.
+          // (Values are pre-zoom: the tags render at 0.72 on phones.)
+          mobile: [
+            { x: 28, y: -56 },
+            { x: 56, y: -14 },
+            { x: 0, y: -83 },
+            { x: 14, y: 0 },
+            { x: 0, y: 0 },
+          ],
         },
         {
           sel: '.fl--business .fl__body',
@@ -142,12 +151,19 @@ export const FloatingLabels = forwardRef<IntroHandle>(function FloatingLabels(_,
             { x: 150, y: -60 },
             { x: 0, y: 0 },
           ],
+          // Phone artboard: drift around the top-right corner, never off-screen.
+          mobile: [
+            { x: -69, y: -11 },
+            { x: 14, y: -6 },
+            { x: -28, y: 33 },
+            { x: 0, y: 0 },
+          ],
         },
       ]
-      // Phones: the 390 artboard is much narrower, so roam in a tighter box.
-      const m = document.documentElement.dataset.bp === 'm' ? 0.35 : 1
-      roam.forEach(({ sel, cursor, delay, points: raw }) => {
-        const points = raw.map((p) => ({ x: p.x * m, y: p.y * m }))
+      // Phones use their own waypoints sized for the 390 artboard.
+      const phone = document.documentElement.dataset.bp === 'm'
+      roam.forEach(({ sel, cursor, delay, points: desk, mobile }) => {
+        const points = phone ? mobile : desk
         const tl = gsap.timeline({ repeat: -1, delay, repeatDelay: 1.2 })
         let prev = { x: 0, y: 0 }
         points.forEach((pt) => {
