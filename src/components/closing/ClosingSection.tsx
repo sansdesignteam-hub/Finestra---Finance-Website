@@ -333,23 +333,31 @@ export function ClosingSection() {
       settle(q('.cf-address .cf-block__title, .cf-address__text, .cf-address__note'), { y: 50 * m, autoAlpha: 0, stagger: 0.05 })
       settle(q('.cf-copy, .cf-logo, .cf-legal'), { y: 24 * m, autoAlpha: 0.4 })
 
-      // 2. The orange hover line under the email field runs along with the
-      //    scroll while the footer is uncovered (full when fully on screen);
-      //    the arrow pops in near the end.
+      // 2. The orange hover line under the email field passes through once
+      //    as it is uncovered; the arrow pops in near the end.
       const rule = q('.cf-email__rule')[0] as HTMLElement
       // line's resting offset inside the footer layer (stage px: rule top − footer top)
       const ruleOffset = () => {
         const k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k')) || 1
         return (document.documentElement.dataset.bp === 'm' ? 872 - 640 : 916 - 739) * k
       }
+      // Each time the line is uncovered it plays one pass, like a hover:
+      // runs in from the left and leaves to the right.
+      const pass = () => {
+        rule.classList.remove('is-pass')
+        void rule.offsetWidth // restart the CSS animation
+        rule.classList.add('is-pass')
+      }
+      // drop the class afterwards so the hover line works normally again
+      const done = () => rule.classList.remove('is-pass')
+      rule.addEventListener('animationend', done)
+      cleanup.push(() => rule.removeEventListener('animationend', done))
       ScrollTrigger.create({
         trigger: slot,
-        // start the run when the line itself is uncovered
-        start: () => `top+=${Math.round(slot.offsetHeight - ruleOffset())} bottom`,
+        // fire when the line itself is uncovered
+        start: () => `top+=${Math.round(slot.offsetHeight - ruleOffset() + 40)} bottom`,
         invalidateOnRefresh: true,
-        end: 'bottom bottom',
-        onUpdate: (self) => rule.style.setProperty('--rule-p', self.progress.toFixed(3)),
-        onRefresh: (self) => rule.style.setProperty('--rule-p', self.progress.toFixed(3)),
+        onEnter: pass,
       })
       ScrollTrigger.create({
         trigger: slot,

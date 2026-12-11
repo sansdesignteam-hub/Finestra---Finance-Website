@@ -494,13 +494,20 @@
   position: absolute;
   inset: 0;
   background: var(--c-orange);
-  /* --rule-p = footer reveal progress (scroll), so the line runs with the scroll */
-  transform: scaleX(var(--rule-p, 0));
-  transform-origin: 0 50%;
-  transition: transform 0.35s var(--ease-out);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 0.6s var(--ease-io);
 }
 .cf-email:focus-within .cf-email__rule::after,
-.cf-email:hover .cf-email__rule::after { transform: scaleX(1); transition-duration: 0.6s; }
+.cf-email:hover .cf-email__rule::after { transform: scaleX(1); transform-origin: 0 50%; }
+/* scroll pass: same motion as hover in + hover out */
+.cf-email__rule.is-pass::after { animation: cf-rule-pass 1.5s var(--ease-io) both; }
+@keyframes cf-rule-pass {
+  0% { transform: scaleX(0); transform-origin: 0 50%; }
+  45% { transform: scaleX(1); transform-origin: 0 50%; }
+  55% { transform: scaleX(1); transform-origin: 100% 50%; }
+  100% { transform: scaleX(0); transform-origin: 100% 50%; }
+}
 .cf-email__input::placeholder { transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out); }
 .cf-email.has-error .cf-email__rule { background: var(--c-down-2); }
 
