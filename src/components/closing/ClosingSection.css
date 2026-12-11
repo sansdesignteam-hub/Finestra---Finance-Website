@@ -5,7 +5,7 @@
   --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); /* power3.out */
   --ease-io: cubic-bezier(0.645, 0, 0.355, 1); /* power3.inOut */
   position: relative;
-  height: calc(1509px * var(--k));
+  height: calc(1800px * var(--k));
   background: var(--c-paper);
   overflow: clip;
   color: var(--c-text);
@@ -103,7 +103,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(1402px * var(--k));
+  top: calc(1380px * var(--k));
   height: 1px;
   background: #e5e7eb;
 }
@@ -113,7 +113,7 @@
   top: 0;
   left: var(--stage-x);
   width: 1440px;
-  height: 1509px;
+  height: 1800px;
   transform: scale(var(--k));
   transform-origin: 0 0;
 }
@@ -635,25 +635,47 @@
 /* ---------- Bottom bar ---------- */
 .cf-bottom { position: absolute; inset: 0; pointer-events: none; }
 .cf-bottom > * { pointer-events: auto; }
-.cf-copy { position: absolute; left: 120px; top: 1453px; font-size: 16px; line-height: 17.6px; color: var(--c-text); white-space: nowrap; }
-.cf-logo {
+.cf__divider--2 { top: calc(1716px * var(--k)); }
+
+/* Giant wordmark between the two rules (footer pattern from Sans's reference):
+   "Finestra" set edge to edge with the ring mark as a raised accent. */
+.cf-word {
   position: absolute;
-  left: 618px;
-  top: 1434px;
+  left: 100px;
+  top: 1414px;
   display: flex;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 22px;
   color: #08080c;
   text-decoration: none;
-  font: 500 32.6px/48.9px var(--font-sans);
 }
-.cf-logo svg path { stroke: #FC5A40; stroke-width: 0.45; stroke-linejoin: round; }
-.cf-logo svg { display: block; transition: transform 0.6s var(--ease-out); }
-.cf-logo:hover svg { transform: rotate(-90deg); }
-.cf-logo:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 4px; border-radius: 8px; }
-.cf-legal { position: absolute; left: 979px; top: 1453px; width: 341px; height: 18px; }
-.cf-legal li { position: absolute; top: 0; }
-.cf-legal .cf-link { font-size: 16px; line-height: 17.6px; }
+.cf-word__mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.04em 0.1em;
+  margin: -0.06em -0.04em -0.1em;
+}
+.cf-word__text {
+  display: block;
+  font: 500 290px/0.92 var(--font-sans);
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+.cf-word__char { will-change: transform; }
+.cf-word__mark {
+  flex: none;
+  width: 196px;
+  height: auto;
+  margin-top: 34px;
+  overflow: visible;
+}
+.cf-word__mark path { stroke: #FC5A40; stroke-width: 0.45; stroke-linejoin: round; }
+.cf-word:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 8px; border-radius: 12px; }
+
+.cf-copy { position: absolute; left: 120px; top: 1752px; font-size: 16px; line-height: 17.6px; color: #6b7280; white-space: nowrap; }
+.cf-legal { position: absolute; right: 120px; top: 1752px; display: flex; gap: 32px; }
+.cf-legal li { position: static; }
+.cf-legal .cf-link { font-size: 16px; line-height: 17.6px; color: #6b7280; }
 
 @media (prefers-reduced-motion: reduce) {
   .cf-btn,
@@ -664,7 +686,7 @@
   .cf-link,
   .cf-link__label::after,
   .cf-link__arrow svg,
-  .cf-logo svg {
+  .cf-word__mark {
     transition: none;
   }
 }
