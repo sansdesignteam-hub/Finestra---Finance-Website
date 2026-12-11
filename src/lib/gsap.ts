@@ -4,6 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 
 gsap.registerPlugin(ScrollTrigger, SplitText, Flip)
+// Reloads always start at the hero: ScrollTrigger would otherwise put the
+// browser's own scroll restoration back to 'auto'.
+ScrollTrigger.clearScrollMemory('manual')
 
 export { gsap, Flip, ScrollTrigger, SplitText }
 
