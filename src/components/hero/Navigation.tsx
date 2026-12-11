@@ -26,6 +26,16 @@ export const Navigation = forwardRef<IntroHandle>(function Navigation(_, ref) {
   const quick = useRef<{ x: gsap.QuickToFunc; w: gsap.QuickToFunc } | null>(null)
   const [active, setActive] = useState<ItemId>('home')
   const [dark, setDark] = useState(true)
+  // Phone menu (the capsule becomes a dropdown under a menu button).
+  const [menuOpen, setMenuOpen] = useState(false)
+  const toggleMenu = (open: boolean) => {
+    setMenuOpen(open)
+    const cap = root.current?.querySelector('.nav__capsule')
+    if (open && cap && !prefersReducedMotion()) {
+      gsap.fromTo(cap, { y: -10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: 'power3.out', overwrite: 'auto' })
+      gsap.fromTo(root.current!.querySelectorAll('.nav__item'), { y: 8, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: 'power3.out', stagger: 0.04, overwrite: 'auto' })
+    }
+  }
   const activeRef = useRef<ItemId>('home')
   activeRef.current = active
 
@@ -66,7 +76,8 @@ export const Navigation = forwardRef<IntroHandle>(function Navigation(_, ref) {
     if (!el || !pill.current) return
     // Sub-pixel box relative to the capsule's padding edge (offset* round to ints,
     // which left the pill 1px off the 4px ring on some items). Undo stage scale.
-    const cap = pill.current.offsetParent as HTMLElement
+    const cap = pill.current.offsetParent as HTMLElement | null
+    if (!cap) return // hidden (phone menu closed)
     const cr = cap.getBoundingClientRect()
     const er = el.getBoundingClientRect()
     const k = cr.width / cap.offsetWidth || 1
@@ -130,7 +141,7 @@ export const Navigation = forwardRef<IntroHandle>(function Navigation(_, ref) {
   }, [movePill, syncPill])
 
   return (
-    <header className="nav" ref={root}>
+    <header className={`nav${menuOpen ? ' is-open' : ''}`} ref={root}>
       <a className="nav__logo" href="#top" aria-label="Finestra home">
         <LogoMark className="nav__logo-mark" />
         <span className="nav__wordmark">Finestra</span>
@@ -158,6 +169,7 @@ export const Navigation = forwardRef<IntroHandle>(function Navigation(_, ref) {
                   e.preventDefault()
                   setActive(item.id)
                   movePill(item.id)
+                  setMenuOpen(false)
                 }}
               >
                 <span className="nav__icon">
@@ -198,6 +210,18 @@ export const Navigation = forwardRef<IntroHandle>(function Navigation(_, ref) {
         <a className="nav__signin" href="#sign-in" onClick={(e) => e.preventDefault()}>
           <span>Sign In</span>
         </a>
+
+        <button
+          type="button"
+          className="nav__menu-btn"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          onClick={() => toggleMenu(!menuOpen)}
+        >
+          <span className="nav__menu-bar" />
+          <span className="nav__menu-bar" />
+          <span className="nav__menu-bar" />
+        </button>
       </div>
     </header>
   )

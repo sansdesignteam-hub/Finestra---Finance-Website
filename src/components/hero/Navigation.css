@@ -345,3 +345,6 @@
     background-position: 100% 0;
   }
 }
+
+/* Phone menu button: hidden on desktop (shown in src/mobile.css). */
+.nav__menu-btn { display: none; }
