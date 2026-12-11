@@ -647,6 +647,7 @@
   text-decoration: none;
   font: 500 32.6px/48.9px var(--font-sans);
 }
+.cf-logo svg path { stroke: #FC5A40; stroke-width: 0.45; stroke-linejoin: round; }
 .cf-logo svg { display: block; transition: transform 0.6s var(--ease-out); }
 .cf-logo:hover svg { transform: rotate(-90deg); }
 .cf-logo:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 4px; border-radius: 8px; }

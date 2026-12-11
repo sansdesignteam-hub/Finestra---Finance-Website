@@ -84,7 +84,7 @@
   top: 38%;
   width: 140%;
   height: 70%;
-  background: radial-gradient(50% 50% at 60% 50%, rgba(241, 201, 96, 0.22), rgba(241, 201, 96, 0) 100%);
+  background: radial-gradient(50% 50% at 60% 50%, rgba(241, 201, 96, 0.4), rgba(241, 201, 96, 0) 100%);
   transform: rotate(-7.5deg);
 }
 

@@ -10,8 +10,8 @@ import './ProductCard.css'
  * Same recipe as the hero AmbientGradient, here with three wrappers per layer:
  *   .pc-bg      clip + radius (static)
  *   .pc-follow  cursor reaction (≤ 3% of the card, quickTo, eased)
- *   .pc-layer   ambient loop (translate 5–10%, rotate ±8°, scale 1.05–1.15,
- *               sine.inOut, yoyo, 12–16s ⇒ no visible reset)
+ *   .pc-layer   ambient loop (translate 12–22%, rotate ±10–14°, scale 1.05–1.2,
+ *               sine.inOut, yoyo, 4–6s ⇒ no visible reset)
  *   .pc-blob    exact Figma geometry (matrix + size + radius + blur)
  * Text, menu icon and CTA live outside .pc-bg, so they never move.
  */
@@ -21,14 +21,17 @@ type Loop = { x: number; y: number; r: number; s: number; d: number }
 /**
  * One ambient path per layer. Each layer sweeps between two extremes
  * (x/y = ±% of the card, rotation ±°, scale 1.05 → 1.15) with sine.inOut + yoyo,
- * so it never resets. Durations differ (12–16s) so the layers drift out of phase.
+ * so it never resets. Durations differ (4–6s) so the layers drift out of phase.
  */
 const LOOPS: Record<string, Loop> = {
-  ember: { x: 14, y: -9, r: -8, s: 1.15, d: 7 },
-  emberLeft: { x: 16, y: 10, r: 8, s: 1.15, d: 6 },
-  amber: { x: -14, y: -9, r: 7, s: 1.12, d: 8 },
-  glow: { x: -16, y: 10, r: 8, s: 1.15, d: 6.5 },
-  white: { x: 9, y: 7, r: -6, s: 1.1, d: 9 },
+  // The bands are much wider than the card, so sideways drift barely reads.
+  // Visible motion comes from vertical sweeps (across the band) and tilt,
+  // with neighbouring layers moving against each other.
+  ember: { x: 18, y: -16, r: -14, s: 1.2, d: 4.6 },
+  emberLeft: { x: 22, y: 18, r: 14, s: 1.2, d: 3.8 },
+  amber: { x: -20, y: -16, r: 12, s: 1.18, d: 5.2 },
+  glow: { x: -22, y: 16, r: 12, s: 1.2, d: 4.2 },
+  white: { x: 12, y: 7, r: -6, s: 1.12, d: 5.8 },
 }
 
 export function ProductCard() {
@@ -41,10 +44,12 @@ export function ProductCard() {
       const loops = Object.entries(LOOPS).map(([key, l]) =>
         gsap.fromTo(
           `.pc-layer--${key}`,
-          { xPercent: -l.x, yPercent: -l.y, rotation: -l.r, scale: 1.05 },
+          // Colour layers only rise (into the navy), the white layer only sinks,
+          // so the white never swallows the orange band.
+          { xPercent: -l.x, yPercent: key === 'white' ? 0 : 4, rotation: -l.r, scale: 1.05 },
           {
             xPercent: l.x,
-            yPercent: l.y,
+            yPercent: key === 'white' ? Math.abs(l.y) : -Math.abs(l.y),
             rotation: l.r,
             scale: l.s,
             duration: l.d,
@@ -64,10 +69,10 @@ export function ProductCard() {
           { xPercent: -80, yPercent: 30, autoAlpha: 0 },
           {
             keyframes: { xPercent: [-80, 60, 200], yPercent: [30, 0, -30], autoAlpha: [0, 0.9, 0], ease: 'sine.inOut' },
-            duration: 7,
+            duration: 4.5,
             ease: 'none',
             repeat: -1,
-            repeatDelay: 0.6,
+            repeatDelay: 0.2,
           },
         ),
       )

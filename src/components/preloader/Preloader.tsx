@@ -49,14 +49,6 @@ export function Preloader() {
         repeat: -1,
         transformOrigin: '50% 50%',
       })
-      gsap.to(q('.pl__mark .logo-core'), {
-        scale: 0.82,
-        duration: 0.9,
-        ease: 'sine.inOut',
-        yoyo: true,
-        repeat: -1,
-        transformOrigin: '50% 50%',
-      })
 
       // Real progress target (0..1), counter chases it smoothly.
       const start = performance.now()

@@ -43,10 +43,6 @@
   transform: rotate(-180deg);
 }
 
-.nav__logo:hover .logo-core {
-  transform: scale(0.88);
-}
-
 .nav__wordmark {
   font-family: var(--font-sans);
   font-weight: 500;
