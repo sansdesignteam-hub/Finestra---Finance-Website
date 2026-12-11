@@ -1,0 +1,80 @@
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Dot grid: pitch 46.2857px, radius 2.5714px, white × 0.4 fill × 0.16 layer = 6.4% */
+.hero-bg__dots,
+.hero-bg__spot {
+  --pitch: calc(46.2857px * var(--k));
+  --r: calc(2.5714px * var(--k));
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(1070px * var(--k));
+  background-image: radial-gradient(
+    circle at var(--r) var(--r),
+    var(--dot-color) calc(var(--r) - 0.4px),
+    transparent var(--r)
+  );
+  background-size: var(--pitch) var(--pitch);
+  background-position: var(--stage-x) 0;
+}
+
+.hero-bg__dots {
+  --dot-color: rgba(255, 255, 255, 0.064);
+}
+
+/* Brighter copy of the grid revealed only around the cursor. */
+.hero-bg__spot {
+  --dot-color: rgba(255, 255, 255, 0.34);
+  --mx: -999px;
+  --my: -999px;
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(
+    circle calc(240px * var(--k)) at var(--mx) var(--my),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle calc(240px * var(--k)) at var(--mx) var(--my),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    transparent 100%
+  );
+  will-change: opacity;
+}
+
+/* Upper ambient light — positioned in stage coordinates */
+.hero-bg__glows {
+  position: absolute;
+  top: 0;
+  left: var(--stage-x);
+  width: 1440px;
+  height: 700px;
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+}
+
+.hero-bg__glow {
+  position: absolute;
+  top: 0;
+  max-width: none;
+  will-change: transform, opacity;
+}
+
+.hero-bg__glow--left {
+  left: 0;
+  width: 1036px;
+  height: 641px;
+}
+
+.hero-bg__glow--right {
+  left: 497.3px;
+  width: 943px;
+  height: 669px;
+}

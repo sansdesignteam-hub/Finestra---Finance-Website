@@ -1,0 +1,116 @@
+/* Entry loader — uses only existing tokens: black stage, white type, Finestra orange. */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
+.pl {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: auto;
+}
+
+.pl__panel {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.pl__panel--orange {
+  background: var(--c-orange);
+}
+
+.pl__panel--black {
+  background: var(--c-black);
+  color: var(--c-white);
+  overflow: hidden;
+}
+
+.pl__brand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pl__mark {
+  width: 64px;
+  height: 52px;
+  overflow: visible;
+}
+
+.pl__mark .logo-ring,
+.pl__mark .logo-core {
+  transform-box: fill-box;
+}
+
+.pl__word {
+  display: block;
+  overflow: hidden;
+  padding: 0.1em 0;
+}
+
+.pl__word-in {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.pl__foot {
+  position: absolute;
+  left: 63px;
+  right: 63px;
+  bottom: 56px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.pl__count {
+  display: block;
+  overflow: hidden;
+}
+
+.pl__num {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(72px, 10vw, 144px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.pl__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--c-white-80);
+}
+
+.pl__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--c-line-08);
+}
+
+.pl__bar-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--c-orange);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}

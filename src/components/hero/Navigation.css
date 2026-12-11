@@ -1,0 +1,351 @@
+/* Stage coordinates from Figma frame "Navigations" (1440 × 97 at y = 7). */
+.nav {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 104px;
+  z-index: 20;
+}
+
+/* ---------- Logo ---------- */
+.nav__logo {
+  position: absolute;
+  left: 63px;
+  top: 34px;
+  height: 41px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--c-white);
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.nav__logo-mark {
+  width: 51px;
+  height: 41px;
+  overflow: visible;
+}
+
+.nav__logo-mark .logo-ring {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.nav__logo-mark .logo-core {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.nav__logo:hover .logo-ring,
+.nav__logo:focus-visible .logo-ring {
+  transform: rotate(-180deg);
+}
+
+.nav__logo:hover .logo-core {
+  transform: scale(0.88);
+}
+
+.nav__wordmark {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+/* ---------- Capsule ---------- */
+/* Hugs its items with an even 4px ring (1px border + 3px) on every side, like Figma's
+   Rectangle 9 → Rectangle 10 inset. Centred on the stage (Figma centre x = 720). */
+.nav__capsule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  top: 32px;
+  width: max-content;
+  height: 48px;
+  padding: 3px;
+  border-radius: 100px;
+  background: var(--c-ink);
+  border: 1px solid var(--c-line-08);
+  transform-origin: 50% 0%;
+}
+
+.nav__list {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 40px;
+}
+
+.nav__list li {
+  display: flex;
+}
+
+.nav__item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 100px;
+  color: var(--c-white);
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 1.1;
+  font-weight: 400;
+  white-space: nowrap;
+  transition: color var(--dur-fast) ease;
+}
+
+.nav__item:not([aria-current]) {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.nav__item:hover {
+  color: var(--c-white);
+}
+
+.nav__item:focus-visible {
+  outline-offset: -2px;
+}
+
+.nav__icon {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  width: 0;
+  height: 20px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.nav__icon svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.nav__label {
+  display: inline-block;
+}
+
+.nav__item[aria-current] .nav__label {
+  font-weight: 500;
+}
+
+/* Shared sliding pill (Figma "Rectangle 10") */
+.nav__pill {
+  position: absolute;
+  left: 0;
+  top: 3px;
+  height: 40px;
+  width: 94px;
+  border-radius: 100px;
+  border: 1px solid var(--c-line-08);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0)),
+    rgba(255, 255, 255, 0.075);
+  pointer-events: none;
+  will-change: transform, width;
+}
+
+/* ---------- Right controls ---------- */
+.nav__right {
+  position: absolute;
+  left: 1046px;
+  top: 36px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav__theme {
+  position: relative;
+  width: 43px;
+  height: 22px;
+  border-radius: 11px;
+  border: 1px solid rgba(242, 245, 247, 0.4);
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-med) ease;
+}
+
+.nav__theme:hover {
+  border-color: rgba(242, 245, 247, 0.7);
+}
+
+.nav__theme-knob {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--c-white);
+  color: #000;
+  transform: translateX(0);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.nav__theme.is-dark .nav__theme-knob {
+  transform: translateX(22px);
+}
+
+.nav__theme-icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  transition: transform 0.45s var(--ease-out), opacity 0.3s ease;
+}
+
+.nav__theme-icon--moon {
+  width: 8.26px;
+  height: 8.26px;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+.nav__theme-icon--sun {
+  width: 10px;
+  height: 10px;
+  opacity: 1;
+}
+
+.nav__theme.is-dark .nav__theme-icon--moon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+.nav__theme.is-dark .nav__theme-icon--sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+
+.nav__account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav__avatar {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.nav__avatar img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.nav__avatar:hover {
+  transform: scale(1.08);
+}
+
+/* "+pro" with a metallic shine sweeping across the text */
+.nav__pro {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  font-size: 16px;
+  line-height: 1.1;
+  color: var(--c-white);
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.nav__pro span {
+  background: linear-gradient(
+      110deg,
+      #ffffff 0%,
+      #ffffff 40%,
+      #9aa0a8 50%,
+      #ffffff 60%,
+      #ffffff 100%
+    )
+    0 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pro-shine 5s ease-in-out 3.6s infinite;
+  background-position: 100% 0;
+}
+
+.nav__pro svg {
+  width: 24px;
+  height: 24px;
+  color: var(--c-white);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.nav__pro:hover svg {
+  transform: rotate(-20deg);
+}
+
+@keyframes pro-shine {
+  0% {
+    background-position: 100% 0;
+  }
+  30%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+/* Sign In: orange fill rises from the bottom on hover */
+.nav__signin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 111px;
+  height: 40px;
+  border-radius: 52px;
+  border: 1px solid var(--c-line-40);
+  color: var(--c-white);
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 1.1;
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 0.4s ease;
+}
+
+.nav__signin::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--c-orange);
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.nav__signin:hover,
+.nav__signin:focus-visible {
+  border-color: var(--c-orange);
+}
+
+.nav__signin:hover::before,
+.nav__signin:focus-visible::before {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__pro span {
+    animation: none;
+    background-position: 100% 0;
+  }
+}

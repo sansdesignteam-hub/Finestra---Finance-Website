@@ -1,0 +1,20 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: calc(1240px * var(--k));
+  background: var(--c-black);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* 1440px design stage, scaled as one unit so proportions never drift. */
+.hero__stage {
+  position: absolute;
+  top: 0;
+  left: var(--stage-x);
+  width: 1440px;
+  height: 1240px;
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+  z-index: 2;
+}

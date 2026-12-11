@@ -1,0 +1,105 @@
+/* Figma boxes are cap-height trimmed: SMART 450,187 · © 877,208 · MONEY 450,304 · WORK 588,443.
+   line-height = cap-height ratio puts the cap top on the box top; the mask
+   gets padding (cancelled by negative margin) so overshooting rounds aren't clipped. */
+.headline {
+  margin: 0;
+  font-weight: inherit;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.headline__word {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  padding: 0.32em 0.08em 0.03em;
+  margin: -0.32em -0.08em -0.03em;
+  white-space: nowrap;
+}
+
+.headline__text,
+.headline__copy {
+  display: block;
+  will-change: transform;
+}
+
+.headline__word--smart,
+.headline__word--work {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 124px;
+  line-height: 0.714;
+  letter-spacing: -7px;
+}
+
+.headline__word--smart {
+  left: 450px;
+  top: 187px;
+}
+
+.headline__word--work {
+  left: 588px;
+  top: 443px;
+}
+
+.headline__word--money {
+  left: 450px;
+  top: 304px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 148px;
+  line-height: 0.723;
+  letter-spacing: -9px;
+  color: var(--c-white);
+}
+
+.headline__word--copy {
+  left: 877px;
+  top: 208px;
+  font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 80px;
+  line-height: 0.714;
+  color: var(--c-white);
+}
+
+/* Metallic diamond-gradient treatment (Figma: white @30% → black @100%). */
+.headline__word--work .headline__metal,
+.hl-char {
+  background-image: radial-gradient(
+    ellipse 68% 140% at 50% 58%,
+    #ffffff 0%,
+    #ffffff 42%,
+    #d4d4d4 68%,
+    #9b9b9b 88%,
+    #7e7e7e 100%
+  );
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.headline__word--work .headline__metal {
+  background-size: 100% 100%;
+}
+
+.hl-char {
+  will-change: transform;
+}
+
+/* Where supported (Safari 18.2+, Chrome 133+), trim to the exact cap height
+   and baseline so placement no longer depends on each font's ascent metrics. */
+@supports (text-box: trim-both cap alphabetic) {
+  .headline__text,
+  .headline__copy {
+    line-height: 1;
+    text-box: trim-both cap alphabetic;
+  }
+  .hl-char {
+    text-box: trim-both cap alphabetic;
+  }
+}

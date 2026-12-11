@@ -1,0 +1,79 @@
+/* Geometry from Figma (stage px): group render bounds start at y = 860.74.
+   Horizontal values are % of the 1440 stage so the glow stretches on wide screens. */
+.amb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(860.74px * var(--k));
+  height: calc(780px * var(--k));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.amb__shade {
+  position: absolute;
+  left: 0;
+  width: 98.26%;
+  top: calc(62.26px * var(--k));
+  height: calc(101px * var(--k));
+  background: linear-gradient(to bottom, rgba(1, 1, 1, 0.063), #010101);
+}
+
+.amb__blob {
+  position: absolute;
+  height: calc(502.43px * var(--k));
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.amb__blob--ember {
+  left: -6.43%;
+  width: 95.94%;
+  top: calc(108px * var(--k));
+  border-radius: calc(251.2px * var(--k));
+  background: var(--c-ember);
+  filter: blur(calc(54px * var(--k)));
+}
+
+.amb__blob--ember-left {
+  left: -9.21%;
+  width: 49.71%;
+  top: calc(118.02px * var(--k));
+  border-radius: calc(122px * var(--k));
+  background: var(--c-ember);
+  filter: blur(calc(24px * var(--k)));
+}
+
+.amb__blob--amber {
+  left: 15.72%;
+  width: 109.06%;
+  top: calc(125.52px * var(--k));
+  border-radius: calc(251.2px * var(--k));
+  background: var(--c-amber);
+  filter: blur(calc(45px * var(--k)));
+}
+
+.amb__blob--white {
+  left: -9.24%;
+  width: 116.74%;
+  top: calc(170.07px * var(--k));
+  height: calc(502px * var(--k));
+  border-radius: calc(251px * var(--k)) 0 0 calc(251px * var(--k));
+  background: #ffffff;
+  filter: blur(calc(54px * var(--k)));
+}
+
+/* Travelling warm flare (motion accent, not in the static design: starts invisible). */
+.amb__flare {
+  position: absolute;
+  left: 0;
+  width: 30%;
+  top: calc(95px * var(--k));
+  height: calc(250px * var(--k));
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ff9a4d, rgba(255, 140, 60, 0.6) 55%, transparent);
+  filter: blur(calc(40px * var(--k)));
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}

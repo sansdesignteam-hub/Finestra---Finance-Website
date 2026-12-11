@@ -1,0 +1,200 @@
+/* Section 04 — Figma 1:5209 (1440×919, page white). */
+.sv {
+  position: relative;
+  height: calc(919px * var(--k));
+  background: var(--c-paper);
+  overflow-x: clip;
+  color: var(--c-text);
+  color-scheme: light;
+}
+
+.sv__stage {
+  position: absolute;
+  top: 0;
+  left: var(--stage-x);
+  width: 1440px;
+  height: 919px;
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+}
+
+/* ---------- Headline (1:5211): CHOOSE / THE RIGHT (Didot) / SERVICES ---------- */
+.sv-headline {
+  margin: 0;
+  font-weight: inherit;
+}
+
+.sv-headline__line {
+  position: absolute;
+  left: 120px;
+  display: block;
+  overflow: hidden;
+  padding: 0.12em 0.06em 0.1em;
+  margin: -0.12em -0.06em -0.1em;
+  font-size: 64px;
+  line-height: 64px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sv-headline__line--1,
+.sv-headline__line--3 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.sv-headline__line--2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.sv-headline__line--1 { top: 120px; }
+.sv-headline__line--2 { top: 184px; }
+.sv-headline__line--3 { top: 248px; }
+
+.sv-headline__text {
+  display: block;
+  will-change: transform;
+}
+
+/* ---------- Description (1:5212) ---------- */
+.sv-desc {
+  position: absolute;
+  left: 900px;
+  top: 168px;
+  width: 420px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--c-text-muted);
+}
+
+/* ---------- Product card (1:5213) ---------- */
+.sv-card {
+  position: absolute;
+  left: 120px;
+  top: 385px;
+  width: 524px;
+  height: 463px;
+}
+
+/* ---------- Service tiles (1:5225): 3×2, 210.33×216, row gap 32 ---------- */
+.sv-grid {
+  position: absolute;
+  left: 689px;
+  top: 385px;
+  width: 631px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 210.33px);
+  grid-auto-rows: 216px;
+  row-gap: 32px;
+}
+
+.sv-cell {
+  position: relative;
+  z-index: 1;
+}
+
+.sv-tile {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 48px 10px;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: transparent;
+  color: rgba(107, 114, 128, 0.6);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.35s var(--ease-out);
+}
+
+/* No-JS / initial: the selected tile carries the yellow surface itself. */
+.sv-tile.is-active {
+  background: #fef2b5;
+}
+
+.sv-tile.is-lit {
+  color: var(--c-text);
+}
+
+.sv-tile:focus-visible {
+  outline: 2px solid var(--c-orange);
+  outline-offset: 2px;
+}
+
+/* Shared gliding highlight (enabled by JS via .has-hl). */
+.sv-hl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 210.33px;
+  height: 216px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fef2b5;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.sv-grid.has-hl .sv-hl {
+  visibility: visible;
+}
+
+.sv-grid.has-hl .sv-tile.is-active {
+  background: transparent;
+}
+
+.sv-grid.has-hl .sv-tile__pattern--static {
+  display: none;
+}
+
+/* Original faint grid (Vector 1:5237, radial #040a16 @3%), clipped by the tile. */
+.sv-tile__pattern {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 210px;
+  height: 216px;
+  pointer-events: none;
+}
+
+.sv-tile__icon-wrap {
+  position: relative;
+  display: block;
+  width: 60px;
+  height: 60px;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.sv-tile__icon {
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sv-tile:hover .sv-tile__icon-wrap {
+    transform: translateY(-6px) scale(1.06);
+  }
+}
+
+.sv-tile__label {
+  position: relative;
+  width: 190.33px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 36px;
+}

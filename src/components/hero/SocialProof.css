@@ -1,0 +1,73 @@
+/* Figma frame 1:5114 at 1108,468 — avatars 50px overlapping by 16px, gap 16 to text. */
+.proof {
+  position: absolute;
+  left: 1108px;
+  top: 468px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 6;
+}
+
+.proof__avatars {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.proof__avatar {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.proof__avatar + .proof__avatar {
+  margin-left: -16px;
+}
+
+.proof__avatar img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.proof__avatar:hover {
+  transform: translateY(-5px);
+  z-index: 10 !important;
+}
+
+.proof__avatars:hover .proof__avatar:not(:hover) {
+  transform: translateY(1px) scale(0.97);
+}
+
+.proof__text {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-urbanist);
+  color: var(--c-white);
+}
+
+.proof__count {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 26px;
+}
+
+.proof__caption {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+/* Reserve three digits so the "+" never shifts while counting. */
+.proof__count > span {
+  display: inline-block;
+  min-width: 3ch;
+  text-align: right;
+}

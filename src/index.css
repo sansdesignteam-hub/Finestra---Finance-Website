@@ -1,0 +1,126 @@
+/* ------------------------------------------------------------------
+   Finestra — design tokens (values taken from the Figma file)
+   ------------------------------------------------------------------ */
+:root {
+  /* Type families. Helvetica Neue and Didot are licensed system fonts
+     (bundled on macOS); the fallbacks keep metrics close elsewhere. */
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-serif: Didot, 'Didot LT STD', 'Bodoni Moda', 'Bodoni 72', 'Times New Roman', serif;
+  --font-satoshi: 'Satoshi', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-urbanist: 'Urbanist', 'Helvetica Neue', Arial, sans-serif;
+  --font-poppins: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Colour */
+  --c-black: #000000;
+  --c-ink: #0b0b0b;
+  --c-card: #0b0b0f;
+  --c-card-inset: #151923;
+  --c-chip: #282b35;
+  --c-input: #1d1d21;
+  --c-white: #ffffff;
+  --c-white-80: rgba(255, 255, 255, 0.8);
+  --c-mist-80: rgba(242, 245, 247, 0.8);
+  --c-line-08: rgba(255, 255, 255, 0.08);
+  --c-line-15: rgba(255, 255, 255, 0.15);
+  --c-line-16: rgba(255, 255, 255, 0.16);
+  --c-line-40: rgba(255, 255, 255, 0.4);
+
+  --c-orange: #fc5a40;
+  --c-orange-swap: #fe8833;
+  --c-amber: #f1c960;
+  --c-ember: #dd5713;
+  --c-butter: #fef3b5;
+  --c-mint: #bde8e3;
+  --c-lime: #b5feb8;
+  --c-placeholder: #606060;
+  --c-up: #00c270;
+  --c-up-2: #00bf8e;
+  --c-down: #fa5343;
+  --c-down-2: #d93c3c;
+
+  /* Light sections (Phase 02) */
+  --c-paper: #ffffff;
+  --c-text: #1f2937;
+  --c-text-muted: #6b7280;
+  --c-surface-soft: #f3f5f0;
+  --c-green-100: #d6ffd5;
+  --c-green-200: #96f994;
+  --c-green-400: #5cd45a;
+  --c-green-600: #269724;
+  --c-green-800: #146812;
+  --c-green-ink: #082d07;
+  --c-green-text: #284e31;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.25s;
+  --dur-med: 0.4s;
+
+  /* Stage scale (set by HeroSection) */
+  --k: 1;
+  --stage-x: 0px;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #ffffff;
+  color: var(--c-white);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-orange);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}

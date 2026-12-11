@@ -1,0 +1,176 @@
+.floating {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.fl {
+  position: absolute;
+  will-change: transform;
+}
+
+.fl__float,
+.fl__body {
+  will-change: transform;
+}
+
+.fl--website {
+  left: 319px;
+  top: 345px;
+}
+
+.fl--finance {
+  left: 197px;
+  top: 394px;
+  width: 116px;
+  height: 60px;
+}
+
+.fl--business {
+  left: 1000px;
+  top: 287px;
+  width: 106px;
+  height: 64px;
+}
+
+.fl--growth {
+  left: 432px;
+  top: 467px;
+}
+
+.fl--finance .fl__body,
+.fl--business .fl__body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Chips ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  font-family: var(--font-satoshi);
+  font-weight: 500;
+}
+
+.chip--glass {
+  height: 30px;
+  padding: 6px 12px;
+  border-radius: 80px;
+  background: rgba(224, 244, 242, 0.2);
+  color: var(--c-white);
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.chip--butter,
+.chip--lime {
+  position: absolute;
+  height: 36px;
+  padding: 12px 14px;
+  border-radius: 55px;
+  color: #010101;
+  font-size: 16px;
+  line-height: 0.87;
+  letter-spacing: -0.02em;
+}
+
+.chip--butter {
+  left: 0;
+  top: 24px;
+  background: var(--c-butter);
+}
+
+.chip--lime {
+  left: 18px;
+  top: 28px;
+  background: var(--c-lime);
+}
+
+.fl__cursor {
+  position: absolute;
+}
+
+.fl__cursor--left {
+  left: 73px;
+  top: 0;
+  width: 43px;
+  height: 43px;
+}
+
+.fl__cursor--right {
+  left: 0;
+  top: 0;
+  width: 35px;
+  height: 35px;
+}
+
+/* ---------- Growth indicator ---------- */
+.growth {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 52px;
+  padding: 3px 3px 3px 8px;
+  border-radius: 1000px;
+  background: var(--c-butter);
+}
+
+.growth__label {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.5;
+  color: #000;
+  min-width: 64px;
+}
+
+.growth__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 100px;
+  background: var(--c-mint);
+}
+
+.growth__icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* ---------- Load sequence: cursor flight + typed label ---------- */
+.fl__cursor {
+  z-index: 2;
+  transform-origin: 30% 20%;
+  will-change: transform;
+}
+
+.fl__cursor--left {
+  transform-origin: 70% 25%;
+}
+
+.chip--glass,
+.chip--butter {
+  transform-origin: 0% 50%;
+}
+
+.chip--lime {
+  transform-origin: 0% 0%;
+}
+
+.chip__caret {
+  display: none;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  opacity: 0;
+  visibility: hidden;
+  vertical-align: -0.1em;
+}

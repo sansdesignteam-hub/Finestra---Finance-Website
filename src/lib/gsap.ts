@@ -1,0 +1,25 @@
+import { gsap } from 'gsap'
+import { Flip } from 'gsap/Flip'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { SplitText } from 'gsap/SplitText'
+
+gsap.registerPlugin(ScrollTrigger, SplitText, Flip)
+
+export { gsap, Flip, ScrollTrigger, SplitText }
+
+export const prefersReducedMotion = (): boolean =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+export const canHover = (): boolean =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches
+
+/** Every animated hero component exposes an `intro()` timeline factory. */
+export interface IntroHandle {
+  intro: () => gsap.core.Timeline
+}
+
+/** Formats a number as US currency with two decimals. */
+export const formatMoney = (value: number): string =>
+  value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })

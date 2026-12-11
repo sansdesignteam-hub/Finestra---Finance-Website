@@ -1,0 +1,196 @@
+/* Section 03 — Figma 1:5175 (1440×716, white). Stage coordinates = Figma frame. */
+.wy {
+  position: relative;
+  height: calc(716px * var(--k));
+  background: var(--c-paper);
+  overflow-x: clip;
+  color: var(--c-text);
+  color-scheme: light;
+}
+
+.wy__stage {
+  position: absolute;
+  top: 0;
+  left: var(--stage-x);
+  width: 1440px;
+  height: 716px;
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+}
+
+/* ---------- Headline (1:5204): WHY / CHOOSE / US ---------- */
+.wy-headline {
+  margin: 0;
+  font-weight: inherit;
+}
+
+.wy-headline__line {
+  position: absolute;
+  left: 120px;
+  display: block;
+  overflow: hidden;
+  padding: 0.12em 0.06em 0.1em;
+  margin: -0.12em -0.06em -0.1em;
+  font-size: 64px;
+  line-height: 64px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.wy-headline__line--1,
+.wy-headline__line--3 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+/* Serif line is one unsplit node → kerning and tracking stay intact. */
+.wy-headline__line--2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.wy-headline__line--1 { top: 120px; }
+.wy-headline__line--2 { top: 188px; }
+.wy-headline__line--3 { top: 256px; }
+
+.wy-headline__text {
+  display: block;
+  will-change: transform;
+}
+
+/* ---------- Supporting description (1:5208) ---------- */
+.wy-desc {
+  position: absolute;
+  left: 1020px;
+  top: 184px;
+  width: 300px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--c-text-muted);
+}
+
+/* ---------- Dashed separators (Line 13/14): 166px, #d1d5db, dash 7/7 ---------- */
+.wy-sep {
+  position: absolute;
+  top: 448px;
+  width: 1px;
+  height: 166px;
+  background: repeating-linear-gradient(to bottom, #d1d5db 0 7px, transparent 7px 14px);
+}
+
+.wy-sep--1 { left: 516px; }
+.wy-sep--2 { left: 948px; }
+
+/* ---------- Statistic columns ---------- */
+.wy-stat {
+  position: absolute;
+  top: 382px;
+}
+
+.wy-stat--customers { left: 120px; width: 324px; }
+.wy-stat--impact { left: 588px; width: 288px; }
+.wy-stat--experience { left: 1020px; width: 300px; }
+
+.wy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(254, 136, 51, 0.08);
+  color: var(--c-orange-swap);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.wy-chip svg {
+  flex: none;
+}
+
+/* Figma number boxes are cap-height trimmed: cap top at y 438 (56px below the chip top). */
+.wy-stat__value {
+  position: absolute;
+  left: 0;
+  top: 56px;
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  white-space: nowrap;
+}
+
+.wy-stat__num {
+  display: flex;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 140px;
+  line-height: 0.714;
+  letter-spacing: -0.04em;
+}
+
+/* One mask per glyph; padding keeps round overshoot visible at rest. */
+.wy-glyph {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 0.02em 0;
+  margin: -0.02em 0;
+}
+
+.wy-glyph__in {
+  display: block;
+}
+
+.wy-strip {
+  position: absolute;
+  left: 0;
+  top: 0.02em;
+  width: 100%;
+  will-change: transform;
+}
+
+.wy-strip__d {
+  display: block;
+  height: 0.914em; /* cap box (0.714em) + 0.2em air between rolling digits */
+  line-height: 0.714;
+}
+
+.wy-stat__unit {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.04em 0.06em 0;
+  margin: -0.04em -0.04em -0.06em 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  line-height: 0.714;
+  letter-spacing: -0.04em;
+}
+
+.wy-stat--customers .wy-stat__unit { font-size: 50px; }
+.wy-stat--impact .wy-stat__unit,
+.wy-stat--experience .wy-stat__unit { font-size: 40px; }
+
+.wy-stat__unit-text {
+  display: block;
+}
+
+.wy-stat__text {
+  position: absolute;
+  left: 0;
+  top: 188px;
+  width: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 27px;
+  color: var(--c-text-muted);
+  text-transform: capitalize;
+}

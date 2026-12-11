@@ -1,0 +1,204 @@
+import { forwardRef, useCallback, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
+import { gsap, prefersReducedMotion, type IntroHandle } from '../../lib/gsap'
+import { AboutIcon, BlogIcon, DollarCircleIcon, HomeIcon, LogoMark, MoonIcon, ProceduresIcon, ReviewsIcon, SunIcon } from '../icons'
+import avatar from '../../assets/img/avatar-profile.png'
+import './Navigation.css'
+
+const ITEMS = [
+  { id: 'home', label: 'Home', Icon: HomeIcon },
+  { id: 'about', label: 'About Us', Icon: AboutIcon },
+  { id: 'reviews', label: 'Reviews', Icon: ReviewsIcon },
+  { id: 'procedures', label: 'Procedures', Icon: ProceduresIcon },
+  { id: 'blog', label: 'Blog', Icon: BlogIcon },
+] as const
+
+/** Icon slot size when revealed: 20px icon + 8px gap (Figma "Frame 1321314697"). */
+const ICON_W = 20
+const ICON_GAP = 8
+
+type ItemId = (typeof ITEMS)[number]['id']
+
+export const Navigation = forwardRef<IntroHandle>(function Navigation(_, ref) {
+  const root = useRef<HTMLElement>(null)
+  const list = useRef<HTMLUListElement>(null)
+  const pill = useRef<HTMLSpanElement>(null)
+  const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
+  const quick = useRef<{ x: gsap.QuickToFunc; w: gsap.QuickToFunc } | null>(null)
+  const [active, setActive] = useState<ItemId>('home')
+  const [dark, setDark] = useState(true)
+  const activeRef = useRef<ItemId>('home')
+  activeRef.current = active
+
+  useImperativeHandle(ref, () => ({
+    intro: () => {
+      const q = gsap.utils.selector(root)
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.9 } })
+      tl.fromTo(q('.nav__logo'), { x: -40, autoAlpha: 0 }, { x: 0, autoAlpha: 1 }, 0)
+        .fromTo(
+          q('.nav__capsule'),
+          { y: -60, scale: 0.85, autoAlpha: 0 },
+          { y: 0, scale: 1, autoAlpha: 1 },
+          0.04,
+        )
+        .fromTo(
+          q('.nav__item'),
+          { y: 10, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.06 },
+          0.22,
+        )
+        .fromTo(q('.nav__pill'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 0.3)
+        .fromTo(
+          q('.nav__right > *'),
+          { x: 40, autoAlpha: 0 },
+          { x: 0, autoAlpha: 1, stagger: 0.06 },
+          0.06,
+        )
+      return tl
+    },
+  }))
+
+  const highlighted = useRef<ItemId>('home')
+  const iconTween = useRef<gsap.core.Tween | null>(null)
+
+  /** Retarget the pill to the highlighted item's current (possibly animating) box. */
+  const syncPill = useCallback((immediate = false) => {
+    const el = itemRefs.current[highlighted.current]
+    if (!el || !pill.current) return
+    // Sub-pixel box relative to the capsule's padding edge (offset* round to ints,
+    // which left the pill 1px off the 4px ring on some items). Undo stage scale.
+    const cap = pill.current.offsetParent as HTMLElement
+    const cr = cap.getBoundingClientRect()
+    const er = el.getBoundingClientRect()
+    const k = cr.width / cap.offsetWidth || 1
+    const x = (er.left - cr.left) / k - cap.clientLeft
+    const w = er.width / k
+    if (immediate || !quick.current || prefersReducedMotion()) {
+      gsap.set(pill.current, { x, width: w })
+      return
+    }
+    quick.current.x(x)
+    quick.current.w(w)
+  }, [])
+
+  /**
+   * Highlight one item: its icon slides open, every other icon closes (so the
+   * capsule's total width stays constant), and the pill follows live.
+   */
+  const movePill = useCallback(
+    (id: ItemId, immediate = false) => {
+      highlighted.current = id
+      const icons = ITEMS.map((it) => itemRefs.current[it.id]?.querySelector('.nav__icon')).filter(Boolean) as HTMLElement[]
+      const vars = (el: HTMLElement) => {
+        const on = el.closest('a')?.dataset.id === id
+        return { width: on ? ICON_W : 0, marginRight: on ? ICON_GAP : 0, opacity: on ? 1 : 0 }
+      }
+      iconTween.current?.kill()
+      if (immediate || prefersReducedMotion()) {
+        icons.forEach((el) => gsap.set(el, vars(el)))
+        syncPill(true)
+        return
+      }
+      icons.forEach((el) => {
+        const v = vars(el)
+        gsap.to(el, { ...v, duration: 0.4, ease: 'power3.out', overwrite: 'auto' })
+        gsap.fromTo(
+          el.firstElementChild,
+          { scale: v.opacity ? 0.4 : 1, rotation: v.opacity ? -30 : 0 },
+          { scale: v.opacity ? 1 : 0.4, rotation: 0, duration: 0.4, ease: 'back.out(2)', overwrite: 'auto' },
+        )
+      })
+      // Follow the layout every frame while the icons resize.
+      iconTween.current = gsap.to({}, { duration: 0.42, onUpdate: () => syncPill(), onComplete: () => syncPill() })
+    },
+    [syncPill],
+  )
+
+  useLayoutEffect(() => {
+    const p = pill.current!
+    quick.current = {
+      x: gsap.quickTo(p, 'x', { duration: 0.4, ease: 'power3.out' }),
+      w: gsap.quickTo(p, 'width', { duration: 0.4, ease: 'power3.out' }),
+    }
+    movePill(activeRef.current, true)
+    // Fonts can change item widths after first paint.
+    document.fonts?.ready.then(() => syncPill(true))
+    return () => {
+      gsap.killTweensOf(p)
+      iconTween.current?.kill()
+      quick.current = null
+    }
+  }, [movePill, syncPill])
+
+  return (
+    <header className="nav" ref={root}>
+      <a className="nav__logo" href="#top" aria-label="Finestra home">
+        <LogoMark className="nav__logo-mark" />
+        <span className="nav__wordmark">Finestra</span>
+      </a>
+
+      <nav className="nav__capsule" aria-label="Primary">
+        <span className="nav__pill" ref={pill} aria-hidden="true" />
+        <ul className="nav__list" ref={list} onMouseLeave={() => movePill(activeRef.current)}>
+          {ITEMS.map((item) => (
+            <li key={item.id}>
+              <a
+                ref={(el) => {
+                  itemRefs.current[item.id] = el
+                }}
+                className="nav__item"
+                data-id={item.id}
+                href={`#${item.id}`}
+                aria-current={active === item.id ? 'page' : undefined}
+                onMouseEnter={() => movePill(item.id)}
+                onFocus={() => movePill(item.id)}
+                onBlur={() => movePill(activeRef.current)}
+                onClick={(e) => {
+                  // Target sections are not built yet (Phase 01): keep the
+                  // page in place but update the active state.
+                  e.preventDefault()
+                  setActive(item.id)
+                  movePill(item.id)
+                }}
+              >
+                <span className="nav__icon">
+                  <item.Icon />
+                </span>
+                <span className="nav__label">{item.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="nav__right">
+        <button
+          type="button"
+          className={`nav__theme${dark ? ' is-dark' : ''}`}
+          role="switch"
+          aria-checked={dark}
+          aria-label="Dark theme"
+          onClick={() => setDark((d) => !d)}
+        >
+          <span className="nav__theme-knob">
+            <MoonIcon className="nav__theme-icon nav__theme-icon--moon" />
+            <SunIcon className="nav__theme-icon nav__theme-icon--sun" />
+          </span>
+        </button>
+
+        <div className="nav__account">
+          <a className="nav__avatar" href="#profile" aria-label="Your profile" onClick={(e) => e.preventDefault()}>
+            <img src={avatar} alt="" width={40} height={40} />
+          </a>
+          <a className="nav__pro" href="#pro" onClick={(e) => e.preventDefault()}>
+            <span>+pro</span>
+            <DollarCircleIcon />
+          </a>
+        </div>
+
+        <a className="nav__signin" href="#sign-in" onClick={(e) => e.preventDefault()}>
+          <span>Sign In</span>
+        </a>
+      </div>
+    </header>
+  )
+})

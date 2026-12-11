@@ -1,0 +1,300 @@
+/* Section 02 — Figma "Section 24" (1:5136): 1440×813, white, top-left radius 170,
+   starts at y = 1113 of the hero frame, i.e. it overlaps the hero's last 127px
+   (the hero stage is 1240 tall so its glow runs underneath, exactly as in Figma). */
+.ms {
+  position: relative;
+  z-index: 3;
+  height: calc(813px * var(--k));
+  margin-top: calc(-127px * var(--k));
+  background: var(--c-paper);
+  border-top-left-radius: calc(170px * var(--k));
+  overflow-x: clip;
+  color: var(--c-text);
+  color-scheme: light;
+}
+
+/* Seam guard: the hero glow ends a few % short of pure white at y 1113,
+   so a 36px feather melts it into the section's edge (kept clear of the
+   170px corner curve so the Figma silhouette is unchanged). */
+.ms::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-36px * var(--k));
+  height: calc(36px * var(--k));
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff);
+  -webkit-mask-image: linear-gradient(to right, transparent calc(150px * var(--k)), #000 calc(300px * var(--k)));
+  mask-image: linear-gradient(to right, transparent calc(150px * var(--k)), #000 calc(300px * var(--k)));
+  pointer-events: none;
+}
+
+.ms__stage {
+  position: absolute;
+  top: 0;
+  left: var(--stage-x);
+  width: 1440px;
+  height: 813px;
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+}
+
+/* ---------- Headline (1:5138) ---------- */
+.ms-headline {
+  margin: 0;
+  font-weight: inherit;
+}
+
+.ms-headline__line {
+  position: absolute;
+  left: 120px;
+  display: block;
+  /* mask: padded so serif overshoot is never clipped at rest */
+  overflow: hidden;
+  padding: 0.12em 0.06em 0.1em;
+  margin: -0.12em -0.06em -0.1em;
+  font-size: 64px;
+  line-height: 64px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--c-text);
+}
+
+.ms-headline__line--1,
+.ms-headline__line--3 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.ms-headline__line--2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.ms-headline__line--1 { top: 40px; }
+.ms-headline__line--2 { top: 108px; }
+.ms-headline__line--3 { top: 176px; }
+
+.ms-headline__text {
+  display: block;
+  will-change: transform;
+}
+
+/* ---------- Description (1:5142) ---------- */
+.ms-desc {
+  position: absolute;
+  left: 1003px;
+  top: 92px;
+  width: 317px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--c-text-muted);
+}
+
+/* ---------- Portrait (1:5157) + caption (1:5159) ---------- */
+.ms-figure {
+  margin: 0;
+}
+
+.ms-portrait {
+  position: absolute;
+  left: 493px;
+  top: 272px;
+  width: 377px;
+  height: 427px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #120d0b;
+  isolation: isolate;
+}
+
+/* Fill/cover crop: the image is 565.5px tall at 377 wide → 69px of real bleed
+   above and below, which is what the ≤20px parallax travels through. */
+.ms-portrait__px {
+  position: absolute;
+  left: 0;
+  top: -69.25px;
+  width: 377px;
+  height: 565.5px;
+  will-change: transform;
+}
+
+.ms-portrait__px picture,
+.ms-portrait__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ms-portrait__img {
+  object-fit: cover;
+  will-change: transform;
+}
+
+.ms-caption {
+  position: absolute;
+  left: 493px;
+  top: 723px;
+  width: 377px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--c-text-muted);
+}
+
+/* ---------- Yellow stat card (1:5160) ---------- */
+.ms-card-px {
+  position: absolute;
+  left: 295px;
+  top: 457px;
+  width: 276px;
+  height: 202px;
+  z-index: 2;
+  will-change: transform;
+}
+
+.ms-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--c-butter);
+}
+
+.ms-card__pattern {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 276px;
+  height: 202px;
+  pointer-events: none;
+}
+
+.ms-card__value,
+.ms-card__label {
+  position: absolute;
+  left: 29.57px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--c-text);
+}
+
+.ms-card__value {
+  top: 33.14px;
+  font-size: 52px;
+  line-height: 62.4px;
+  white-space: nowrap;
+}
+
+/* 3 tabular digits wide at rest → "+" never moves while counting. */
+.ms-card__num {
+  display: inline-block;
+  min-width: 3ch;
+  text-align: right;
+}
+
+.ms-card__label {
+  top: 114.86px;
+  width: 216.86px;
+  font-size: 18px;
+  line-height: 27px;
+}
+
+/* ---------- Analytics (1:5144) ---------- */
+.ms-analytics {
+  position: absolute;
+  left: 896px;
+  top: 409.25px;
+  width: 404px;
+  height: 306.67px;
+  border-radius: 14.69px;
+  overflow: hidden;
+  background: var(--c-paper);
+  /* own compositing layer: text + bars move as one piece while scrolling */
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.ms-analytics__badge {
+  position: absolute;
+  left: 22.03px;
+  top: 22.04px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--c-surface-soft);
+  display: grid;
+  place-items: center;
+}
+
+.ms-analytics__title {
+  position: absolute;
+  left: 94.39px;
+  top: 35.01px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 22.04px;
+  line-height: 29.09px;
+  color: #000;
+  white-space: nowrap;
+}
+
+.ms-analytics__value {
+  position: absolute;
+  left: 22.03px;
+  top: 90.73px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 36.73px;
+  line-height: 48.48px;
+  color: var(--c-green-text);
+  white-space: nowrap;
+}
+
+.ms-bars {
+  position: absolute;
+  inset: 0;
+}
+
+.ms-bar {
+  position: absolute;
+  width: 60.82px;
+  border-radius: 21.15px;
+  will-change: transform;
+  transition: filter var(--dur-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ms-bar:hover {
+    filter: brightness(1.08) saturate(1.05);
+  }
+}
+
+/* Vector 4474: 2.04px stroke, round filled caps (r 5.43) and a hard
+   drop shadow (0, 8.14, blur 0, 25% black) — positioned at (82.76, 170.21). */
+.ms-line {
+  position: absolute;
+  left: 76.76px;
+  top: 164.21px;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 8.14px 0 rgba(0, 0, 0, 0.25));
+}
+
+.ms-line__path {
+  fill: none;
+  stroke: var(--c-green-ink);
+  stroke-width: 2.036px;
+}
+
+.ms-line__dot {
+  fill: var(--c-green-ink);
+}

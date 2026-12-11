@@ -1,0 +1,207 @@
+/* Figma 1:5213 — 524×463. Navy rect has radius 30, the frame clips at 16,
+   so the top corners read 30 and the gradient-filled bottom corners read 16. */
+.pc {
+  position: relative;
+  display: block;
+  width: 524px;
+  height: 463px;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 30px 30px 16px 16px;
+  isolation: isolate;
+}
+
+.pc-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 30px 30px 16px 16px;
+  background: var(--c-text); /* #1f2937 */
+  /* forces a proper clip for blurred, transformed children (Safari) */
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  transform: translateZ(0);
+  z-index: 0;
+}
+
+.pc-follow,
+.pc-layer {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* Figma relativeTransform → CSS matrix(a, b, c, d, tx, ty), origin 0 0.
+   Figma layer blur ≈ 2× CSS blur radius (same mapping as the hero). */
+.pc-blob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.pc-blob--ember {
+  width: 1381.57px;
+  height: 650.43px;
+  border-radius: 370px;
+  background: var(--c-ember);
+  filter: blur(54px);
+  transform: matrix(0.991, -0.131, 0.129, 0.992, -226.286, 327.341);
+}
+
+.pc-blob--ember-left {
+  width: 715.8px;
+  height: 650.43px;
+  border-radius: 122px;
+  background: var(--c-ember);
+  filter: blur(24px);
+  transform: matrix(0.991, -0.131, 0.129, 0.992, -264.259, 345.437);
+}
+
+.pc-blob--amber {
+  width: 1570.47px;
+  height: 650.43px;
+  border-radius: 370px;
+  background: var(--c-amber);
+  filter: blur(45px);
+  transform: matrix(0.991, -0.131, 0.129, 0.992, 92.861, 308.076);
+}
+
+.pc-blob--white {
+  width: 1681px;
+  height: 649.87px;
+  border-radius: 370px 0 0 370px;
+  background: rgba(255, 255, 255, 0.94);
+  filter: blur(45px);
+  transform: matrix(0.991, -0.131, 0.131, 0.991, -259.296, 386.641);
+}
+
+/* Extra oversized radial layer (amber only, very soft) so the light "breathes"
+   between the blobs. At rest it sits inside the amber band. */
+.pc-glow {
+  position: absolute;
+  left: -20%;
+  top: 38%;
+  width: 140%;
+  height: 70%;
+  background: radial-gradient(50% 50% at 60% 50%, rgba(241, 201, 96, 0.22), rgba(241, 201, 96, 0) 100%);
+  transform: rotate(-7.5deg);
+}
+
+/* Travelling warm flare (amber/ember only, starts invisible). */
+.pc-flare {
+  position: absolute;
+  left: 0;
+  top: 52%;
+  width: 60%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(241, 201, 96, 0.9), rgba(221, 87, 19, 0.45) 55%, rgba(221, 87, 19, 0) 100%);
+  filter: blur(28px);
+  transform: rotate(-7.5deg);
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Readability guard: keeps the title zone navy whatever the layers do.
+   In the static Figma render this zone is already pure navy, so it is invisible at rest. */
+.pc-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    172.5deg,
+    #1f2937 0%,
+    #1f2937 30%,
+    rgba(31, 41, 55, 0) 48%
+  );
+  pointer-events: none;
+}
+
+.pc__title {
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  width: 354px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 54px;
+  line-height: 54px;
+  letter-spacing: -0.02em;
+  z-index: 1;
+}
+
+.pc__menu {
+  position: absolute;
+  left: 460px;
+  top: 40px;
+  z-index: 1;
+}
+
+.pc__cta {
+  position: absolute;
+  left: 364px;
+  top: 303px;
+  width: 119.5px;
+  height: 119.5px;
+  border-radius: 50%;
+  background: var(--c-orange);
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  overflow: hidden;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.pc__arrows {
+  position: relative;
+  width: 72.43px;
+  height: 72.43px;
+}
+
+.pc__arrow {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.5s var(--ease-out);
+}
+
+/* the replacement arrow waits bottom-left, the current one leaves top-right */
+.pc__arrow--next {
+  transform: translate(-90%, 90%);
+}
+
+.pc__title {
+  transition: transform 0.6s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pc:hover .pc__cta,
+  .pc:focus-visible .pc__cta {
+    transform: scale(1.08);
+  }
+  .pc:hover .pc__arrow:not(.pc__arrow--next),
+  .pc:focus-visible .pc__arrow:not(.pc__arrow--next) {
+    transform: translate(90%, -90%);
+  }
+  .pc:hover .pc__arrow--next,
+  .pc:focus-visible .pc__arrow--next {
+    transform: translate(0, 0);
+  }
+  .pc:hover .pc__title {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc__cta,
+  .pc__arrow,
+  .pc__title {
+    transition: none;
+  }
+}
+
+.pc:focus-visible {
+  outline: 2px solid var(--c-orange);
+  outline-offset: 4px;
+}
