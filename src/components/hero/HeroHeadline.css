@@ -14,8 +14,8 @@
   position: absolute;
   display: block;
   overflow: hidden;
-  padding: 0.32em 0.08em 0.03em;
-  margin: -0.32em -0.08em -0.03em;
+  padding: 0.32em 0.2em 0.16em;
+  margin: -0.32em -0.2em -0.16em;
   white-space: nowrap;
 }
 
@@ -90,6 +90,17 @@
 .hl-char {
   will-change: transform;
 }
+
+/* background-clip:text only paints inside the element's box. Negative
+   letter-spacing and cap/baseline trimming make the box smaller than the
+   glyphs (S/O overshoot, A feet, K arm), so pad the paint area out and
+   cancel it with negative margins: same layout, nothing cropped. */
+.headline__word--work .headline__metal,
+.hl-char {
+  padding: 0.14em 0.14em 0.14em;
+  margin: -0.14em -0.14em -0.14em;
+}
+.headline__metal { display: block; }
 
 /* Where supported (Safari 18.2+, Chrome 133+), trim to the exact cap height
    and baseline so placement no longer depends on each font's ascent metrics. */
