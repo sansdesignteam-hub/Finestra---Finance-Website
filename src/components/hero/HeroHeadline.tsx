@@ -20,9 +20,13 @@ export const HeroHeadline = forwardRef<IntroHandle>(function HeroHeadline(_, ref
     const h = word.offsetHeight
     // Phone layout centres SMART and hangs © off its right edge (src/mobile.css).
     root.current?.style.setProperty('--smart-w', `${w}px`)
-    ;(s.chars as HTMLElement[]).forEach((c) => {
-      c.style.backgroundSize = `${w}px ${h}px`
-      c.style.backgroundPosition = `${-c.offsetLeft}px ${-c.offsetTop}px`
+    // Each char is padded (HeroHeadline.css) so overshooting curves (S, O…)
+    // get painted; grow the shared gradient by that bleed on every side too.
+    const chars = s.chars as HTMLElement[]
+    const p = chars.length ? parseFloat(getComputedStyle(chars[0]).paddingLeft) || 0 : 0
+    chars.forEach((c) => {
+      c.style.backgroundSize = `${w + 2 * p}px ${h + 2 * p}px`
+      c.style.backgroundPosition = `${-p - c.offsetLeft}px ${-p - c.offsetTop}px`
     })
   }
 
