@@ -194,14 +194,32 @@ export function ClosingSection() {
 
       let live: gsap.core.Timeline | null = null
       const startLive = () => {
-        gsap.set(cards, { clearProps: 'transform' }) // hand transforms to the CSS hover
         q('.cf-cards')[0].classList.add('is-live')
+        // Gentle float: the stacked left pair moves together (so they never
+        // touch), the income card drifts on its own slower, offset cycle.
+        const [goalCard, chartCard, incomeCard] = cards
+        const floats = [
+          gsap.to([goalCard, chartCard], { y: -10, duration: 3.2, ease: 'sine.inOut', repeat: -1, yoyo: true }),
+          gsap.to(incomeCard, { y: -12, duration: 3.8, ease: 'sine.inOut', repeat: -1, yoyo: true, delay: 1.2 }),
+        ]
+        // Hover lift uses yPercent so it stacks on top of the float's y.
+        cards.forEach((c) => {
+          const lift = gsap.quickTo(c, 'yPercent', { duration: 0.5, ease: 'power3.out' })
+          const enter = () => lift(c === incomeCard ? -2.5 : -3)
+          const leave = () => lift(0)
+          c.addEventListener('pointerenter', enter)
+          c.addEventListener('pointerleave', leave)
+          cleanup.push(() => (c.removeEventListener('pointerenter', enter), c.removeEventListener('pointerleave', leave)))
+        })
         live = gsap.timeline({ repeat: -1, delay: 3 })
         ;[1, 2, 0].forEach((n, i) => {
           live!.add(toSnapshot(DATA[n], 1.4), i === 0 ? 0 : '+=3.6').add(swapChips(DATA[n]), '<0.3')
         })
         live.add(() => {}, '+=3.6')
-        const sync = () => (visible && !document.hidden ? live!.resume() : live!.pause())
+        const sync = () => {
+          const on = visible && !document.hidden
+          ;[live!, ...floats].forEach((t) => (on ? t.resume() : t.pause()))
+        }
         let visible = true
         const io = new IntersectionObserver(([e]) => ((visible = e.isIntersecting), sync()))
         io.observe(q('.cf-chart')[0])

@@ -383,17 +383,10 @@
 .cf-chip__v { display: inline-block; }
 .cf-chip, .cf-bar { will-change: transform; }
 
-/* Cards lift slightly on hover (entrance transforms are cleared first). */
-.cf-cards.is-live .cf-card {
-  transition:
-    transform 0.5s var(--ease-out),
-    box-shadow 0.5s var(--ease-out);
-}
+/* Hover: GSAP lifts the card (yPercent, on top of the float); CSS adds depth. */
+.cf-cards.is-live .cf-card { transition: box-shadow 0.5s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
-  .cf-cards.is-live .cf-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
-  }
+  .cf-cards.is-live .cf-card:hover { box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28); }
 }
 .cf-chip--1 { left: 29px; top: 164px; }
 .cf-chip--2 { left: 88px; top: 128px; }
