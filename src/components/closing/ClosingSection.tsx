@@ -333,16 +333,29 @@ export function ClosingSection() {
       settle(q('.cf-address .cf-block__title, .cf-address__text, .cf-address__note'), { y: 50 * m, autoAlpha: 0, stagger: 0.05 })
       settle(q('.cf-copy, .cf-logo, .cf-legal'), { y: 24 * m, autoAlpha: 0.4 })
 
-      // 2. Once the footer is (almost) fully uncovered: the email rule draws
-      //    across and the arrow pops in.
-      const rule = q('.cf-email__rule')[0]
-      gsap.set(rule, { scaleX: 0, transformOrigin: '0 50%' })
+      // 2. The orange hover line under the email field runs along with the
+      //    scroll while the footer is uncovered (full when fully on screen);
+      //    the arrow pops in near the end.
+      const rule = q('.cf-email__rule')[0] as HTMLElement
+      // line's resting offset inside the footer layer (stage px: rule top − footer top)
+      const ruleOffset = () => {
+        const k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k')) || 1
+        return (document.documentElement.dataset.bp === 'm' ? 872 - 640 : 916 - 739) * k
+      }
+      ScrollTrigger.create({
+        trigger: slot,
+        // start the run when the line itself is uncovered
+        start: () => `top+=${Math.round(slot.offsetHeight - ruleOffset())} bottom`,
+        invalidateOnRefresh: true,
+        end: 'bottom bottom',
+        onUpdate: (self) => rule.style.setProperty('--rule-p', self.progress.toFixed(3)),
+        onRefresh: (self) => rule.style.setProperty('--rule-p', self.progress.toFixed(3)),
+      })
       ScrollTrigger.create({
         trigger: slot,
         start: 'clamp(bottom-=140 bottom)',
         once: true,
         onEnter: () => {
-          gsap.to(rule, { scaleX: 1, duration: 1.2, ease: 'power3.inOut' })
           gsap.fromTo(q('.cf-email__go'), { rotation: -90, scale: 0.6 }, { rotation: 0, scale: 1, duration: 0.9, ease: 'back.out(1.8)', delay: 0.3 })
         },
       })
