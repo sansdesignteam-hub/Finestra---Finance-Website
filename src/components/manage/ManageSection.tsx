@@ -91,15 +91,6 @@ export function ManageSection() {
           .to(frame, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut', clearProps: 'clipPath' }, 0)
           .to(img, { scale: 1, duration: 1.6, ease: 'power3.inOut' }, 0),
       )
-      gsap.fromTo(
-        q('.ms-portrait__px'),
-        { y: 20 },
-        {
-          y: -20,
-          ease: 'none',
-          scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
-        },
-      )
 
       /* 05 · Yellow card: slide in, count 0 → 200+, own parallax layer. */
       const card = q('.ms-card')[0]
@@ -122,31 +113,31 @@ export function ManageSection() {
             0.1,
           )
       })
-      gsap.fromTo(
-        q('.ms-card-px'),
-        { y: 14 },
-        {
-          y: -14,
-          ease: 'none',
-          scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
-        },
-      )
 
       /* 06 · Analytics chart (bars → count → line → indicators). */
       const chartEl = q('.ms-analytics')[0]
       chart.current!.prepare()
       once(chartEl, CUE.chart, () => chart.current!.intro())
-      // Own gentle parallax layer, so the chart drifts with the portrait and
-      // yellow card instead of reading as "stuck" while its neighbours move.
-      gsap.fromTo(
-        chartEl,
-        { y: 12 },
-        {
-          y: -12,
+
+      /* Layered parallax over the whole section scroll: each layer has its own
+         depth, so the composition opens up as you scroll (feedback: "bisa dibuat
+         parallax"). Phones get half the travel. */
+      const amp = document.documentElement.dataset.bp === 'm' ? 0.5 : 1
+      const depth = (target: gsap.TweenTarget, from: gsap.TweenVars, to: gsap.TweenVars) =>
+        gsap.fromTo(target, from, {
+          ...to,
           ease: 'none',
-          scrollTrigger: { trigger: chartEl, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
-        },
-      )
+          scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1 },
+        })
+      // background → foreground
+      depth(q('.ms-headline__line--1'), { x: -40 * amp }, { x: 30 * amp })
+      depth(q('.ms-headline__line--2'), { x: 60 * amp }, { x: -50 * amp })
+      depth(q('.ms-headline__line--3'), { x: -30 * amp }, { x: 40 * amp })
+      depth(desc, { y: 40 * amp }, { y: -40 * amp })
+      depth(q('.ms-figure'), { y: 60 * amp }, { y: -60 * amp }) // portrait + caption (slow)
+      depth(q('.ms-portrait__px'), { y: 60 }, { y: -60 }) // photo drifts inside its frame
+      depth(chartEl, { y: 110 * amp }, { y: -110 * amp }) // mid layer
+      depth(q('.ms-card-px'), { y: 160 * amp }, { y: -170 * amp }) // closest layer, fastest
 
       /* 07 · Caption. */
       const caption = q('.ms-caption')[0]
