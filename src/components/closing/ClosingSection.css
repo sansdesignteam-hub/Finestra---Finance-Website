@@ -1,12 +1,11 @@
 /* Sections 06 + 07 — Figma frame 1:5288 (1440×1509).
    Full-bleed layers (black bg, aurora, white panel, divider) sit outside the
    scaled 1440 stage so they stretch on wide screens; content sits on the stage. */
-/* .cf is 1509k tall (Figma) + the credits strip below it */
 .cf {
   --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); /* power3.out */
   --ease-io: cubic-bezier(0.645, 0, 0.355, 1); /* power3.inOut */
   position: relative;
-  padding-top: calc(1509px * var(--k));
+  height: calc(1509px * var(--k));
   background: var(--c-paper);
   overflow: clip;
   color: var(--c-text);
@@ -95,7 +94,7 @@
   left: 0;
   right: 0;
   top: calc(739px * var(--k));
-  height: calc(770px * var(--k));
+  bottom: 0;
   background: #ffffff;
   border-top-left-radius: calc(80px * var(--k));
 }
@@ -580,6 +579,11 @@
 .cf-social { left: 120px; top: 1016px; width: 330px; height: 120px; }
 .cf-address { left: 120px; top: 1196px; width: 305px; }
 .cf-address__text { margin-top: 25px !important; font-size: 18px; line-height: 27px; color: var(--c-text); }
+.cf-address__text .cf-link { font-size: 18px; line-height: 27px; }
+.cf-address__note { margin-top: 14px !important; width: 330px; font-size: 14px; line-height: 21px; color: var(--c-text-muted); }
+.cf-address__note .cf-link { color: var(--c-text); }
+.cf-address__note .cf-link:hover,
+.cf-address__note .cf-link:focus-visible { color: var(--c-orange); }
 
 .cf-col { top: 1016px; }
 .cf-col__title { font-size: 18px; line-height: 27px; font-weight: 500; color: var(--c-text); white-space: nowrap; }
@@ -659,39 +663,6 @@
 .cf-legal { position: absolute; left: 979px; top: 1453px; width: 341px; height: 18px; }
 .cf-legal li { position: absolute; top: 0; }
 .cf-legal .cf-link { font-size: 16px; line-height: 17.6px; }
-
-/* ---------- Credits strip ---------- */
-.cf-credits {
-  position: relative;
-  z-index: 1;
-  background: #0c0a09;
-  color: #f5f5f4;
-  font-family: var(--font-sans);
-}
-.cf-credits__inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 48px;
-  padding: 40px calc(var(--stage-x) + 120px * var(--k)) 44px;
-}
-.cf-credits p { margin: 0; }
-.cf-credits__mark { font-size: 15px; line-height: 22px; letter-spacing: 0.08em; }
-.cf-credits__by { margin-top: 14px !important; font-size: 16px; line-height: 24px; }
-.cf-credits__note { margin-top: 10px !important; max-width: 520px; font-size: 16px; line-height: 24px; color: rgba(245, 245, 244, 0.55); }
-.cf-credits__contact { min-width: 455px; }
-.cf-credits__label { font-size: 16px; line-height: 24px; color: rgba(245, 245, 244, 0.55); }
-.cf-credits__label--follow { margin-top: 30px !important; }
-.cf-credits__mail { margin-top: 12px; font-size: 16px; line-height: 24px; }
-.cf-credits__social { display: flex; gap: 30px; margin: 12px 0 0; padding: 0; list-style: none; }
-.cf-credits .cf-link { font-size: 16px; line-height: 24px; }
-.cf-link--light { color: #f5f5f4; }
-.cf-link--light:hover,
-.cf-link--light:focus-visible { color: var(--c-orange); }
-@media (max-width: 900px) {
-  .cf-credits__inner { flex-direction: column; }
-  .cf-credits__contact { min-width: 0; }
-  .cf-credits__social { flex-wrap: wrap; gap: 12px 24px; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .cf-btn,

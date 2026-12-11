@@ -23,12 +23,6 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 type Status = { kind: 'idle' } | { kind: 'error'; text: string } | { kind: 'note'; text: string }
 
-const SOCIAL = [
-  ['instagram', 'facebook'],
-  ['twitter', 'linkedin'],
-  ['tiktok', 'youtube'],
-] as const
-
 const COLUMNS = [
   { x: 712, title: 'Company', links: ['About', 'Pricing', 'Jobs', 'Blog'] },
   { x: 926, title: 'Product', links: ['Sales Software', 'Marketplace', 'Terms & Conditions', 'Privacy Policy'] },
@@ -37,12 +31,13 @@ const COLUMNS = [
 
 // TODO(content): replace with Sans Brothers' real profile URLs.
 const STUDIO_URL = '#'
+/** Sans Brothers profiles, laid out in the Figma social grid (3 columns × 2 rows). */
 const STUDIO_SOCIAL = [
-  ['Dribbble', '#'],
-  ['Behance', '#'],
-  ['Instagram', '#'],
-  ['LinkedIn', '#'],
-  ['Contra', '#'],
+  ['Dribbble', '#', 0, 0],
+  ['LinkedIn', '#', 0, 1],
+  ['Behance', '#', 1, 0],
+  ['Contra', '#', 1, 1],
+  ['Instagram', '#', 2, 0],
 ] as const
 
 const LEGAL = [
@@ -244,7 +239,7 @@ export function ClosingSection() {
       // Titles rise from a mask, then their links cascade in.
       const groups: Element[][] = [
         [q('.cf-social .cf-block__title')[0], ...q('.cf-social .cf-link')],
-        [q('.cf-address .cf-block__title')[0], q('.cf-address__text')[0]],
+        [q('.cf-address .cf-block__title')[0], q('.cf-address__text')[0], q('.cf-address__note')[0]],
         ...q('.cf-col').map((c) => [c.querySelector('.cf-col__title')!, ...c.querySelectorAll('li')]),
       ]
       groups.flat().forEach((e) => gsap.set(e, { autoAlpha: 0, y: 22 }))
@@ -557,22 +552,31 @@ export function ClosingSection() {
 
         <nav className="cf-links" aria-label="Footer">
           <div className="cf-block cf-social">
-            <h3 className="cf-block__title">Social media</h3>
-            {SOCIAL.map((col, ci) =>
-              col.map((name, ri) => (
-                <a key={name} href="#" className="cf-link cf-link--arrow" style={{ left: [0, 125, 237][ci], top: 60 + ri * 33 }} onClick={(e) => e.preventDefault()}>
-                  <span className="cf-link__label">{name}</span>
-                  <span className="cf-link__arrow">
-                    <DiagArrow />
-                    <DiagArrow className="cf-link__arrow-twin" />
-                  </span>
-                </a>
-              )),
-            )}
+            <h3 className="cf-block__title">Follow Sans Brothers</h3>
+            {STUDIO_SOCIAL.map(([name, url, ci, ri]) => (
+              <a key={name} href={url} target="_blank" rel="noreferrer" className="cf-link cf-link--arrow" style={{ left: [0, 125, 237][ci], top: 60 + ri * 33 }}>
+                <span className="cf-link__label">{name}</span>
+                <span className="cf-link__arrow">
+                  <DiagArrow />
+                  <DiagArrow className="cf-link__arrow-twin" />
+                </span>
+              </a>
+            ))}
           </div>
           <div className="cf-block cf-address">
-            <h3 className="cf-block__title">Address</h3>
-            <p className="cf-address__text">475 Cherry Dr, Troy, Michigan 48083 United States ( (248) 823-3200 )</p>
+            <h3 className="cf-block__title">Business enquiry</h3>
+            <p className="cf-address__text">
+              <a className="cf-link" href="mailto:hello@sansbrothers.com">
+                <span className="cf-link__label">hello@sansbrothers.com</span>
+              </a>
+            </p>
+            <p className="cf-address__note">
+              A concept project by{' '}
+              <a className="cf-link" href={STUDIO_URL} target="_blank" rel="noreferrer">
+                <span className="cf-link__label">Sans Brothers</span>
+              </a>
+              . Finestra is not for sale and all app data is simulated.
+            </p>
           </div>
           {COLUMNS.map((c) => (
             <div key={c.title} className="cf-block cf-col" style={{ left: c.x }}>
@@ -591,7 +595,7 @@ export function ClosingSection() {
         </nav>
 
         <div className="cf-bottom">
-          <p className="cf-copy">© 2024 Copyright By Sansbro - Finestra</p>
+          <p className="cf-copy">©Finestra x Sans Brothers</p>
           <a href="#" className="cf-logo" aria-label="Finestra home" onClick={(e) => (e.preventDefault(), window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }))}>
             <svg viewBox="0 0 70 56" width="70" height="56" fill="none" aria-hidden="true">
               <circle cx="35.9965" cy="29.2044" r="22.4129" fill="white" />
@@ -611,37 +615,6 @@ export function ClosingSection() {
               </li>
             ))}
           </ul>
-        </div>
-      </div>
-      {/* Credits strip (below the Figma frame) */}
-      <div className="cf-credits">
-        <div className="cf-credits__inner">
-          <div className="cf-credits__about">
-            <p className="cf-credits__mark">©FINESTRA x SANS BROTHERS</p>
-            <p className="cf-credits__by">
-              A concept project by{' '}
-              <a className="cf-link cf-link--light" href={STUDIO_URL} target="_blank" rel="noreferrer">
-                <span className="cf-link__label">Sans Brothers.</span>
-              </a>
-            </p>
-            <p className="cf-credits__note">Finestra is a concept project and is not for sale. All app data is simulated.</p>
-          </div>
-          <div className="cf-credits__contact">
-            <p className="cf-credits__label">Business enquiry</p>
-            <a className="cf-link cf-link--light cf-credits__mail" href="mailto:hello@sansbrothers.com">
-              <span className="cf-link__label">hello@sansbrothers.com</span>
-            </a>
-            <p className="cf-credits__label cf-credits__label--follow">Follow Sans Brothers</p>
-            <ul className="cf-credits__social">
-              {STUDIO_SOCIAL.map(([name, url]) => (
-                <li key={name}>
-                  <a className="cf-link cf-link--light" href={url} target="_blank" rel="noreferrer">
-                    <span className="cf-link__label">{name}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
     </section>
