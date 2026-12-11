@@ -44,11 +44,14 @@ export function ManageSection() {
 
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(section)
-      const once = (trigger: Element, cue: number, build: () => gsap.core.Timeline) => {
+      const once = (trigger: Element, cue: number, build: () => gsap.core.Timeline, layer?: Element) => {
         const tl = build().pause()
         ScrollTrigger.create({
           trigger,
-          start: 'clamp(top 80%)', // clamp: the last block can still fire at max scroll
+          // clamp: the last block can still fire at max scroll. `layer` is the
+          // parallax layer carrying the trigger: its current scroll offset is
+          // discounted so the cue fires at the block's resting position.
+          start: layer ? () => `clamp(top-=${Math.round(Number(gsap.getProperty(layer, 'y')) || 0)} 80%)` : 'clamp(top 80%)',
           once: true,
           onEnter: () => {
             const d = delayFor(cue)
@@ -90,6 +93,7 @@ export function ManageSection() {
           .timeline()
           .to(frame, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut', clearProps: 'clipPath' }, 0)
           .to(img, { scale: 1, duration: 1.6, ease: 'power3.inOut' }, 0),
+        q('.ms-figure')[0],
       )
 
       /* 05 · Yellow card: slide in, count 0 → 200+, own parallax layer. */
@@ -112,12 +116,12 @@ export function ManageSection() {
             },
             0.1,
           )
-      })
+      }, q('.ms-card-px')[0])
 
       /* 06 · Analytics chart (bars → count → line → indicators). */
       const chartEl = q('.ms-analytics')[0]
       chart.current!.prepare()
-      once(chartEl, CUE.chart, () => chart.current!.intro())
+      once(chartEl, CUE.chart, () => chart.current!.intro(), chartEl)
 
       /* Layered parallax while the section scrolls IN: every layer starts offset
          by its own depth and lands on the Figma layout exactly when the whole
@@ -127,20 +131,26 @@ export function ManageSection() {
       const amp = document.documentElement.dataset.bp === 'm' ? 0.5 : 1
       const settle = (target: gsap.TweenTarget, from: gsap.TweenVars) =>
         gsap.fromTo(target, from, {
-          x: 0,
-          y: 0,
+          // land on the layout values for exactly the props this layer moves
+          ...Object.fromEntries(
+            Object.keys(from)
+              .filter((k) => k !== 'transformOrigin')
+              .map((k) => [k, k === 'scale' ? 1 : 0]),
+          ),
           ease: 'none',
           scrollTrigger: { trigger: section, start: 'top bottom', end: 'clamp(bottom bottom)', scrub: 0.8 },
         })
-      // background → foreground (bigger offset = closer layer)
-      settle(q('.ms-headline__line--1'), { x: -60 * amp })
-      settle(q('.ms-headline__line--2'), { x: 80 * amp })
-      settle(q('.ms-headline__line--3'), { x: -45 * amp })
-      settle(desc, { y: 60 * amp })
-      settle(q('.ms-figure'), { y: 90 * amp }) // portrait + caption (slow)
-      settle(q('.ms-portrait__px'), { y: 60 }) // photo drifts inside its frame
-      settle(chartEl, { y: 170 * amp }) // mid layer
-      settle(q('.ms-card-px'), { y: 260 * amp }) // closest layer, fastest
+      // background → foreground (bigger offset = closer layer). Each layer
+      // also carries its own twist (scale / tilt) so the depth reads clearly.
+      settle(q('.ms-headline__line--1'), { x: -170 * amp })
+      settle(q('.ms-headline__line--2'), { x: 220 * amp })
+      settle(q('.ms-headline__line--3'), { x: -130 * amp })
+      settle(desc, { y: 110 * amp, x: 40 * amp })
+      settle(q('.ms-figure'), { y: 120 * amp, scale: 0.84, transformOrigin: '50% 100%' }) // portrait grows into place
+      settle(q('.ms-portrait__px'), { y: 90, scale: 1.12 }) // photo drifts + zooms out inside its frame
+      settle(chartEl, { y: 230 * amp, x: 60 * amp }) // mid layer
+      settle(q('.ms-card-px'), { y: 340 * amp, x: -50 * amp }) // closest, fastest
+      settle(q('.ms-card'), { rotation: -9, transformOrigin: '100% 100%' }) // card tilts upright as it lands
 
       /* 07 · Caption. */
       const caption = q('.ms-caption')[0]
