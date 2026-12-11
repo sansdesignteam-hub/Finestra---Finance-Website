@@ -131,7 +131,7 @@ export function ClosingSection() {
           .to(q('.cf-price > *, .cf-btn-wrap'), { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08 }, 0.5),
       )
 
-      // Dashboard cards — entrance, then a slow "live data" loop.
+      // Dashboard cards — entrance, then the cards float (content stays static).
       const cards = q('.cf-card')
       gsap.set(cards, { autoAlpha: 0, y: 40 })
       const ring = q('.cf-ring__arc')[0] as unknown as SVGCircleElement
@@ -179,20 +179,6 @@ export function ClosingSection() {
         })
         return tl
       }
-      const swapChips = (d: (typeof DATA)[number]) => {
-        const tl = gsap.timeline()
-        chipOfBar.forEach((c, i) => {
-          const label = c.querySelector('.cf-chip__v')!
-          if (label.textContent === d.chips[i]) return
-          const t = i * 0.06
-          tl.to(label, { yPercent: -100, autoAlpha: 0, duration: 0.25, ease: 'power2.in' }, t)
-            .add(() => void (label.textContent = d.chips[i]), t + 0.25)
-            .fromTo(label, { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.35, ease: 'power3.out', immediateRender: false }, t + 0.25)
-        })
-        return tl
-      }
-
-      let live: gsap.core.Timeline | null = null
       const startLive = () => {
         q('.cf-cards')[0].classList.add('is-live')
         // Floating cards: each card bobs on its own phase with a slight tilt,
@@ -222,14 +208,9 @@ export function ClosingSection() {
           c.addEventListener('pointerleave', leave)
           cleanup.push(() => (c.removeEventListener('pointerenter', enter), c.removeEventListener('pointerleave', leave)))
         })
-        live = gsap.timeline({ repeat: -1, delay: 3 })
-        ;[1, 2, 0].forEach((n, i) => {
-          live!.add(toSnapshot(DATA[n], 1.4), i === 0 ? 0 : '+=3.6').add(swapChips(DATA[n]), '<0.3')
-        })
-        live.add(() => {}, '+=3.6')
         const sync = () => {
           const on = visible && !document.hidden
-          ;[live!, ...floats].forEach((t) => (on ? t.resume() : t.pause()))
+          ;floats.forEach((t) => (on ? t.resume() : t.pause()))
         }
         let visible = true
         const io = new IntersectionObserver(([e]) => ((visible = e.isIntersecting), sync()))
