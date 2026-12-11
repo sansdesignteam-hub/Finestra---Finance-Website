@@ -97,6 +97,25 @@ const ChartLine = () => (
   </svg>
 )
 
+/** Rolling label: each letter slides up and its twin rolls in from below,
+ *  letter by letter (same text, twin hidden from assistive tech). */
+const Roll = ({ text }: { text: string }) => {
+  const chars = [...text]
+  const row = (twin: boolean) =>
+    chars.map((c, i) => (
+      <span key={i} className={`cf-roll__c${twin ? ' cf-roll__c--twin' : ''}`} style={{ ['--i' as string]: i }}>
+        {c === ' ' ? '\u00a0' : c}
+      </span>
+    ))
+  return (
+    <span className="cf-roll">
+      <span className="sr-only">{text}</span>
+      <span className="cf-roll__row" aria-hidden="true">{row(false)}</span>
+      <span className="cf-roll__row cf-roll__row--twin" aria-hidden="true">{row(true)}</span>
+    </span>
+  )
+}
+
 export function ClosingSection() {
   const root = useRef<HTMLElement>(null)
   const form = useRef<HTMLFormElement>(null)
@@ -305,9 +324,13 @@ export function ClosingSection() {
       settle(q('.cf-talk__mask--1'), { x: -70 * m, y: 90 * m })
       settle(q('.cf-talk__mask--2'), { x: 90 * m, y: 90 * m })
       settle(q('.cf-email'), { y: 80 * m, autoAlpha: 0.2 })
-      settle(q('.cf-col'), { y: 60 * m, autoAlpha: 0.3, stagger: 0.04 })
-      settle(q('.cf-social'), { y: 60 * m, autoAlpha: 0.3 })
-      settle(q('.cf-address'), { y: 40 * m, autoAlpha: 0.3 })
+      // Links cascade in one by one (column by column) as the curtain lifts.
+      const cascade = [
+        ...q('.cf-social .cf-block__title, .cf-social .cf-link'),
+        ...q('.cf-col').flatMap((c) => [c.querySelector('.cf-col__title')!, ...c.querySelectorAll('li')]),
+      ]
+      settle(cascade, { y: 70 * m, autoAlpha: 0, stagger: 0.03 })
+      settle(q('.cf-address .cf-block__title, .cf-address__text, .cf-address__note'), { y: 50 * m, autoAlpha: 0, stagger: 0.05 })
       settle(q('.cf-copy, .cf-logo, .cf-legal'), { y: 24 * m, autoAlpha: 0.4 })
 
       // 2. Once the footer is (almost) fully uncovered: the email rule draws
@@ -653,7 +676,7 @@ export function ClosingSection() {
                 <h3 className="cf-block__title">Follow Sans Brothers</h3>
                 {STUDIO_SOCIAL.map(([name, url, ci, ri]) => (
                   <a key={name} href={url} target="_blank" rel="noreferrer" className="cf-link cf-link--arrow" style={{ left: [0, 125, 237][ci], top: 60 + ri * 33 }}>
-                    <span className="cf-link__label">{name}</span>
+                    <span className="cf-link__label"><Roll text={name} /></span>
                     <span className="cf-link__arrow">
                       <DiagArrow />
                       <DiagArrow className="cf-link__arrow-twin" />
@@ -665,7 +688,7 @@ export function ClosingSection() {
                 <h3 className="cf-block__title">Business enquiry</h3>
                 <p className="cf-address__text">
                   <a className="cf-link" href="mailto:hello@sansbrothers.com">
-                    <span className="cf-link__label">hello@sansbrothers.com</span>
+                    <span className="cf-link__label"><Roll text="hello@sansbrothers.com" /></span>
                   </a>
                 </p>
                 <p className="cf-address__note">
@@ -683,7 +706,7 @@ export function ClosingSection() {
                     {c.links.map((l) => (
                       <li key={l}>
                         <a href="#" className="cf-link cf-link--muted" onClick={(e) => e.preventDefault()}>
-                          <span className="cf-link__label">{l}</span>
+                          <span className="cf-link__label"><Roll text={l} /></span>
                         </a>
                       </li>
                     ))}
@@ -708,7 +731,7 @@ export function ClosingSection() {
                 {LEGAL.map(([l, x]) => (
                   <li key={l} style={{ left: x - 979 }}>
                     <a href="#" className="cf-link" onClick={(e) => e.preventDefault()}>
-                      <span className="cf-link__label">{l}</span>
+                      <span className="cf-link__label"><Roll text={l} /></span>
                     </a>
                   </li>
                 ))}

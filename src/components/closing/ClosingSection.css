@@ -638,6 +638,29 @@
 .cf-link:focus-visible .cf-link__arrow .cf-link__arrow-twin { transform: translate(0, 0); }
 .cf-link:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 4px; border-radius: 2px; }
 
+/* Rolling labels: letters slide up, their twins roll in letter by letter. */
+.cf-roll { position: relative; display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.cf-roll__row { display: block; white-space: nowrap; }
+.cf-roll__row--twin { position: absolute; left: 0; top: 100%; }
+.cf-roll__c {
+  display: inline-block;
+  transition: transform 0.5s var(--ease-io);
+  transition-delay: calc(var(--i) * 14ms);
+}
+.cf-link:hover .cf-roll__c,
+.cf-link:focus-visible .cf-roll__c { transform: translateY(-100%); }
+.cf-roll__row--twin .cf-roll__c { transform: translateY(0.25em) rotate(6deg); transform-origin: 0 100%; }
+.cf-link:hover .cf-roll__row--twin .cf-roll__c,
+.cf-link:focus-visible .cf-roll__row--twin .cf-roll__c { transform: translateY(-100%) rotate(0); }
+
+/* Spotlight: hovering a link dims its neighbours in the same group. */
+.cf-col .cf-link,
+.cf-social .cf-link,
+.cf-legal .cf-link { transition: color 0.35s ease; }
+.cf-col ul:hover .cf-link:not(:hover),
+.cf-social:has(.cf-link:hover) .cf-link:not(:hover),
+.cf-legal:hover .cf-link:not(:hover) { color: #cdd1d8; }
+
 /* ---------- Bottom bar ---------- */
 .cf-bottom { position: absolute; inset: 0; pointer-events: none; }
 .cf-bottom > * { pointer-events: auto; }
@@ -669,6 +692,7 @@
   .cf-link,
   .cf-link__label::after,
   .cf-link__arrow svg,
+  .cf-roll__c,
   .cf-logo svg {
     transition: none;
   }
