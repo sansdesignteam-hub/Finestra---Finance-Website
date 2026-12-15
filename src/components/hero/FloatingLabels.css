@@ -114,9 +114,9 @@
 .growth {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 12px;
   height: 52px;
-  padding: 3px 3px 3px 8px;
+  padding: 3px 3px 3px 20px;
   border-radius: 1000px;
   background: var(--c-butter);
 }
@@ -139,8 +139,8 @@
 }
 
 .growth__icon svg {
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
 }
 
 /* ---------- Load sequence: cursor flight + typed label ---------- */

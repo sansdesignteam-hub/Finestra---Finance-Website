@@ -155,7 +155,7 @@
 /* ---------- Right controls ---------- */
 .nav__right {
   position: absolute;
-  left: 1046px;
+  right: 79px; /* Sign In keeps its Figma right edge (x 1361) */
   top: 36px;
   height: 40px;
   display: flex;
@@ -163,65 +163,14 @@
   gap: 24px;
 }
 
-.nav__theme {
-  position: relative;
-  width: 43px;
-  height: 22px;
-  border-radius: 11px;
-  border: 1px solid rgba(242, 245, 247, 0.4);
-  transition: border-color var(--dur-fast) ease, background-color var(--dur-med) ease;
-}
 
-.nav__theme:hover {
-  border-color: rgba(242, 245, 247, 0.7);
-}
 
-.nav__theme-knob {
-  position: absolute;
-  top: 1px;
-  left: 1px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--c-white);
-  color: #000;
-  transform: translateX(0);
-  transition: transform 0.45s var(--ease-out);
-}
 
-.nav__theme.is-dark .nav__theme-knob {
-  transform: translateX(22px);
-}
 
-.nav__theme-icon {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  transition: transform 0.45s var(--ease-out), opacity 0.3s ease;
-}
 
-.nav__theme-icon--moon {
-  width: 8.26px;
-  height: 8.26px;
-  opacity: 0;
-  transform: rotate(-90deg) scale(0.4);
-}
 
-.nav__theme-icon--sun {
-  width: 10px;
-  height: 10px;
-  opacity: 1;
-}
 
-.nav__theme.is-dark .nav__theme-icon--moon {
-  opacity: 1;
-  transform: rotate(0) scale(1);
-}
 
-.nav__theme.is-dark .nav__theme-icon--sun {
-  opacity: 0;
-  transform: rotate(90deg) scale(0.4);
-}
 
 .nav__account {
   display: flex;

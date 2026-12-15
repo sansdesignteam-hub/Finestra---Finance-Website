@@ -1,6 +1,6 @@
 import { forwardRef, useCallback, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion, type IntroHandle } from '../../lib/gsap'
-import { AboutIcon, BlogIcon, DollarCircleIcon, HomeIcon, LogoMark, MoonIcon, ProceduresIcon, ReviewsIcon, SunIcon } from '../icons'
+import { AboutIcon, BlogIcon, DollarCircleIcon, HomeIcon, LogoMark, ProceduresIcon, ReviewsIcon } from '../icons'
 import avatar from '../../assets/img/avatar-profile.png'
 import './Navigation.css'
 
@@ -25,7 +25,6 @@ export const Navigation = forwardRef<IntroHandle>(function Navigation(_, ref) {
   const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
   const quick = useRef<{ x: gsap.QuickToFunc; w: gsap.QuickToFunc } | null>(null)
   const [active, setActive] = useState<ItemId>('home')
-  const [dark, setDark] = useState(true)
   // Phone menu (the capsule becomes a dropdown under a menu button).
   const [menuOpen, setMenuOpen] = useState(false)
   const toggleMenu = (open: boolean) => {
@@ -183,20 +182,6 @@ export const Navigation = forwardRef<IntroHandle>(function Navigation(_, ref) {
       </nav>
 
       <div className="nav__right">
-        <button
-          type="button"
-          className={`nav__theme${dark ? ' is-dark' : ''}`}
-          role="switch"
-          aria-checked={dark}
-          aria-label="Dark theme"
-          onClick={() => setDark((d) => !d)}
-        >
-          <span className="nav__theme-knob">
-            <MoonIcon className="nav__theme-icon nav__theme-icon--moon" />
-            <SunIcon className="nav__theme-icon nav__theme-icon--sun" />
-          </span>
-        </button>
-
         <div className="nav__account">
           <a className="nav__avatar" href="#profile" aria-label="Your profile" onClick={(e) => e.preventDefault()}>
             <img src={avatar} alt="" width={40} height={40} />

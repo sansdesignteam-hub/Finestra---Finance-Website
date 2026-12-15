@@ -17,7 +17,6 @@
   .nav__logo-mark { width: 32px; height: 26px; }
   .nav__wordmark { font-size: 17px; }
   .nav__right { left: auto; right: 20px; top: 16px; height: 30px; gap: 8px; }
-  .nav__theme,
   .nav__account { display: none; }
   .nav__signin { width: auto; padding: 0 12px; height: 30px; font-size: 12px; }
   .nav__menu-btn {
