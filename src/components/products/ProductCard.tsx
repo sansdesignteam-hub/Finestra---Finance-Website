@@ -13,7 +13,7 @@ import './ProductCard.css'
  *   .pc-layer   ambient loop (translate 12–22%, rotate ±10–14°, scale 1.05–1.2,
  *               sine.inOut, yoyo, 4–6s ⇒ no visible reset)
  *   .pc-blob    exact Figma geometry (matrix + size + radius + blur)
- * Text, menu icon and CTA live outside .pc-bg, so they never move.
+ * Text and CTA live outside .pc-bg, so they never move.
  */
 
 type Loop = { x: number; y: number; r: number; s: number; d: number }
@@ -139,11 +139,6 @@ export function ProductCard() {
       </div>
 
       <h3 className="pc__title">Check our product services</h3>
-      <svg className="pc__menu" width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
-        <path d="M12 7.2a2.4 2.4 0 1 1 0-4.8 2.4 2.4 0 0 1 0 4.8Z" />
-        <path d="M12 14.4a2.4 2.4 0 1 1 0-4.8 2.4 2.4 0 0 1 0 4.8Z" />
-        <path d="M12 21.6a2.4 2.4 0 1 1 0-4.8 2.4 2.4 0 0 1 0 4.8Z" />
-      </svg>
       <span className="pc__cta" aria-hidden="true">
         <span className="pc__arrows">
           <svg className="pc__arrow" width="72.43" height="72.43" viewBox="0 0 73 73" fill="none">

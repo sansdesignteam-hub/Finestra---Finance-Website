@@ -132,13 +132,6 @@
   z-index: 1;
 }
 
-.pc__menu {
-  position: absolute;
-  left: 460px;
-  top: 40px;
-  z-index: 1;
-}
-
 .pc__cta {
   position: absolute;
   left: 364px;
