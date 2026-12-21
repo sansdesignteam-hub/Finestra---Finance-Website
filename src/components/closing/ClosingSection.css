@@ -581,19 +581,17 @@
 
 .cf-block { position: absolute; }
 .cf-block__title { font-size: 24px; line-height: 36px; font-weight: 400; color: var(--c-text); }
-/* One row of three blocks between "Let's Talk" and the bottom bar:
-   Follow (under the heading), Business enquiry, Menu (under the email field). */
+/* Two columns that follow the row above: Follow under "Let's Talk",
+   Business enquiry under the email field. */
 .cf-social { left: 120px; top: 1090px; width: 330px; height: 120px; }
-.cf-address { left: 500px; top: 1090px; width: 300px; }
+.cf-address { left: 851px; top: 1090px; width: 469px; }
 .cf-address__text { margin-top: 25px !important; font-size: 18px; line-height: 27px; color: var(--c-text); }
 .cf-address__text .cf-link { font-size: 18px; line-height: 27px; }
-.cf-address__note { margin-top: 14px !important; width: 300px; font-size: 14px; line-height: 21px; color: var(--c-text-muted); }
+.cf-address__note { margin-top: 14px !important; width: 400px; font-size: 14px; line-height: 21px; color: var(--c-text-muted); }
 .cf-address__note .cf-link { color: var(--c-text); }
 .cf-address__note .cf-link:hover,
 .cf-address__note .cf-link:focus-visible { color: var(--c-orange); }
 
-.cf-menu { left: 851px; top: 1090px; width: 469px; }
-.cf-menu__list { margin-top: 24px !important; display: grid; grid-template-columns: 160px 160px; gap: 6px 0; }
 
 .cf-link {
   position: relative;
@@ -607,7 +605,6 @@
 }
 
 .cf-social .cf-link { position: absolute; font-size: 18px; line-height: 27px; }
-.cf-menu .cf-link { font-size: 18px; line-height: 27px; }
 
 .cf-link__label { position: relative; }
 .cf-link__label::after {
@@ -663,18 +660,16 @@
 .cf-link:focus-visible .cf-roll__row--twin .cf-roll__c { transform: translateY(-100%) rotate(0); }
 
 /* Spotlight: hovering a link dims its neighbours in the same group. */
-.cf-menu .cf-link,
 .cf-social .cf-link { transition: color 0.35s ease; }
-.cf-menu__list:hover .cf-link:not(:hover),
 .cf-social:has(.cf-link:hover) .cf-link:not(:hover) { color: #cdd1d8; }
 
 /* ---------- Bottom bar ---------- */
 .cf-bottom { position: absolute; inset: 0; pointer-events: none; }
 .cf-bottom > * { pointer-events: auto; }
-.cf-copy { position: absolute; left: 120px; top: 1453px; font-size: 16px; line-height: 17.6px; color: var(--c-text); white-space: nowrap; }
+.cf-copy { position: absolute; right: 120px; top: 1453px; font-size: 16px; line-height: 17.6px; color: var(--c-text); white-space: nowrap; }
 .cf-logo {
   position: absolute;
-  left: 618px;
+  left: 120px;
   top: 1434px;
   display: flex;
   align-items: center;
@@ -686,14 +681,6 @@
 .cf-logo svg path { stroke: #FC5A40; stroke-width: 0.45; stroke-linejoin: round; }
 .cf-logo svg { display: block; }
 .cf-logo:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 4px; border-radius: 8px; }
-.cf-top { position: absolute; right: 120px; top: 1449px; padding: 4px 0; font-size: 16px; line-height: 17.6px; }
-.cf-top__arrow svg:not(.cf-link__arrow-twin) { transform: translateY(0); }
-.cf-top__arrow .cf-link__arrow-twin { transform: translateY(100%); }
-.cf-top:hover .cf-top__arrow svg:not(.cf-link__arrow-twin),
-.cf-top:focus-visible .cf-top__arrow svg:not(.cf-link__arrow-twin) { transform: translateY(-100%); }
-.cf-top:hover .cf-top__arrow .cf-link__arrow-twin,
-.cf-top:focus-visible .cf-top__arrow .cf-link__arrow-twin { transform: translateY(0); }
-
 @media (prefers-reduced-motion: reduce) {
   .cf-btn,
   .cf-btn__text,

@@ -24,14 +24,6 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 type Status = { kind: 'idle' } | { kind: 'error'; text: string } | { kind: 'note'; text: string }
 
-/** Footer menu: the same section anchors as the navigation. */
-const MENU = [
-  ['Home', 'top'],
-  ['About Us', 'why'],
-  ['Procedures', 'services'],
-  ['Reviews', 'testimonials'],
-] as const
-
 /** Sans Brothers profiles (skill G1 order), laid out 3 columns × 2 rows. */
 const STUDIO_SOCIAL = [
   ['Dribbble', 'https://dribbble.com/sansbrothers', 0, 0],
@@ -42,12 +34,6 @@ const STUDIO_SOCIAL = [
 ] as const
 
 /* ---------- Icons (paths verbatim from Figma) ---------- */
-/** Up arrow for "Back to top", drawn to match DiagArrow's stroke. */
-const UpArrow = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 14 14" width="14" height="14" fill="none" aria-hidden="true">
-    <path d="M7 11.5V2.5M7 2.5L3 6.5M7 2.5L11 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-)
 
 const DiagArrow = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="3 3 14 14" width="14" height="14" fill="none" aria-hidden="true">
@@ -327,11 +313,10 @@ export function ClosingSection() {
       // Links cascade in one by one (column by column) as the curtain lifts.
       const cascade = [
         ...q('.cf-social .cf-block__title, .cf-social .cf-link'),
-        ...q('.cf-menu .cf-block__title, .cf-menu li'),
       ]
       settle(cascade, { y: 70 * m, autoAlpha: 0, stagger: 0.03 })
       settle(q('.cf-address .cf-block__title, .cf-address__text, .cf-address__note'), { y: 50 * m, autoAlpha: 0, stagger: 0.05 })
-      settle(q('.cf-copy, .cf-logo, .cf-top'), { y: 24 * m, autoAlpha: 0.4 })
+      settle(q('.cf-copy, .cf-logo'), { y: 24 * m, autoAlpha: 0.4 })
 
       // 2. The orange hover line under the email field passes through once
       //    as it is uncovered; the arrow pops in near the end.
@@ -720,24 +705,6 @@ export function ClosingSection() {
                   . Finestra is a concept project and is not for sale. All app data and figures are simulated.
                 </p>
               </div>
-              <div className="cf-block cf-menu">
-                <h3 className="cf-block__title">Menu</h3>
-                <ul className="cf-menu__list">
-                  {MENU.map(([label, id]) => (
-                    <li key={id}>
-                      <a
-                        href={`#${id}`}
-                        className="cf-link"
-                        onClick={(e) => {
-                          if (scrollToSection(id, prefersReducedMotion())) e.preventDefault()
-                        }}
-                      >
-                        <span className="cf-link__label"><Roll text={label} /></span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </nav>
 
             <div className="cf-bottom">
@@ -751,19 +718,6 @@ export function ClosingSection() {
                   <path d="M0.00402832 27.8668C0.00402832 12.4763 12.4804 0 27.8707 0C30.2803 0 32.6185 0.305828 34.8487 0.88081C30.0633 2.11357 25.6489 4.60836 22.0951 8.16201C16.8691 13.388 13.9332 20.4761 13.9332 27.8668H0.00402832Z" fill="#FC5A40" />
                 </svg>
                 <span>Finestra</span>
-              </a>
-              <a
-                href="#top"
-                className="cf-link cf-top"
-                onClick={(e) => {
-                  if (scrollToSection('top', prefersReducedMotion())) e.preventDefault()
-                }}
-              >
-                <span className="cf-link__label"><Roll text="Back to top" /></span>
-                <span className="cf-link__arrow cf-top__arrow">
-                  <UpArrow />
-                  <UpArrow className="cf-link__arrow-twin" />
-                </span>
               </a>
             </div>
           </div>
