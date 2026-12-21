@@ -327,7 +327,7 @@ export function ClosingSection() {
       // Links cascade in one by one (column by column) as the curtain lifts.
       const cascade = [
         ...q('.cf-social .cf-block__title, .cf-social .cf-link'),
-        ...q('.cf-col').flatMap((c) => [c.querySelector('.cf-col__title')!, ...c.querySelectorAll('li')]),
+        ...q('.cf-menu .cf-block__title, .cf-menu li'),
       ]
       settle(cascade, { y: 70 * m, autoAlpha: 0, stagger: 0.03 })
       settle(q('.cf-address .cf-block__title, .cf-address__text, .cf-address__note'), { y: 50 * m, autoAlpha: 0, stagger: 0.05 })
@@ -720,14 +720,14 @@ export function ClosingSection() {
                   . Finestra is a concept project and is not for sale. All app data and figures are simulated.
                 </p>
               </div>
-              <div className="cf-block cf-col cf-menu">
-                <h3 className="cf-col__title">Menu</h3>
-                <ul>
+              <div className="cf-block cf-menu">
+                <h3 className="cf-block__title">Menu</h3>
+                <ul className="cf-menu__list">
                   {MENU.map(([label, id]) => (
                     <li key={id}>
                       <a
                         href={`#${id}`}
-                        className="cf-link cf-link--muted"
+                        className="cf-link"
                         onClick={(e) => {
                           if (scrollToSection(id, prefersReducedMotion())) e.preventDefault()
                         }}

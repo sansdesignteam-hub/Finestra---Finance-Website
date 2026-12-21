@@ -231,11 +231,9 @@
   .cf-email__rule { top: 52px; width: 342px; }
   .cf-email__status { top: 60px; font-size: 12px; }
 
-  .cf-col { top: 910px; }
-  .cf-menu { left: 24px; width: 342px; }
-  .cf-col__title { font-size: 14px; line-height: 20px; }
-  .cf-col ul { margin-top: 10px !important; grid-template-columns: 1fr 1fr; gap: 0 24px; }
-  .cf-col .cf-link { font-size: 14px; line-height: 20px; padding: 12px 0; }
+  .cf-menu { left: 24px; top: 910px; width: 342px; }
+  .cf-menu__list { margin-top: 18px !important; grid-template-columns: 125px 125px; gap: 0; }
+  .cf-menu .cf-link { font-size: 14px; line-height: 21px; padding: 6px 0; }
   .cf-block__title { font-size: 17px; line-height: 26px; }
   .cf-social { left: 24px; top: 1060px; width: 342px; }
   .cf-social .cf-link { font-size: 14px; line-height: 21px; }

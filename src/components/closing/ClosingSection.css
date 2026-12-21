@@ -581,19 +581,19 @@
 
 .cf-block { position: absolute; }
 .cf-block__title { font-size: 24px; line-height: 36px; font-weight: 400; color: var(--c-text); }
-.cf-social { left: 120px; top: 1016px; width: 330px; height: 120px; }
-.cf-address { left: 120px; top: 1196px; width: 305px; }
+/* One row of three blocks between "Let's Talk" and the bottom bar:
+   Follow (under the heading), Business enquiry, Menu (under the email field). */
+.cf-social { left: 120px; top: 1090px; width: 330px; height: 120px; }
+.cf-address { left: 500px; top: 1090px; width: 300px; }
 .cf-address__text { margin-top: 25px !important; font-size: 18px; line-height: 27px; color: var(--c-text); }
 .cf-address__text .cf-link { font-size: 18px; line-height: 27px; }
-.cf-address__note { margin-top: 14px !important; width: 330px; font-size: 14px; line-height: 21px; color: var(--c-text-muted); }
+.cf-address__note { margin-top: 14px !important; width: 300px; font-size: 14px; line-height: 21px; color: var(--c-text-muted); }
 .cf-address__note .cf-link { color: var(--c-text); }
 .cf-address__note .cf-link:hover,
 .cf-address__note .cf-link:focus-visible { color: var(--c-orange); }
 
-.cf-col { top: 1016px; }
-.cf-menu { left: 851px; }
-.cf-col__title { font-size: 18px; line-height: 27px; font-weight: 500; color: var(--c-text); white-space: nowrap; }
-.cf-col ul { margin-top: 24px !important; display: grid; gap: 16px; }
+.cf-menu { left: 851px; top: 1090px; width: 469px; }
+.cf-menu__list { margin-top: 24px !important; display: grid; grid-template-columns: 160px 160px; gap: 6px 0; }
 
 .cf-link {
   position: relative;
@@ -607,8 +607,7 @@
 }
 
 .cf-social .cf-link { position: absolute; font-size: 18px; line-height: 27px; }
-.cf-col .cf-link { font-size: 16px; line-height: 17.6px; }
-.cf-link--muted { color: #6b7280; }
+.cf-menu .cf-link { font-size: 18px; line-height: 27px; }
 
 .cf-link__label { position: relative; }
 .cf-link__label::after {
@@ -664,9 +663,9 @@
 .cf-link:focus-visible .cf-roll__row--twin .cf-roll__c { transform: translateY(-100%) rotate(0); }
 
 /* Spotlight: hovering a link dims its neighbours in the same group. */
-.cf-col .cf-link,
+.cf-menu .cf-link,
 .cf-social .cf-link { transition: color 0.35s ease; }
-.cf-col ul:hover .cf-link:not(:hover),
+.cf-menu__list:hover .cf-link:not(:hover),
 .cf-social:has(.cf-link:hover) .cf-link:not(:hover) { color: #cdd1d8; }
 
 /* ---------- Bottom bar ---------- */
