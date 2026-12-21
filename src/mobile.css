@@ -40,7 +40,7 @@
   .nav__item { width: 100%; height: 38px; padding: 0 12px; font-size: 14px; border-radius: 13px; justify-content: flex-start; }
   .nav__item[aria-current] { background: rgba(255, 255, 255, 0.08); }
   .nav__icon { display: inline-flex; width: 18px !important; margin-right: 10px !important; opacity: 0.7 !important; }
-  .nav__icon svg { width: 18px; height: 18px; }
+  .nav__icon svg { width: 18px; height: 18px; transform: none !important; }
 
   /* Headline, centred */
   .headline__word { left: 50%; translate: calc(-50% + 0.2em) 0; } /* +0.2em cancels the mask's negative margin */
@@ -60,7 +60,7 @@
 
   /* Sign-up + social proof */
   .signup { left: 30px; top: 336px; width: 330px; height: 46px; padding: 4px 4px 4px 18px; }
-  .signup__input { height: 38px; font-size: 14px; }
+  .signup__input { height: 38px; font-size: 16px; }
   .signup__btn { width: 100px; height: 38px; font-size: 14px; }
   .proof { left: 50%; translate: -50% 0; top: 400px; gap: 10px; }
   .proof__avatar,
@@ -232,25 +232,22 @@
   .cf-email__status { top: 60px; font-size: 12px; }
 
   .cf-col { top: 910px; }
-  .cf-col:nth-child(3) { left: 24px !important; }
-  .cf-col:nth-child(4) { left: 128px !important; }
-  .cf-col:nth-child(5) { left: 262px !important; }
+  .cf-menu { left: 24px; width: 342px; }
   .cf-col__title { font-size: 14px; line-height: 20px; }
-  .cf-col ul { margin-top: 14px !important; gap: 12px; }
-  .cf-col .cf-link { font-size: 13px; }
+  .cf-col ul { margin-top: 10px !important; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  .cf-col .cf-link { font-size: 14px; line-height: 20px; padding: 12px 0; }
   .cf-block__title { font-size: 17px; line-height: 26px; }
-  .cf-social { left: 24px; top: 1090px; width: 342px; }
+  .cf-social { left: 24px; top: 1060px; width: 342px; }
   .cf-social .cf-link { font-size: 14px; line-height: 21px; }
-  .cf-address { left: 24px; top: 1220px; width: 342px; }
+  .cf-address { left: 24px; top: 1210px; width: 342px; }
   .cf-address__text { margin-top: 12px !important; font-size: 14px; line-height: 21px; }
   .cf-address__text .cf-link { font-size: 14px; line-height: 21px; }
   .cf-address__note { width: 342px; font-size: 12px; line-height: 18px; }
 
-  .cf-logo { left: 24px; top: 1408px; font-size: 22px; gap: 8px; }
+  .cf-logo { left: 24px; top: 1412px; font-size: 22px; gap: 8px; }
   .cf-logo svg { width: 46px; height: 37px; }
-  .cf-copy { left: 24px; top: 1466px; font-size: 13px; }
-  .cf-legal { left: 24px; top: 1496px; width: 300px; }
-  .cf-legal .cf-link { font-size: 13px; }
+  .cf-copy { left: 24px; top: 1470px; font-size: 13px; }
+  .cf-top { right: 24px; top: 1407px; font-size: 13px; padding: 12px 0; }
 
   /* ================= PRELOADER ================= */
   .pl__foot { left: 20px; right: 20px; bottom: 28px; gap: 16px; }

@@ -192,9 +192,6 @@
   border-radius: 50%;
 }
 
-.nav__avatar:hover {
-  transform: scale(1.08);
-}
 
 /* "+pro" with a metallic shine sweeping across the text */
 .nav__pro {

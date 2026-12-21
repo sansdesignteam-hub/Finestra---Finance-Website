@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { canHover, gsap, prefersReducedMotion, ScrollTrigger, SplitText } from '../../lib/gsap'
 import { createCueRunner } from '../../lib/reveal'
+import { ctaMailto, scrollToSection, STUDIO_EMAIL, STUDIO_URL } from '../../lib/contact'
 import './ClosingSection.css'
 
 /**
@@ -23,32 +24,31 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 type Status = { kind: 'idle' } | { kind: 'error'; text: string } | { kind: 'note'; text: string }
 
-const COLUMNS = [
-  { x: 712, title: 'Company', links: ['About', 'Pricing', 'Jobs', 'Blog'] },
-  { x: 926, title: 'Product', links: ['Sales Software', 'Marketplace', 'Terms & Conditions', 'Privacy Policy'] },
-  { x: 1199, title: 'Help Center', links: ['Community', 'Knowledge Base', 'Academy', 'Support'] },
-]
-
-// TODO(content): replace with Sans Brothers' real profile URLs.
-const STUDIO_URL = '#'
-/** Sans Brothers profiles, laid out in the Figma social grid (3 columns × 2 rows). */
-const STUDIO_SOCIAL = [
-  ['Dribbble', '#', 0, 0],
-  ['LinkedIn', '#', 0, 1],
-  ['Behance', '#', 1, 0],
-  ['Contra', '#', 1, 1],
-  ['Instagram', '#', 2, 0],
+/** Footer menu: the same section anchors as the navigation. */
+const MENU = [
+  ['Home', 'top'],
+  ['About Us', 'why'],
+  ['Procedures', 'services'],
+  ['Reviews', 'testimonials'],
 ] as const
 
-const LEGAL = [
-  ['Terms', 979],
-  ['Privacy', 1046],
-  ['Cookies', 1123],
-  ['Legal', 1205],
-  ['Recalls', 1268],
+/** Sans Brothers profiles (skill G1 order), laid out 3 columns × 2 rows. */
+const STUDIO_SOCIAL = [
+  ['Dribbble', 'https://dribbble.com/sansbrothers', 0, 0],
+  ['Behance', 'https://www.behance.net/sansbrothers', 1, 0],
+  ['Instagram', 'https://www.instagram.com/hellosansbrothers/', 2, 0],
+  ['LinkedIn', 'https://www.linkedin.com/company/hello-sans-brothers/', 0, 1],
+  ['Contra', 'https://contra.com/sansbrothers/work', 1, 1],
 ] as const
 
 /* ---------- Icons (paths verbatim from Figma) ---------- */
+/** Up arrow for "Back to top", drawn to match DiagArrow's stroke. */
+const UpArrow = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 14 14" width="14" height="14" fill="none" aria-hidden="true">
+    <path d="M7 11.5V2.5M7 2.5L3 6.5M7 2.5L11 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
 const DiagArrow = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="3 3 14 14" width="14" height="14" fill="none" aria-hidden="true">
     <path d="M13.6118 11.9619L13.6118 6.18716L7.83709 6.18716M13.6118 6.18716L6.18718 13.6118" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -331,7 +331,7 @@ export function ClosingSection() {
       ]
       settle(cascade, { y: 70 * m, autoAlpha: 0, stagger: 0.03 })
       settle(q('.cf-address .cf-block__title, .cf-address__text, .cf-address__note'), { y: 50 * m, autoAlpha: 0, stagger: 0.05 })
-      settle(q('.cf-copy, .cf-logo, .cf-legal'), { y: 24 * m, autoAlpha: 0.4 })
+      settle(q('.cf-copy, .cf-logo, .cf-top'), { y: 24 * m, autoAlpha: 0.4 })
 
       // 2. The orange hover line under the email field passes through once
       //    as it is uncovered; the arrow pops in near the end.
@@ -565,14 +565,14 @@ export function ClosingSection() {
 
         <div className="cf-btn-wrap">
           <span className="cf-btn-mag">
-          <button type="button" className="cf-btn">
+          <a className="cf-btn" href={ctaMailto('Get Started Now')}>
             <span className="cf-btn__roll">
               <span className="cf-btn__text">Get Started Now</span>
               <span className="cf-btn__text cf-btn__text--twin" aria-hidden="true">
                 Get Started Now
               </span>
             </span>
-          </button>
+          </a>
           </span>
         </div>
 
@@ -708,8 +708,8 @@ export function ClosingSection() {
               <div className="cf-block cf-address">
                 <h3 className="cf-block__title">Business enquiry</h3>
                 <p className="cf-address__text">
-                  <a className="cf-link" href="mailto:hello@sansbrothers.com">
-                    <span className="cf-link__label"><Roll text="hello@sansbrothers.com" /></span>
+                  <a className="cf-link" href={`mailto:${STUDIO_EMAIL}`}>
+                    <span className="cf-link__label"><Roll text={STUDIO_EMAIL} /></span>
                   </a>
                 </p>
                 <p className="cf-address__note">
@@ -717,28 +717,32 @@ export function ClosingSection() {
                   <a className="cf-link" href={STUDIO_URL} target="_blank" rel="noreferrer">
                     <span className="cf-link__label">Sans Brothers</span>
                   </a>
-                  . Finestra is not for sale and all app data is simulated.
+                  . Finestra is a concept project and is not for sale. All app data and figures are simulated.
                 </p>
               </div>
-              {COLUMNS.map((c) => (
-                <div key={c.title} className="cf-block cf-col" style={{ left: c.x }}>
-                  <h3 className="cf-col__title">{c.title}</h3>
-                  <ul>
-                    {c.links.map((l) => (
-                      <li key={l}>
-                        <a href="#" className="cf-link cf-link--muted" onClick={(e) => e.preventDefault()}>
-                          <span className="cf-link__label"><Roll text={l} /></span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              <div className="cf-block cf-col cf-menu">
+                <h3 className="cf-col__title">Menu</h3>
+                <ul>
+                  {MENU.map(([label, id]) => (
+                    <li key={id}>
+                      <a
+                        href={`#${id}`}
+                        className="cf-link cf-link--muted"
+                        onClick={(e) => {
+                          if (scrollToSection(id, prefersReducedMotion())) e.preventDefault()
+                        }}
+                      >
+                        <span className="cf-link__label"><Roll text={label} /></span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </nav>
 
             <div className="cf-bottom">
               <p className="cf-copy">©Finestra x Sans Brothers</p>
-              <a href="#" className="cf-logo" aria-label="Finestra home" onClick={(e) => (e.preventDefault(), window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }))}>
+              <a href="#top" className="cf-logo" aria-label="Finestra home" onClick={(e) => { if (scrollToSection('top', prefersReducedMotion())) e.preventDefault() }}>
                 <svg viewBox="0 0 70 56" width="70" height="56" fill="none" aria-hidden="true">
                   <circle cx="34.833" cy="27.867" r="21.7" fill="white" />
                   <path d="M69.666 27.8668C69.666 20.4761 66.73 13.388 61.504 8.16199C56.2779 2.93596 49.1899 9.69178e-07 41.7992 0C34.4085 -9.69175e-07 27.3205 2.93596 22.0945 8.16199C16.8684 13.388 13.9324 20.4761 13.9324 27.8668H22.6409C25.5266 27.8668 27.7771 25.4485 28.8341 22.7633C29.5281 21.0003 30.5811 19.3801 31.9467 18.0143C34.5598 15.4014 38.1039 13.9334 41.7992 13.9334C45.4946 13.9334 49.0386 15.4014 51.6517 18.0143C54.2647 20.6274 55.7325 24.1715 55.7325 27.8668H69.666Z" fill="#FC5A40" />
@@ -748,15 +752,19 @@ export function ClosingSection() {
                 </svg>
                 <span>Finestra</span>
               </a>
-              <ul className="cf-legal">
-                {LEGAL.map(([l, x]) => (
-                  <li key={l} style={{ left: x - 979 }}>
-                    <a href="#" className="cf-link" onClick={(e) => e.preventDefault()}>
-                      <span className="cf-link__label"><Roll text={l} /></span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <a
+                href="#top"
+                className="cf-link cf-top"
+                onClick={(e) => {
+                  if (scrollToSection('top', prefersReducedMotion())) e.preventDefault()
+                }}
+              >
+                <span className="cf-link__label"><Roll text="Back to top" /></span>
+                <span className="cf-link__arrow cf-top__arrow">
+                  <UpArrow />
+                  <UpArrow className="cf-link__arrow-twin" />
+                </span>
+              </a>
             </div>
           </div>
         </div>

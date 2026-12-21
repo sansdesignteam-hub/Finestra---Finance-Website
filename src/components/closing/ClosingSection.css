@@ -232,6 +232,7 @@
   font: 500 16px/17.6px var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
+  text-decoration: none;
   box-shadow: 20px 40px 80px rgba(45, 51, 81, 0.12);
   transition:
     background-color 0.4s var(--ease-io),
@@ -590,6 +591,7 @@
 .cf-address__note .cf-link:focus-visible { color: var(--c-orange); }
 
 .cf-col { top: 1016px; }
+.cf-menu { left: 851px; }
 .cf-col__title { font-size: 18px; line-height: 27px; font-weight: 500; color: var(--c-text); white-space: nowrap; }
 .cf-col ul { margin-top: 24px !important; display: grid; gap: 16px; }
 
@@ -663,11 +665,9 @@
 
 /* Spotlight: hovering a link dims its neighbours in the same group. */
 .cf-col .cf-link,
-.cf-social .cf-link,
-.cf-legal .cf-link { transition: color 0.35s ease; }
+.cf-social .cf-link { transition: color 0.35s ease; }
 .cf-col ul:hover .cf-link:not(:hover),
-.cf-social:has(.cf-link:hover) .cf-link:not(:hover),
-.cf-legal:hover .cf-link:not(:hover) { color: #cdd1d8; }
+.cf-social:has(.cf-link:hover) .cf-link:not(:hover) { color: #cdd1d8; }
 
 /* ---------- Bottom bar ---------- */
 .cf-bottom { position: absolute; inset: 0; pointer-events: none; }
@@ -687,9 +687,13 @@
 .cf-logo svg path { stroke: #FC5A40; stroke-width: 0.45; stroke-linejoin: round; }
 .cf-logo svg { display: block; }
 .cf-logo:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 4px; border-radius: 8px; }
-.cf-legal { position: absolute; left: 979px; top: 1453px; width: 341px; height: 18px; }
-.cf-legal li { position: absolute; top: 0; }
-.cf-legal .cf-link { font-size: 16px; line-height: 17.6px; }
+.cf-top { position: absolute; right: 120px; top: 1449px; padding: 4px 0; font-size: 16px; line-height: 17.6px; }
+.cf-top__arrow svg:not(.cf-link__arrow-twin) { transform: translateY(0); }
+.cf-top__arrow .cf-link__arrow-twin { transform: translateY(100%); }
+.cf-top:hover .cf-top__arrow svg:not(.cf-link__arrow-twin),
+.cf-top:focus-visible .cf-top__arrow svg:not(.cf-link__arrow-twin) { transform: translateY(-100%); }
+.cf-top:hover .cf-top__arrow .cf-link__arrow-twin,
+.cf-top:focus-visible .cf-top__arrow .cf-link__arrow-twin { transform: translateY(0); }
 
 @media (prefers-reduced-motion: reduce) {
   .cf-btn,

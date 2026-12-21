@@ -211,9 +211,8 @@ export const StatisticsCard = forwardRef<IntroHandle>(function StatisticsCard(_,
         </div>
       </div>
 
-      <a className="st__link" href="#statistics" onClick={(e) => e.preventDefault()}>
-        See details
-      </a>
+      {/* Part of the mock app card: no details page exists, so not a link. */}
+      <span className="st__link">See details</span>
     </div>
   )
 })
