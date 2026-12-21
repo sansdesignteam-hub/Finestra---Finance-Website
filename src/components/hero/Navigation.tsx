@@ -1,15 +1,19 @@
 import { forwardRef, useCallback, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion, type IntroHandle } from '../../lib/gsap'
-import { AboutIcon, BlogIcon, DollarCircleIcon, HomeIcon, LogoMark, ProceduresIcon, ReviewsIcon } from '../icons'
+import { AboutIcon, DollarCircleIcon, HomeIcon, LogoMark, ProceduresIcon, ReviewsIcon } from '../icons'
+import { ctaMailto, scrollToSection } from '../../lib/contact'
 import avatar from '../../assets/img/avatar-profile.png'
 import './Navigation.css'
 
+/**
+ * Each item anchors to a homepage section (`target` = section id). The Figma
+ * "Blog" item was dropped: the site has no blog, so it had no destination.
+ */
 const ITEMS = [
-  { id: 'home', label: 'Home', Icon: HomeIcon },
-  { id: 'about', label: 'About Us', Icon: AboutIcon },
-  { id: 'reviews', label: 'Reviews', Icon: ReviewsIcon },
-  { id: 'procedures', label: 'Procedures', Icon: ProceduresIcon },
-  { id: 'blog', label: 'Blog', Icon: BlogIcon },
+  { id: 'home', label: 'Home', Icon: HomeIcon, target: 'top' },
+  { id: 'about', label: 'About Us', Icon: AboutIcon, target: 'why' },
+  { id: 'reviews', label: 'Reviews', Icon: ReviewsIcon, target: 'testimonials' },
+  { id: 'procedures', label: 'Procedures', Icon: ProceduresIcon, target: 'services' },
 ] as const
 
 /** Icon slot size when revealed: 20px icon + 8px gap (Figma "Frame 1321314697"). */
@@ -35,6 +39,24 @@ export const Navigation = forwardRef<IntroHandle>(function Navigation(_, ref) {
       gsap.fromTo(root.current!.querySelectorAll('.nav__item'), { y: 8, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: 'power3.out', stagger: 0.04, overwrite: 'auto' })
     }
   }
+  // Phone menu closes on Escape (focus back to the button) and on outside tap.
+  useLayoutEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setMenuOpen(false)
+      root.current?.querySelector<HTMLButtonElement>('.nav__menu-btn')?.focus()
+    }
+    const onDown = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setMenuOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onDown)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onDown)
+    }
+  }, [menuOpen])
   const activeRef = useRef<ItemId>('home')
   activeRef.current = active
 
@@ -141,7 +163,14 @@ export const Navigation = forwardRef<IntroHandle>(function Navigation(_, ref) {
 
   return (
     <header className={`nav${menuOpen ? ' is-open' : ''}`} ref={root}>
-      <a className="nav__logo" href="#top" aria-label="Finestra home">
+      <a
+        className="nav__logo"
+        href="#top"
+        aria-label="Finestra home"
+        onClick={(e) => {
+          if (scrollToSection('top', prefersReducedMotion())) e.preventDefault()
+        }}
+      >
         <LogoMark className="nav__logo-mark" />
         <span className="nav__wordmark">Finestra</span>
       </a>
@@ -157,15 +186,15 @@ export const Navigation = forwardRef<IntroHandle>(function Navigation(_, ref) {
                 }}
                 className="nav__item"
                 data-id={item.id}
-                href={`#${item.id}`}
+                href={`#${item.target}`}
                 aria-current={active === item.id ? 'page' : undefined}
                 onMouseEnter={() => movePill(item.id)}
                 onFocus={() => movePill(item.id)}
                 onBlur={() => movePill(activeRef.current)}
                 onClick={(e) => {
-                  // Target sections are not built yet (Phase 01): keep the
-                  // page in place but update the active state.
-                  e.preventDefault()
+                  // Smooth-scroll to the section (the plain #hash link is the
+                  // no-JS fallback).
+                  if (scrollToSection(item.target, prefersReducedMotion())) e.preventDefault()
                   setActive(item.id)
                   movePill(item.id)
                   setMenuOpen(false)
@@ -183,16 +212,17 @@ export const Navigation = forwardRef<IntroHandle>(function Navigation(_, ref) {
 
       <div className="nav__right">
         <div className="nav__account">
-          <a className="nav__avatar" href="#profile" aria-label="Your profile" onClick={(e) => e.preventDefault()}>
+          {/* Decorative demo account: there is no profile page, so not a link. */}
+          <span className="nav__avatar">
             <img src={avatar} alt="" width={40} height={40} />
-          </a>
-          <a className="nav__pro" href="#pro" onClick={(e) => e.preventDefault()}>
+          </span>
+          <a className="nav__pro" href={ctaMailto('+pro')}>
             <span>+pro</span>
             <DollarCircleIcon />
           </a>
         </div>
 
-        <a className="nav__signin" href="#sign-in" onClick={(e) => e.preventDefault()}>
+        <a className="nav__signin" href={ctaMailto('Sign In')}>
           <span>Sign In</span>
         </a>
 

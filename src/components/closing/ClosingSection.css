@@ -232,6 +232,7 @@
   font: 500 16px/17.6px var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
+  text-decoration: none;
   box-shadow: 20px 40px 80px rgba(45, 51, 81, 0.12);
   transition:
     background-color 0.4s var(--ease-io),
@@ -580,18 +581,17 @@
 
 .cf-block { position: absolute; }
 .cf-block__title { font-size: 24px; line-height: 36px; font-weight: 400; color: var(--c-text); }
-.cf-social { left: 120px; top: 1016px; width: 330px; height: 120px; }
-.cf-address { left: 120px; top: 1196px; width: 305px; }
+/* Two columns that follow the row above: Follow under "Let's Talk",
+   Business enquiry under the email field. */
+.cf-social { left: 120px; top: 1090px; width: 330px; height: 120px; }
+.cf-address { left: 851px; top: 1090px; width: 469px; }
 .cf-address__text { margin-top: 25px !important; font-size: 18px; line-height: 27px; color: var(--c-text); }
 .cf-address__text .cf-link { font-size: 18px; line-height: 27px; }
-.cf-address__note { margin-top: 14px !important; width: 330px; font-size: 14px; line-height: 21px; color: var(--c-text-muted); }
+.cf-address__note { margin-top: 14px !important; width: 400px; font-size: 14px; line-height: 21px; color: var(--c-text-muted); }
 .cf-address__note .cf-link { color: var(--c-text); }
 .cf-address__note .cf-link:hover,
 .cf-address__note .cf-link:focus-visible { color: var(--c-orange); }
 
-.cf-col { top: 1016px; }
-.cf-col__title { font-size: 18px; line-height: 27px; font-weight: 500; color: var(--c-text); white-space: nowrap; }
-.cf-col ul { margin-top: 24px !important; display: grid; gap: 16px; }
 
 .cf-link {
   position: relative;
@@ -605,8 +605,6 @@
 }
 
 .cf-social .cf-link { position: absolute; font-size: 18px; line-height: 27px; }
-.cf-col .cf-link { font-size: 16px; line-height: 17.6px; }
-.cf-link--muted { color: #6b7280; }
 
 .cf-link__label { position: relative; }
 .cf-link__label::after {
@@ -662,20 +660,16 @@
 .cf-link:focus-visible .cf-roll__row--twin .cf-roll__c { transform: translateY(-100%) rotate(0); }
 
 /* Spotlight: hovering a link dims its neighbours in the same group. */
-.cf-col .cf-link,
-.cf-social .cf-link,
-.cf-legal .cf-link { transition: color 0.35s ease; }
-.cf-col ul:hover .cf-link:not(:hover),
-.cf-social:has(.cf-link:hover) .cf-link:not(:hover),
-.cf-legal:hover .cf-link:not(:hover) { color: #cdd1d8; }
+.cf-social .cf-link { transition: color 0.35s ease; }
+.cf-social:has(.cf-link:hover) .cf-link:not(:hover) { color: #cdd1d8; }
 
 /* ---------- Bottom bar ---------- */
 .cf-bottom { position: absolute; inset: 0; pointer-events: none; }
 .cf-bottom > * { pointer-events: auto; }
-.cf-copy { position: absolute; left: 120px; top: 1453px; font-size: 16px; line-height: 17.6px; color: var(--c-text); white-space: nowrap; }
+.cf-copy { position: absolute; right: 120px; top: 1453px; font-size: 16px; line-height: 17.6px; color: var(--c-text); white-space: nowrap; }
 .cf-logo {
   position: absolute;
-  left: 618px;
+  left: 120px;
   top: 1434px;
   display: flex;
   align-items: center;
@@ -687,10 +681,6 @@
 .cf-logo svg path { stroke: #FC5A40; stroke-width: 0.45; stroke-linejoin: round; }
 .cf-logo svg { display: block; }
 .cf-logo:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 4px; border-radius: 8px; }
-.cf-legal { position: absolute; left: 979px; top: 1453px; width: 341px; height: 18px; }
-.cf-legal li { position: absolute; top: 0; }
-.cf-legal .cf-link { font-size: 16px; line-height: 17.6px; }
-
 @media (prefers-reduced-motion: reduce) {
   .cf-btn,
   .cf-btn__text,

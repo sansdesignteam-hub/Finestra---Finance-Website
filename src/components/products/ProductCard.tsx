@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { canHover, gsap, prefersReducedMotion } from '../../lib/gsap'
+import { ctaMailto } from '../../lib/contact'
 import './ProductCard.css'
 
 /**
@@ -115,7 +116,7 @@ export function ProductCard() {
   }, [])
 
   return (
-    <a className="pc" href="#products" ref={root}>
+    <a className="pc" href={ctaMailto('Check our product services')} ref={root}>
       <div className="pc-bg" aria-hidden="true">
         <div className="pc-follow">
           <div className="pc-layer pc-layer--ember">

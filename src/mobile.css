@@ -40,7 +40,7 @@
   .nav__item { width: 100%; height: 38px; padding: 0 12px; font-size: 14px; border-radius: 13px; justify-content: flex-start; }
   .nav__item[aria-current] { background: rgba(255, 255, 255, 0.08); }
   .nav__icon { display: inline-flex; width: 18px !important; margin-right: 10px !important; opacity: 0.7 !important; }
-  .nav__icon svg { width: 18px; height: 18px; }
+  .nav__icon svg { width: 18px; height: 18px; transform: none !important; }
 
   /* Headline, centred */
   .headline__word { left: 50%; translate: calc(-50% + 0.2em) 0; } /* +0.2em cancels the mask's negative margin */
@@ -60,7 +60,7 @@
 
   /* Sign-up + social proof */
   .signup { left: 30px; top: 336px; width: 330px; height: 46px; padding: 4px 4px 4px 18px; }
-  .signup__input { height: 38px; font-size: 14px; }
+  .signup__input { height: 38px; font-size: 16px; }
   .signup__btn { width: 100px; height: 38px; font-size: 14px; }
   .proof { left: 50%; translate: -50% 0; top: 400px; gap: 10px; }
   .proof__avatar,
@@ -190,12 +190,12 @@
   .tm-arrow--next { left: 203px; top: 940px; }
 
   /* ================= CTA + FOOTER ================= */
-  .cf { height: calc(1530px * var(--k)); --foot-top: 640px; --foot-h: 890px; --foot-r: 44px; }
+  .cf { height: calc(1330px * var(--k)); --foot-top: 640px; --foot-h: 690px; --foot-r: 44px; }
   .cf__bg { border-radius: calc(32px * var(--k)) calc(32px * var(--k)) 0 0; }
-  .cf__stage { width: 390px; height: 1530px; }
-  .cf-foot__stage { width: 390px; height: 1530px; }
+  .cf__stage { width: 390px; height: 1330px; }
+  .cf-foot__stage { width: 390px; height: 1330px; }
   .cf__panel { top: 0; border-top-left-radius: calc(44px * var(--k)); }
-  .cf__divider { top: calc(746px * var(--k)); }
+  .cf__divider { top: calc(590px * var(--k)); }
 
   .cf-aurora { top: calc(330px * var(--k)); height: calc(1200px * var(--k)); }
   .cf-aurora__blob { height: calc(360px * var(--k)); }
@@ -231,26 +231,17 @@
   .cf-email__rule { top: 52px; width: 342px; }
   .cf-email__status { top: 60px; font-size: 12px; }
 
-  .cf-col { top: 910px; }
-  .cf-col:nth-child(3) { left: 24px !important; }
-  .cf-col:nth-child(4) { left: 128px !important; }
-  .cf-col:nth-child(5) { left: 262px !important; }
-  .cf-col__title { font-size: 14px; line-height: 20px; }
-  .cf-col ul { margin-top: 14px !important; gap: 12px; }
-  .cf-col .cf-link { font-size: 13px; }
   .cf-block__title { font-size: 17px; line-height: 26px; }
-  .cf-social { left: 24px; top: 1090px; width: 342px; }
+  .cf-social { left: 24px; top: 912px; width: 342px; }
   .cf-social .cf-link { font-size: 14px; line-height: 21px; }
-  .cf-address { left: 24px; top: 1220px; width: 342px; }
+  .cf-address { left: 24px; top: 1060px; width: 342px; }
   .cf-address__text { margin-top: 12px !important; font-size: 14px; line-height: 21px; }
   .cf-address__text .cf-link { font-size: 14px; line-height: 21px; }
   .cf-address__note { width: 342px; font-size: 12px; line-height: 18px; }
 
-  .cf-logo { left: 24px; top: 1408px; font-size: 22px; gap: 8px; }
+  .cf-logo { left: 24px; top: 1254px; font-size: 22px; gap: 8px; }
   .cf-logo svg { width: 46px; height: 37px; }
-  .cf-copy { left: 24px; top: 1466px; font-size: 13px; }
-  .cf-legal { left: 24px; top: 1496px; width: 300px; }
-  .cf-legal .cf-link { font-size: 13px; }
+  .cf-copy { right: 24px; top: 1264px; font-size: 13px; }
 
   /* ================= PRELOADER ================= */
   .pl__foot { left: 20px; right: 20px; bottom: 28px; gap: 16px; }

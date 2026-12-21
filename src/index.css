@@ -124,3 +124,9 @@ svg {
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
 }
+
+/* Keyboard users can reach blocks that are still waiting for their scroll
+   reveal (see src/lib/keyboard.ts). They stay transparent until revealed. */
+html.kbd main [style*='visibility: hidden'] {
+  visibility: visible !important;
+}

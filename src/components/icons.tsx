@@ -133,9 +133,3 @@ export const ProceduresIcon = (p: P) => (
   </svg>
 )
 
-export const BlogIcon = (p: P) => (
-  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" {...p}>
-    <path d="M12.9 3.9l3.2 3.2-8.6 8.6-3.9.7.7-3.9 8.6-8.6z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-    <path d="M11 5.8l3.2 3.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-)

@@ -8,6 +8,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 window.scrollTo(0, 0)
 window.addEventListener('pageshow', () => window.scrollTo(0, 0))
 import './lib/stage'
+import './lib/keyboard'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
