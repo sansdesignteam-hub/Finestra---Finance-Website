@@ -262,7 +262,7 @@ export function TestimonialSection() {
           const lines = splitQuote()
           if (!started && !reduce) gsap.set(lines, { yPercent: 105 })
         }
-        ScrollTrigger.refresh()
+        ScrollTrigger.refresh(true)
       })
     }, section)
 
@@ -436,7 +436,7 @@ export function TestimonialSection() {
                 data-name={t.name}
               >
                 <div className="tc__photo">
-                  <img src={t.img} alt={`Portrait of ${t.name}`} draggable={false} decoding="async" />
+                  <img src={t.img} alt={`Portrait of ${t.name}`} draggable={false} loading="lazy" decoding="async" />
                 </div>
                 <div className="tc__shade" aria-hidden="true" />
                 <span className="tc__tag" aria-hidden="true">

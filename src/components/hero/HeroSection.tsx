@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { gsap, prefersReducedMotion, type IntroHandle } from '../../lib/gsap'
 
-import { onSiteReady } from '../../lib/siteReady'
+import { onSiteReady, PRELOADER_FAILSAFE_MS } from '../../lib/siteReady'
 import { AmbientGradient } from './AmbientGradient'
 import { EmailSignup } from './EmailSignup'
 import { FinancialCardTrack } from './FinancialCardTrack'
@@ -57,22 +57,28 @@ export function HeroSection() {
         .add(cards.current!.intro(), CUE.cards)
       // Phase 02 transition: the dashboard cards drift up slightly as the hero
       // scrolls away (scrubbed, no pinning). y = 0 at scroll 0 → resting state intact.
-      gsap.fromTo(
-        '.track',
-        { y: 0 },
-        {
-          y: -56,
-          ease: 'none',
-          immediateRender: false,
-          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 1.2 },
-        },
-      )
+      // Not on phones: the social proof sits right above the cards there, and the
+      // drift pushed the card titles over it.
+      if (document.documentElement.dataset.bp !== 'm') {
+        gsap.fromTo(
+          '.track',
+          { y: 0 },
+          {
+            y: -56,
+            ease: 'none',
+            immediateRender: false,
+            scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 1.2 },
+          },
+        )
+      }
       if (import.meta.env.DEV) {
         ;(window as unknown as { __heroTl: gsap.core.Timeline }).__heroTl = master
       }
     }, root)
     const offReady = onSiteReady(() => {
-      master?.play()
+      // The failsafe already revealed the static page: don't hide it to replay the intro.
+      if (performance.now() > PRELOADER_FAILSAFE_MS) master?.progress(1)
+      else master?.play()
     })
     return () => {
       offReady()

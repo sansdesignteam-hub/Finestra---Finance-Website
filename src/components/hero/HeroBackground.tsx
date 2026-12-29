@@ -113,8 +113,8 @@ export const HeroBackground = forwardRef<IntroHandle>(function HeroBackground(_,
       <div className="hero-bg__dots" />
       <div className="hero-bg__spot" ref={spot} />
       <div className="hero-bg__glows" ref={glows}>
-        <img className="hero-bg__glow hero-bg__glow--left" src={glowLeft} alt="" width={1036} height={641} />
-        <img className="hero-bg__glow hero-bg__glow--right" src={glowRight} alt="" width={943} height={669} />
+        <img className="hero-bg__glow hero-bg__glow--left" src={glowLeft} alt="" width={1036} height={641} fetchPriority="high" />
+        <img className="hero-bg__glow hero-bg__glow--right" src={glowRight} alt="" width={943} height={669} fetchPriority="high" />
       </div>
     </div>
   )

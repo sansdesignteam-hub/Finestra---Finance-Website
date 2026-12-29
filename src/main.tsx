@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import './fonts.css'
 import './index.css'
 
 // Every load (refresh or hard refresh) starts at the hero, not at the
@@ -11,8 +12,12 @@ import './lib/stage'
 import './lib/keyboard'
 import App from './App.tsx'
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 )
+// Production HTML is prerendered (scripts/prerender.mjs); the dev server's is empty.
+if (root.firstElementChild) hydrateRoot(root, app)
+else createRoot(root).render(app)

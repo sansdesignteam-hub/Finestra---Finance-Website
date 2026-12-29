@@ -138,7 +138,7 @@ export function ServicesSection() {
           .to(hl, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' }, 0.45),
       )
 
-      document.fonts?.ready.then(() => ScrollTrigger.refresh())
+      document.fonts?.ready.then(() => ScrollTrigger.refresh(true))
     }, section)
     return () => ctx.revert()
   }, [])
@@ -170,7 +170,7 @@ export function ServicesSection() {
 
         <ul className="sv-grid" aria-label="Services" ref={grid}>
           <li className="sv-hl" aria-hidden="true">
-            <img className="sv-tile__pattern" src={tilePattern} alt="" />
+            <img loading="lazy" fetchPriority="low" className="sv-tile__pattern" src={tilePattern} alt="" />
           </li>
           {SERVICES.map(({ label, Icon }, i) => (
             <li key={label} className="sv-cell">
@@ -180,7 +180,7 @@ export function ServicesSection() {
                 aria-pressed={i === active}
                 onClick={() => setActive(i)}
               >
-                {i === active && <img className="sv-tile__pattern sv-tile__pattern--static" src={tilePattern} alt="" aria-hidden="true" />}
+                {i === active && <img loading="lazy" className="sv-tile__pattern sv-tile__pattern--static" src={tilePattern} alt="" aria-hidden="true" />}
                 <span className="sv-tile__icon-wrap">
                   <Icon className="sv-tile__icon" />
                 </span>

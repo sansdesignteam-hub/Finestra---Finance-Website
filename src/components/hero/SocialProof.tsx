@@ -1,8 +1,8 @@
 import { forwardRef, useImperativeHandle, useRef } from 'react'
 import { gsap, type IntroHandle } from '../../lib/gsap'
-import a1 from '../../assets/img/avatar-1.png'
-import a2 from '../../assets/img/avatar-2.png'
-import a3 from '../../assets/img/avatar-3.png'
+import a1 from '../../assets/img/avatar-1.webp'
+import a2 from '../../assets/img/avatar-2.webp'
+import a3 from '../../assets/img/avatar-3.webp'
 import './SocialProof.css'
 
 const AVATARS = [a1, a2, a3]

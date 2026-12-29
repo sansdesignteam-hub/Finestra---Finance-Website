@@ -2,6 +2,9 @@
  * Tiny gate between the preloader and the hero intro.
  * The hero builds its master timeline paused and plays it on `onSiteReady`.
  */
+/** Preloader.css hides the loader at this point if JavaScript never arrives. */
+export const PRELOADER_FAILSAFE_MS = 8000
+
 let ready = false
 const waiters = new Set<() => void>()
 

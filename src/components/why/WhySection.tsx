@@ -120,7 +120,7 @@ export function WhySection() {
         })
       })
 
-      document.fonts?.ready.then(() => ScrollTrigger.refresh())
+      document.fonts?.ready.then(() => ScrollTrigger.refresh(true))
     }, section)
     return () => {
       ctx.revert()

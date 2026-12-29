@@ -13,16 +13,22 @@ const MAX_W = 1920
 
 const html = document.documentElement
 let lastBp = ''
+let lastW = 0
 
 function apply() {
   const w = html.clientWidth
+  if (w === lastW) return
+  lastW = w
   const mobile = w < MOBILE_BP
   const stage = mobile ? MOBILE_W : STAGE_W
   const k = mobile ? Math.min(w / MOBILE_W, 1.3) : Math.min(w, MAX_W) / STAGE_W
   const bp = mobile ? 'm' : 'd'
-  html.dataset.bp = bp
-  html.style.setProperty('--k', String(k))
-  html.style.setProperty('--stage-x', `${(w - stage * k) / 2}px`)
+  const x = `${(w - stage * k) / 2}px`
+  // The inline script in index.html already set these: writing them again would
+  // restyle the whole page for nothing.
+  if (html.dataset.bp !== bp) html.dataset.bp = bp
+  if (html.style.getPropertyValue('--k') !== String(k)) html.style.setProperty('--k', String(k))
+  if (html.style.getPropertyValue('--stage-x') !== x) html.style.setProperty('--stage-x', x)
   // Animations are built for one artboard; crossing the breakpoint rebuilds them.
   if (lastBp && lastBp !== bp) window.location.reload()
   lastBp = bp
