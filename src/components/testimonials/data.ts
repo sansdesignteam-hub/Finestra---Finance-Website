@@ -1,5 +1,5 @@
-import albert from '../../assets/img/t-albert.jpg'
-import gibran from '../../assets/img/t-gibran.jpg'
+import albert from '../../assets/img/t-albert.webp'
+import gibran from '../../assets/img/t-gibran.webp'
 import kaesang from '../../assets/img/t-kaesang.webp'
 
 export type Testimonial = {
