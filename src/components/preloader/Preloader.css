@@ -9,6 +9,25 @@ html.is-loading body {
   inset: 0;
   z-index: 1000;
   pointer-events: auto;
+  /* Failsafe: without the script the page underneath is complete, so uncover it. */
+  animation: pl-failsafe 0s 8s forwards; /* PRELOADER_FAILSAFE_MS */
+}
+
+@keyframes pl-failsafe {
+  to { visibility: hidden; }
+}
+
+/* Brand entrance: CSS, so it plays before the script arrives. The inner svg and
+   text are animated here; GSAP owns the outer elements for the exit. */
+@keyframes pl-mark-in {
+  from { transform: scale(0.6); opacity: 0; }
+}
+@keyframes pl-word-in {
+  from { translate: 0 110%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pl__mark-wrap { animation: pl-mark-in 0.5s var(--ease-out) backwards; }
+  .pl__word-in { animation: pl-word-in 0.5s var(--ease-out) 0.05s backwards; }
 }
 
 .pl__panel {

@@ -67,14 +67,17 @@ export const StatisticsCard = forwardRef<IntroHandle>(function StatisticsCard(_,
     const t = tip.current!
     gsap.set(t, { xPercent: -50, yPercent: -100 })
 
-    const len = p.getTotalLength()
-    // Pre-sample the path for fast x → point lookup.
+    // Path samples for fast x → point lookup. Measured on the first pointer
+    // contact: 240 path queries are too slow to run while the page loads.
     const samples: { x: number; y: number }[] = []
-    for (let i = 0; i <= 240; i++) {
-      const pt = p.getPointAtLength((i / 240) * len)
-      samples.push({ x: pt.x, y: pt.y })
-    }
     const at = (x: number) => {
+      if (!samples.length) {
+        const len = p.getTotalLength()
+        for (let i = 0; i <= 240; i++) {
+          const pt = p.getPointAtLength((i / 240) * len)
+          samples.push({ x: pt.x, y: pt.y })
+        }
+      }
       let best = samples[0]
       for (const s of samples) if (Math.abs(s.x - x) < Math.abs(best.x - x)) best = s
       return best

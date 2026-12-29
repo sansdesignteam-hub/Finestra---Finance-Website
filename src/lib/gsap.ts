@@ -6,7 +6,7 @@ import { SplitText } from 'gsap/SplitText'
 gsap.registerPlugin(ScrollTrigger, SplitText, Flip)
 // Reloads always start at the hero: ScrollTrigger would otherwise put the
 // browser's own scroll restoration back to 'auto'.
-ScrollTrigger.clearScrollMemory('manual')
+if (typeof window !== 'undefined') ScrollTrigger.clearScrollMemory('manual')
 
 export { gsap, Flip, ScrollTrigger, SplitText }
 
@@ -24,5 +24,5 @@ export interface IntroHandle {
 }
 
 /** Formats a number as US currency with two decimals. */
-export const formatMoney = (value: number): string =>
-  value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const money = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+export const formatMoney = (value: number): string => money.format(value)

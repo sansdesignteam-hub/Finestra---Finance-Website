@@ -2,7 +2,7 @@ import { forwardRef, useCallback, useImperativeHandle, useLayoutEffect, useRef, 
 import { gsap, prefersReducedMotion, type IntroHandle } from '../../lib/gsap'
 import { AboutIcon, DollarCircleIcon, HomeIcon, LogoMark, ProceduresIcon, ReviewsIcon } from '../icons'
 import { ctaMailto, scrollToSection } from '../../lib/contact'
-import avatar from '../../assets/img/avatar-profile.png'
+import avatar from '../../assets/img/avatar-profile.webp'
 import './Navigation.css'
 
 /**
@@ -214,7 +214,7 @@ export const Navigation = forwardRef<IntroHandle>(function Navigation(_, ref) {
         <div className="nav__account">
           {/* Decorative demo account: there is no profile page, so not a link. */}
           <span className="nav__avatar">
-            <img src={avatar} alt="" width={40} height={40} />
+            <img loading="lazy" src={avatar} alt="" width={40} height={40} />
           </span>
           <a className="nav__pro" href={ctaMailto('+pro')}>
             <span>+pro</span>

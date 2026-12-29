@@ -160,7 +160,8 @@ export function ManageSection() {
       )
 
       /* 08 · Layout can shift once webfonts / the portrait arrive. */
-      const refresh = () => ScrollTrigger.refresh()
+      // `true`: every section asks for this, so let ScrollTrigger merge them into one.
+      const refresh = () => ScrollTrigger.refresh(true)
       document.fonts?.ready.then(refresh)
       if (img instanceof HTMLImageElement && !img.complete) img.addEventListener('load', refresh, { once: true })
     }, section)
@@ -195,6 +196,8 @@ export function ManageSection() {
                 <source srcSet={portraitWebp} type="image/webp" />
                 <img
                   className="ms-portrait__img"
+                  loading="lazy"
+                  fetchPriority="low"
                   src={portraitJpg}
                   width={754}
                   height={1131}
@@ -212,7 +215,7 @@ export function ManageSection() {
 
         <div className="ms-card-px">
           <div className="ms-card">
-            <img className="ms-card__pattern" src={cardPattern} alt="" aria-hidden="true" />
+            <img loading="lazy" fetchPriority="low" className="ms-card__pattern" src={cardPattern} alt="" aria-hidden="true" />
             <p className="ms-card__value">
               <span className="sr-only">200+</span>
               <span aria-hidden="true">

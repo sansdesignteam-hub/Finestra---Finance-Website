@@ -5,13 +5,27 @@ import { LogoMark } from '../icons'
 import './Preloader.css'
 
 /**
- * Entry loader. Progress follows real work (window load + webfonts), never
- * finishes before MIN_TIME, and eases so the counter never jumps.
- * Exit: counter + brand lift out, then a black panel and an orange trail panel
- * wipe up, handing over to the hero intro (markSiteReady) as the wipe clears.
+ * Entry loader. It is part of the prerendered HTML and its brand entrance is
+ * CSS, so it shows on the first paint, before this script runs. It only covers
+ * the wait for the script and the hero's own fonts and images, never the whole
+ * page, and hands over to the hero intro while the panels wipe up.
  */
-const MIN_TIME = 1.8 // s
-const MAX_TIME = 6 // s — never hold the site hostage on a slow asset
+const MIN_SHOW = 700 // ms from navigation, so the brand registers on fast connections
+const MAX_WAIT = 1500 // ms, never hold the hero for a slow font or image
+
+/** Hero webfonts and images are in (or MAX_WAIT is over). */
+function heroAssets(): Promise<unknown> {
+  const images = [...document.querySelectorAll<HTMLImageElement>('.hero-bg__glow, .proof__avatar img')]
+  // Only a font this device is really fetching: Apple devices use their own Didot.
+  const serif = [...document.fonts].filter((f) => f.family.includes('Bodoni') && f.status === 'loading')
+  return Promise.race([
+    Promise.allSettled([
+      ...serif.map((f) => f.loaded),
+      ...images.map((img) => img.decode()),
+    ]),
+    new Promise((resolve) => setTimeout(resolve, MAX_WAIT)),
+  ])
+}
 
 export function Preloader() {
   const root = useRef<HTMLDivElement>(null)
@@ -31,17 +45,12 @@ export function Preloader() {
       return () => html.classList.remove('is-loading')
     }
 
+    let alive = true
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(el)
       const num = q('.pl__num')[0]
       const bar = q('.pl__bar-fill')[0]
 
-      // Brand in.
-      gsap
-        .timeline()
-        .from(q('.pl__mark'), { scale: 0.6, autoAlpha: 0, duration: 0.8, ease: 'power3.out' })
-        .from(q('.pl__word-in'), { yPercent: 110, duration: 0.8, ease: 'power4.out' }, 0.15)
-        .from(q('.pl__meta'), { y: 10, autoAlpha: 0, duration: 0.6, ease: 'power3.out' }, 0.25)
       gsap.to(q('.pl__mark .logo-ring'), {
         rotation: 360,
         duration: 2.4,
@@ -50,55 +59,41 @@ export function Preloader() {
         transformOrigin: '50% 50%',
       })
 
-      // Real progress target (0..1), counter chases it smoothly.
-      const start = performance.now()
-      let target = 0.12
-      let loaded = document.readyState === 'complete'
-      let fonts = false
-      const onLoad = () => (loaded = true)
-      window.addEventListener('load', onLoad)
-      document.fonts?.ready.then(() => (fonts = true))
       const shown = { v: 0 }
-      let exiting = false
-
-      const tick = () => {
-        const t = (performance.now() - start) / 1000
-        const real = 0.12 + (fonts ? 0.3 : 0) + (loaded ? 0.58 : 0)
-        const timeCap = Math.min(1, t / MIN_TIME) // can't outrun the minimum time
-        target = Math.min(real, timeCap, 1)
-        if (t > MAX_TIME) target = Math.min(1, timeCap)
-        shown.v += (target - shown.v) * 0.12
-        if (target === 1 && 1 - shown.v < 0.004) shown.v = 1
-        const pct = Math.round(shown.v * 100)
-        num.textContent = String(pct).padStart(3, '0')
-        gsap.set(bar, { scaleX: shown.v })
-        if (shown.v === 1 && !exiting) {
-          exiting = true
-          gsap.ticker.remove(tick)
-          exit()
-        }
-      }
-      gsap.ticker.add(tick)
+      const count = (to: number, duration: number) =>
+        gsap.to(shown, {
+          v: to,
+          duration,
+          ease: 'power2.out',
+          onUpdate: () => {
+            num.textContent = String(Math.round(shown.v * 100)).padStart(3, '0')
+            gsap.set(bar, { scaleX: shown.v })
+          },
+        })
 
       const exit = () => {
         gsap
-          .timeline({ delay: 0.25, onComplete: finish })
-          .to(q('.pl__num, .pl__meta, .pl__word-in'), { yPercent: -110, duration: 0.6, ease: 'power3.in', stagger: 0.04 }, 0)
-          .to(q('.pl__mark'), { scale: 0.6, autoAlpha: 0, duration: 0.5, ease: 'power3.in' }, 0.05)
-          .to(q('.pl__bar'), { scaleX: 0, transformOrigin: '100% 50%', duration: 0.5, ease: 'power3.in' }, 0)
-          .to(q('.pl__panel--black'), { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, 0.55)
-          .to(q('.pl__panel--orange'), { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, 0.68)
-          // Hero intro starts while the panels clear the nav.
-          .call(markSiteReady, [], 1.05)
+          .timeline({ onComplete: finish })
+          .to(q('.pl__num, .pl__meta, .pl__word-in'), { yPercent: -110, duration: 0.35, ease: 'power3.in', stagger: 0.03 }, 0)
+          .to(q('.pl__meta'), { autoAlpha: 0, duration: 0.3 }, 0) // no mask of its own
+          .to(q('.pl__mark'), { scale: 0.6, autoAlpha: 0, duration: 0.3, ease: 'power3.in' }, 0.03)
+          .to(q('.pl__bar'), { scaleX: 0, transformOrigin: '100% 50%', duration: 0.3, ease: 'power3.in' }, 0)
+          .to(q('.pl__panel--black'), { yPercent: -100, duration: 0.65, ease: 'power3.inOut' }, 0.2)
+          .to(q('.pl__panel--orange'), { yPercent: -100, duration: 0.65, ease: 'power3.inOut' }, 0.28)
+          // Hero intro starts while the panels clear the headline.
+          .call(markSiteReady, [], 0.3)
       }
 
-      return () => {
-        gsap.ticker.remove(tick)
-        window.removeEventListener('load', onLoad)
-      }
+      // On a slow connection the brand has been up long enough: go straight to 100.
+      const wait = Math.max(0.05, (MIN_SHOW - performance.now()) / 1000)
+      const counted = new Promise<void>((resolve) => void count(0.85, wait).then(() => resolve()))
+      void Promise.all([counted, heroAssets()]).then(() => {
+        if (alive) ctx.add(() => void count(1, 0.15).then(exit))
+      })
     }, el)
 
     return () => {
+      alive = false
       ctx.revert()
       html.classList.remove('is-loading')
     }
@@ -111,7 +106,9 @@ export function Preloader() {
       <div className="pl__panel pl__panel--orange" aria-hidden="true" />
       <div className="pl__panel pl__panel--black" aria-hidden="true">
         <div className="pl__brand">
-          <LogoMark className="pl__mark" />
+          <span className="pl__mark-wrap">
+            <LogoMark className="pl__mark" />
+          </span>
           <span className="pl__word">
             <span className="pl__word-in">Finestra</span>
           </span>
